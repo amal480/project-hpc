@@ -1,0 +1,7 @@
+self-check: streaming (no adaptation) vs whole-video forward, seed 0
+clean          stream  50.9  batch  50.9  max |dp| 1.8e-04  183629 steps in 72s
+noise          stream  10.5  batch  10.5  max |dp| 1.5e-04  183629 steps in 73s
+motion_blur    stream  32.0  batch  32.0  max |dp| 2.5e-04  183629 steps in 86s
+defocus_blur   stream  34.4  batch  34.4  max |dp| 2.0e-04  183629 steps in 82s
+low_light      stream  47.5  batch  47.5  max |dp| 1.9e-04  183629 steps in 81s
+jpeg           stream  35.7  batch  35.7  max |dp| 2.3e-04  183629 steps in 80s

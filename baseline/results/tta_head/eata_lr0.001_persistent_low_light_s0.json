@@ -1,0 +1,25 @@
+{
+  "method": "eata",
+  "lr": 0.001,
+  "mode": "persistent",
+  "cond": "low_light",
+  "seed": 0,
+  "mAP": 47.598738618209794,
+  "sec": 241.50222444534302,
+  "steps": 183629,
+  "updates": 772,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 7.040613342738237,
+  "update_ms_p95": 9.89173999696504,
+  "pred_bg_pct": 80.86663941038023,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    80.96353591160221,
+    80.44419889502763,
+    83.73665716369423,
+    78.32217286569869
+  ],
+  "mean_max_prob": 0.9054654836654663,
+  "mAP_corrupted_steps": 47.598738618209794
+}

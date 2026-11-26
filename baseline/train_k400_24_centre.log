@@ -1,0 +1,13 @@
+resnet50_k400_24fps_centre: train 180, held-out 20, test 212 videos
+seed 0: held-out mAP 44.3; clean 50.7, noise 9.4, motion_blur 32.9, defocus_blur 33.5, low_light 46.8, jpeg 35.2  (438s)
+seed 1: held-out mAP 43.9; clean 50.7, noise 9.9, motion_blur 34.4, defocus_blur 35.5, low_light 49.3, jpeg 35.9  (422s)
+seed 2: held-out mAP 42.5; clean 49.2, noise 8.6, motion_blur 31.5, defocus_blur 31.9, low_light 45.0, jpeg 33.7  (419s)
+
+resnet50_k400_24fps_centre  (mean of 3 seeds)
+condition          mAP    drop  shift score  flagged %
+clean             50.2     0.0        0.393        0.9
+noise              9.3   -40.9        0.566        0.0
+motion_blur       32.9   -17.3        0.369        0.1
+defocus_blur      33.6   -16.6        0.341        0.1
+low_light         47.0    -3.2        0.372        0.2
+jpeg              34.9   -15.3        0.416        0.9

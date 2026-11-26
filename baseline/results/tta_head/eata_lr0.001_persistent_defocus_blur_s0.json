@@ -1,0 +1,25 @@
+{
+  "method": "eata",
+  "lr": 0.001,
+  "mode": "persistent",
+  "cond": "defocus_blur",
+  "seed": 0,
+  "mAP": 34.364359657282016,
+  "sec": 237.4161036014557,
+  "steps": 183629,
+  "updates": 726,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 6.944125068576662,
+  "update_ms_p95": 9.535475008306094,
+  "pred_bg_pct": 85.56337639089935,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    85.78342541436464,
+    85.43867403314917,
+    84.4946849654136,
+    86.53671904351478
+  ],
+  "mean_max_prob": 0.9070321321487427,
+  "mAP_corrupted_steps": 34.364359657282016
+}

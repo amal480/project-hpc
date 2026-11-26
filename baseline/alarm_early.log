@@ -1,0 +1,7 @@
+AUROC clean vs corrupted (Kinetics ResNet-50)
+signal                                               noise   motion_blur  defocus_blur     low_light          jpeg
+final feature (last frame): average moved             0.79          0.54          0.47          0.49          0.56
+final feature (last frame): spread changed            0.81          0.75          0.62          0.58          0.56
+early layer (layer1 stats): average moved             1.00          0.94          0.98          0.94          0.73
+early layer (layer1 stats): spread changed            0.81          0.62          0.67          0.74          0.58
+exit 0

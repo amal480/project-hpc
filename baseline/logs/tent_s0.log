@@ -1,0 +1,2 @@
+tent_lr0.001_persistent_clean_s0              mAP  39.7  bg pred 95.5% (gt 68.8%)  upd 45191 25.7ms  late 0.0%  (1517s)
+tent_lr0.001_persistent_noise_s0              mAP   9.4  bg pred 99.6% (gt 68.8%)  upd 45191 23.0ms  late 0.0%  (1407s)

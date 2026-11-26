@@ -1,0 +1,5 @@
+eata_lr0.001_persistent_clean_s0              mAP  50.7  bg pred 74.9% (gt 68.8%)  upd 874 7.4ms  late 0.1%  (244s)
+eata_lr0.001_persistent_noise_s0              mAP  10.4  bg pred 96.6% (gt 68.8%)  upd 164 7.1ms  late 0.0%  (238s)
+eata_lr0.001_persistent_defocus_blur_s0       mAP  34.4  bg pred 85.6% (gt 68.8%)  upd 726 6.9ms  late 0.0%  (237s)
+eata_lr0.001_persistent_low_light_s0          mAP  47.6  bg pred 80.9% (gt 68.8%)  upd 772 7.0ms  late 0.0%  (242s)
+eata_lr0.001_persistent_jpeg_s0               mAP  35.6  bg pred 75.5% (gt 68.8%)  upd 881 7.0ms  late 0.0%  (243s)

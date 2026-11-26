@@ -1,0 +1,4 @@
+tag:    nvcr.io/nvidia/pytorch:25.04-py3
+digest: nvcr.io/nvidia/pytorch@sha256:d1eac6220dd98ef5870b1a76673cfb6f84451135a6d8a174cb92258a6bf4576d
+id:     sha256:43e6802c38a508fb7fb61b2733b7617550d221d03f97e0f6ebc8fc858dafc467
+recorded: 2026-11-26

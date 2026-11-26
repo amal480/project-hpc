@@ -1,0 +1,25 @@
+{
+  "method": "lame",
+  "lr": 0.0,
+  "mode": "persistent",
+  "cond": "low_light",
+  "seed": 0,
+  "mAP": 43.089437334398795,
+  "sec": 262.80358505249023,
+  "steps": 183629,
+  "updates": 0,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 0.0,
+  "update_ms_p95": 0.0,
+  "pred_bg_pct": 83.93904905026575,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    82.65193370165746,
+    83.56685082872927,
+    87.42734646069526,
+    82.11010188070455
+  ],
+  "mean_max_prob": 0.9892053604125977,
+  "mAP_corrupted_steps": 43.089437334398795
+}

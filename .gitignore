@@ -1,0 +1,15 @@
+# Python environment (rebuild from requirements.txt + env/)
+.venv/
+__pycache__/
+*.pyc
+
+# Large data and outputs
+data/
+out/
+
+# Model checkpoints (~23 MB each); keep them on disk, not in git
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy

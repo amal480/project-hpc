@@ -1,0 +1,25 @@
+{
+  "method": "tent",
+  "lr": 0.001,
+  "mode": "persistent",
+  "cond": "noise",
+  "seed": 0,
+  "mAP": 9.420406877010658,
+  "sec": 1406.6548137664795,
+  "steps": 183629,
+  "updates": 45191,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 22.955426381501532,
+  "update_ms_p95": 30.270449962699786,
+  "pred_bg_pct": 99.64529994806573,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    98.95911602209945,
+    99.72154696132597,
+    99.90055028840416,
+    100.0
+  ],
+  "mean_max_prob": 0.9932015538215637,
+  "mAP_corrupted_steps": 9.420406877010658
+}

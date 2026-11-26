@@ -1,0 +1,146 @@
+{
+ "none|clean": {
+  "pred_bg": 77.06714991325872,
+  "missed_action_pct": 46.9441685584563,
+  "false_alarm_pct": 9.303128059447573,
+  "action_step_correct_pct": 47.8664160045403
+ },
+ "lame|clean": {
+  "pred_bg": 78.05390114807899,
+  "missed_action_pct": 50.509009648127126,
+  "false_alarm_pct": 9.482883143146035,
+  "action_step_correct_pct": 44.718359818388194
+ },
+ "eata|clean": {
+  "pred_bg": 74.92679477121294,
+  "missed_action_pct": 43.1735953461975,
+  "false_alarm_pct": 10.705859694737349,
+  "action_step_correct_pct": 50.87436152099887
+ },
+ "tent|clean": {
+  "pred_bg": 95.54691212057593,
+  "missed_action_pct": 89.66373439273553,
+  "false_alarm_pct": 1.7911310125668063,
+  "action_step_correct_pct": 9.825482406356413
+ },
+ "none|noise": {
+  "pred_bg": 96.96902728206942,
+  "missed_action_pct": 93.84577185017025,
+  "false_alarm_pct": 1.6177957532861478,
+  "action_step_correct_pct": 3.2668842224744608
+ },
+ "lame|noise": {
+  "pred_bg": 97.45080056133217,
+  "missed_action_pct": 94.88684733257662,
+  "false_alarm_pct": 1.3890895084019452,
+  "action_step_correct_pct": 2.819948921679909
+ },
+ "eata|noise": {
+  "pred_bg": 96.60272489198776,
+  "missed_action_pct": 93.11684165720771,
+  "false_alarm_pct": 1.820020222446916,
+  "action_step_correct_pct": 3.5116345062429053
+ },
+ "tent|noise": {
+  "pred_bg": 99.64529994806573,
+  "missed_action_pct": 99.17884506242906,
+  "false_alarm_pct": 0.14364357134832362,
+  "action_step_correct_pct": 0.3901816118047673
+ },
+ "none|motion_blur": {
+  "pred_bg": 83.88766726704162,
+  "missed_action_pct": 67.48013620885358,
+  "false_alarm_pct": 8.688429871443017,
+  "action_step_correct_pct": 23.526177639046537
+ },
+ "lame|motion_blur": {
+  "pred_bg": 84.75452767433895,
+  "missed_action_pct": 70.26284052213394,
+  "false_alarm_pct": 8.688429871443017,
+  "action_step_correct_pct": 21.64089103291714
+ },
+ "eata|motion_blur": {
+  "pred_bg": 81.11691841898806,
+  "missed_action_pct": 62.84761634506243,
+  "false_alarm_pct": 10.616784630940344,
+  "action_step_correct_pct": 26.532349602724175
+ },
+ "tent|motion_blur": {
+  "pred_bg": 98.63700151382888,
+  "missed_action_pct": 97.04880817253121,
+  "false_alarm_pct": 0.6443898759368931,
+  "action_step_correct_pct": 2.7827043132803633
+ },
+ "none|defocus_blur": {
+  "pred_bg": 87.54406126034542,
+  "missed_action_pct": 73.43040578887627,
+  "false_alarm_pct": 6.069943987031954,
+  "action_step_correct_pct": 21.76503972758229
+ },
+ "lame|defocus_blur": {
+  "pred_bg": 88.58937667819534,
+  "missed_action_pct": 76.15990351872873,
+  "false_alarm_pct": 5.786669234596434,
+  "action_step_correct_pct": 19.734321793416573
+ },
+ "eata|defocus_blur": {
+  "pred_bg": 85.56448137548482,
+  "missed_action_pct": 69.76624574347332,
+  "false_alarm_pct": 7.287303192257692,
+  "action_step_correct_pct": 24.379256526674233
+ },
+ "tent|defocus_blur": {
+  "pred_bg": 98.25633432413618,
+  "missed_action_pct": 96.38727298524404,
+  "false_alarm_pct": 0.8979729404400789,
+  "action_step_correct_pct": 3.3608825198637913
+ },
+ "none|low_light": {
+  "pred_bg": 83.12743787224169,
+  "missed_action_pct": 59.923027809307605,
+  "false_alarm_pct": 6.373280690773107,
+  "action_step_correct_pct": 38.11187570942111
+ },
+ "lame|low_light": {
+  "pred_bg": 83.93960154255848,
+  "missed_action_pct": 62.92565266742338,
+  "false_alarm_pct": 6.5522332964193435,
+  "action_step_correct_pct": 35.57569523269012
+ },
+ "eata|low_light": {
+  "pred_bg": 80.87050685642936,
+  "missed_action_pct": 55.279866628830874,
+  "false_alarm_pct": 7.550515993387581,
+  "action_step_correct_pct": 42.03320090805903
+ },
+ "tent|low_light": {
+  "pred_bg": 96.44415960397352,
+  "missed_action_pct": 92.43402383654937,
+  "false_alarm_pct": 1.7413773733288396,
+  "action_step_correct_pct": 7.3300936435868325
+ },
+ "none|jpeg": {
+  "pred_bg": 78.19589166731124,
+  "missed_action_pct": 54.56689841089671,
+  "false_alarm_pct": 11.112716067215562,
+  "action_step_correct_pct": 32.298169693530085
+ },
+ "lame|jpeg": {
+  "pred_bg": 79.35502049746405,
+  "missed_action_pct": 57.635144721906926,
+  "false_alarm_pct": 10.817404143996662,
+  "action_step_correct_pct": 30.304696367763906
+ },
+ "eata|jpeg": {
+  "pred_bg": 75.53287881634051,
+  "missed_action_pct": 50.05675368898979,
+  "false_alarm_pct": 12.939958592132506,
+  "action_step_correct_pct": 35.32207718501702
+ },
+ "tent|jpeg": {
+  "pred_bg": 97.22096376755545,
+  "missed_action_pct": 94.13486095346198,
+  "false_alarm_pct": 1.382669683984143,
+  "action_step_correct_pct": 4.380675368898979
+ }
+}

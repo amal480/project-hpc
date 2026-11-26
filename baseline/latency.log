@@ -1,0 +1,46 @@
+Using cache found in C:\Users\mohan/.cache\torch\hub\facebookresearch_pytorchvideo_main
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "params_M": {
+    "resnet50": 23.508032,
+    "x3d_s": 3.794274,
+    "gru_head": 5.796373,
+    "adapted_layernorm": 0.001024
+  },
+  "cuda": {
+    "resnet50_step": {
+      "mean_ms": 7.626371499500237,
+      "p95_ms": 8.108295014244502
+    },
+    "x3d_s_step": {
+      "mean_ms": 16.00537700112909,
+      "p95_ms": 16.7927649745252
+    },
+    "gru_head_step": {
+      "mean_ms": 0.3712665001512505,
+      "p95_ms": 0.38331000832840795
+    },
+    "adapt_update": {
+      "mean_ms": 3.15779100114014,
+      "p95_ms": 3.322955037583597
+    }
+  },
+  "cpu": {
+    "resnet50_step": {
+      "mean_ms": 45.10940666853761,
+      "p95_ms": 51.55504500144161
+    },
+    "x3d_s_step": {
+      "mean_ms": 221.56717333515795,
+      "p95_ms": 288.28346499649336
+    },
+    "gru_head_step": {
+      "mean_ms": 1.770639995811507,
+      "p95_ms": 2.2680799913359806
+    },
+    "adapt_update": {
+      "mean_ms": 29.313069991379354,
+      "p95_ms": 36.09652500308584
+    }
+  }
+}

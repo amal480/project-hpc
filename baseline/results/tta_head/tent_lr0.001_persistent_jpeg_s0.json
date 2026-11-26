@@ -1,0 +1,25 @@
+{
+  "method": "tent",
+  "lr": 0.001,
+  "mode": "persistent",
+  "cond": "jpeg",
+  "seed": 0,
+  "mAP": 26.82925634983343,
+  "sec": 349.08663272857666,
+  "steps": 183629,
+  "updates": 45191,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 3.9246950453032277,
+  "update_ms_p95": 5.429299984825775,
+  "pred_bg_pct": 97.22096376755545,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    91.39005524861878,
+    97.93370165745856,
+    99.94254016663352,
+    99.61767110875378
+  ],
+  "mean_max_prob": 0.9760837554931641,
+  "mAP_corrupted_steps": 26.82925634983343
+}

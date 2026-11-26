@@ -1,0 +1,3 @@
+tent_lr0.001_persistent_jpeg_s0               mAP  26.8  bg pred 97.2% (gt 68.8%)  upd 45191 3.9ms  late 0.0%  (349s)
+tent_lr0.001_persistent_low_light_s0          mAP  36.8  bg pred 96.4% (gt 68.8%)  upd 45191 3.9ms  late 0.0%  (342s)
+tent_lr0.001_persistent_defocus_blur_s0       mAP  27.5  bg pred 98.3% (gt 68.8%)  upd 45191 3.9ms  late 0.0%  (345s)

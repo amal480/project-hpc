@@ -1,0 +1,6 @@
+lame_lr0_persistent_clean_s0                  mAP  46.6  bg pred 78.1% (gt 68.8%)  upd 0 0.0ms  late 0.0%  (290s)
+lame_lr0_persistent_noise_s0                  mAP   8.5  bg pred 97.5% (gt 68.8%)  upd 0 0.0ms  late 0.0%  (270s)
+lame_lr0_persistent_motion_blur_s0            mAP  27.5  bg pred 84.8% (gt 68.8%)  upd 0 0.0ms  late 0.0%  (282s)
+lame_lr0_persistent_defocus_blur_s0           mAP  30.5  bg pred 88.6% (gt 68.8%)  upd 0 0.0ms  late 0.0%  (264s)
+lame_lr0_persistent_low_light_s0              mAP  43.1  bg pred 83.9% (gt 68.8%)  upd 0 0.0ms  late 0.0%  (263s)
+lame_lr0_persistent_jpeg_s0                   mAP  31.0  bg pred 79.4% (gt 68.8%)  upd 0 0.0ms  late 0.0%  (257s)

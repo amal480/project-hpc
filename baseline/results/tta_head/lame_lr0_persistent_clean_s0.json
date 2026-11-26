@@ -1,0 +1,25 @@
+{
+  "method": "lame",
+  "lr": 0.0,
+  "mode": "persistent",
+  "cond": "clean",
+  "seed": 0,
+  "mAP": 46.5535564856512,
+  "sec": 290.3039207458496,
+  "steps": 183629,
+  "updates": 0,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 0.0,
+  "update_ms_p95": 0.0,
+  "pred_bg_pct": 78.05390114807899,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    78.42872928176796,
+    76.9171270718232,
+    78.64041194280537,
+    78.22935313487591
+  ],
+  "mean_max_prob": 0.9866293668746948,
+  "mAP_corrupted_steps": 46.5535564856512
+}

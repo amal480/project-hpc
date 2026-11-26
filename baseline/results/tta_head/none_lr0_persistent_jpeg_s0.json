@@ -1,0 +1,25 @@
+{
+  "method": "none",
+  "lr": 0.0,
+  "mode": "persistent",
+  "cond": "jpeg",
+  "seed": 0,
+  "mAP": 35.72847794134349,
+  "steps": 183629,
+  "updates": 0,
+  "late_updates_pct": 0.0,
+  "stale_steps_pct": 0.0,
+  "update_ms_mean": 0.0,
+  "update_ms_p95": 0.0,
+  "note": "whole-video forward (identical to streaming without adaptation)",
+  "pred_bg_pct": 78.19202422126212,
+  "gt_bg_pct": 68.8482745665698,
+  "pred_bg_pct_quarters": [
+    78.62099447513812,
+    77.7524861878453,
+    74.4944639660545,
+    81.90015248955777
+  ],
+  "mean_max_prob": 0.8783627152442932,
+  "mAP_corrupted_steps": 35.72847794134349
+}

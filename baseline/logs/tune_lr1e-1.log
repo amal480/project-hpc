@@ -1,0 +1,2 @@
+tent_lr0.1_persistent_motion_blur_s0          mAP  16.5  bg pred 100.0% (gt 68.8%)  upd 45191 23.3ms  late 0.0%  (1187s)
+eata_lr0.1_persistent_motion_blur_s0          mAP  28.5  bg pred 59.0% (gt 68.8%)  upd 1583 17.5ms  late 0.1%  (543s)

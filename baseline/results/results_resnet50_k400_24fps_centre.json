@@ -1,0 +1,51 @@
+{
+  "model": "resnet50_k400_24fps_centre",
+  "test_videos": 212,
+  "seeds": 3,
+  "conditions": {
+    "clean": {
+      "mAP_mean": 50.205685379084095,
+      "mAP_std": 0.6808792476117131,
+      "drop_vs_clean": 0.0,
+      "shift_score_mean": 0.3929492940509708,
+      "steps_flagged_pct": 0.8538956265077956
+    },
+    "noise": {
+      "mAP_mean": 9.298662020674744,
+      "mAP_std": 0.5134958262816881,
+      "drop_vs_clean": -40.90702335840935,
+      "shift_score_mean": 0.566370609325306,
+      "steps_flagged_pct": 0.04901186631741174
+    },
+    "motion_blur": {
+      "mAP_mean": 32.93131998388173,
+      "mAP_std": 1.194837708749743,
+      "drop_vs_clean": -17.274365395202366,
+      "shift_score_mean": 0.368773710852415,
+      "steps_flagged_pct": 0.09802373263482347
+    },
+    "defocus_blur": {
+      "mAP_mean": 33.6052981653004,
+      "mAP_std": 1.4548710544178693,
+      "drop_vs_clean": -16.600387213783698,
+      "shift_score_mean": 0.34141621743837147,
+      "steps_flagged_pct": 0.14812475153706658
+    },
+    "low_light": {
+      "mAP_mean": 47.04482992685166,
+      "mAP_std": 1.7314771714517165,
+      "drop_vs_clean": -3.1608554522324326,
+      "shift_score_mean": 0.3715004853598387,
+      "steps_flagged_pct": 0.22981119539941947
+    },
+    "jpeg": {
+      "mAP_mean": 34.94085799494955,
+      "mAP_std": 0.9103527181255385,
+      "drop_vs_clean": -15.264827384134541,
+      "shift_score_mean": 0.4164892594646014,
+      "steps_flagged_pct": 0.9007291876555447
+    }
+  },
+  "shift_threshold_p99_heldout_clean": 1.5046369361877427,
+  "shift_score_heldout_clean_mean": 0.3391934182916728
+}
