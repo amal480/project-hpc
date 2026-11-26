@@ -17,6 +17,7 @@ import argparse
 import glob
 import json
 import os
+from paths import ROOT
 import time
 
 import numpy as np
@@ -167,8 +168,8 @@ def main():
     ap.add_argument("--model", required=True,
                     choices=["resnet50", "x3d_s", "resnet50_k400_mid", "resnet50_k400_last",
                              "resnet50_k400_24fps_centre", "resnet50_k400_24fps_last"])
-    ap.add_argument("--data", default="D:/TTA")
-    ap.add_argument("--feat", default="D:/TTA/features")
+    ap.add_argument("--data", default=ROOT)
+    ap.add_argument("--feat", default=os.path.join(ROOT, "features"))
     ap.add_argument("--out", default="results")
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--epochs", type=int, default=25)

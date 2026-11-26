@@ -10,6 +10,7 @@ Usage: python latency_backbone.py
 import copy
 import json
 import os
+from paths import ROOT
 
 import numpy as np
 import torch
@@ -19,7 +20,7 @@ from extract_bn_adapt import StreamBN, wrap_bn
 from extract_resnet_k400 import load_tsn_resnet
 from latency import timeit
 
-W = "D:/TTA/weights/tsn_r50_k400.pth"
+W = os.path.join(ROOT, "weights/tsn_r50_k400.pth")
 
 
 def fold_bn(net):

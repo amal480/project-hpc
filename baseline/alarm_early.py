@@ -9,11 +9,12 @@ Usage: python alarm_early.py                 (24 fps grid, default)
 import argparse
 import glob
 import os
+from paths import ROOT
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-F = "D:/TTA/features"
+F = os.path.join(ROOT, "features")
 CONDS = ["noise", "motion_blur", "defocus_blur", "low_light", "jpeg"]
 GRIDS = {
     "24fps": {"final feature (last frame)": "resnet50_k400_24fps_last",

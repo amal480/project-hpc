@@ -13,6 +13,7 @@ Writes results/tta_backbone.json
 import argparse
 import json
 import os
+from paths import ROOT
 
 import numpy as np
 
@@ -27,7 +28,7 @@ STREAMS = ["clean"] + CORR + [f"switch_{c}" for c in CORR]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bn", default="D:/TTA/features/bn")
+    ap.add_argument("--bn", default=os.path.join(ROOT, "features/bn"))
     ap.add_argument("--variants", nargs="+", default=["source", "ema0.1", "ema0.01", "prior16"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     args = ap.parse_args()

@@ -6,11 +6,13 @@ import glob, os, sys
 import numpy as np
 import torch
 from sklearn.metrics import roc_auc_score
-sys.path.insert(0, r"c:\Users\mohan\Desktop\TTA\baseline")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from paths import ROOT
 from train_eval import GRUHead
 
 model = sys.argv[1]
-F = "D:/TTA/features/" + model
+F = os.path.join(ROOT, "features", model)
 conds = ["noise", "motion_blur", "defocus_blur", "low_light", "jpeg"]
 val = sorted(glob.glob(f"{F}/clean/video_validation_*.npy"))
 test = sorted(os.path.basename(p) for p in glob.glob(f"{F}/clean/video_test_*.npy"))
@@ -23,7 +25,7 @@ mu = s / n; var = s2 / n - mu ** 2 + 1e-6
 norm_s = np.sqrt((mu ** 2 + var).sum())
 
 net = GRUHead(len(mu), 21).cuda().eval()
-net.load_state_dict(torch.load(f"c:/Users/mohan/Desktop/TTA/baseline/results/head_{model}.pt"))
+net.load_state_dict(torch.load(os.path.join(HERE, "results", f"head_{model}.pt")))
 mu_t = torch.tensor(mu, dtype=torch.float32).cuda(); sd_t = torch.tensor(np.sqrt(var), dtype=torch.float32).cuda()
 
 

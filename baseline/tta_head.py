@@ -26,6 +26,7 @@ import argparse
 import json
 import math
 import os
+from paths import ROOT
 import time
 
 import numpy as np
@@ -312,7 +313,7 @@ def main():
     ap.add_argument("--modes", nargs="+", default=["persistent"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--lr", type=float, default=None, help="override every gradient method's lr")
-    ap.add_argument("--runs", default="D:/TTA/runs/tta_head")
+    ap.add_argument("--runs", default=os.path.join(ROOT, "runs/tta_head"))
     args = ap.parse_args()
     out_dir = os.path.join(RESULTS, "tta_head")
     os.makedirs(out_dir, exist_ok=True)

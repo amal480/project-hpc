@@ -15,6 +15,7 @@ Usage: python extract_resnet_k400_24fps.py --data D:/TTA --out D:/TTA/features
 """
 import argparse
 import os
+from paths import ROOT
 import time
 
 import numpy as np
@@ -33,9 +34,9 @@ NAMES = {"centre": "resnet50_k400_24fps_centre", "last": "resnet50_k400_24fps_la
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="D:/TTA")
-    ap.add_argument("--out", default="D:/TTA/features")
-    ap.add_argument("--weights", default="D:/TTA/weights/tsn_r50_k400.pth")
+    ap.add_argument("--data", default=ROOT)
+    ap.add_argument("--out", default=os.path.join(ROOT, "features"))
+    ap.add_argument("--weights", default=os.path.join(ROOT, "weights/tsn_r50_k400.pth"))
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int, default=0, help="debug: videos per split")

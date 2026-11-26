@@ -13,6 +13,7 @@ Usage: python compute_fisher_bn.py [--windows 400]
 """
 import argparse
 import os
+from paths import ROOT
 import time
 
 import numpy as np
@@ -28,8 +29,8 @@ from extract_resnet_k400 import load_tsn_resnet
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--videos", default="D:/TTA/videos/validation")
-    ap.add_argument("--weights", default="D:/TTA/weights/tsn_r50_k400.pth")
+    ap.add_argument("--videos", default=os.path.join(ROOT, "videos/validation"))
+    ap.add_argument("--weights", default=os.path.join(ROOT, "weights/tsn_r50_k400.pth"))
     ap.add_argument("--windows", type=int, default=400, help="total 16-step windows")
     ap.add_argument("--out", default=RESULTS)
     args = ap.parse_args()

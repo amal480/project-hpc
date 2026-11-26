@@ -16,6 +16,7 @@ Usage: python extract_features.py --data D:/TTA --out D:/TTA/features
 """
 import argparse
 import os
+from paths import ROOT
 import time
 from collections import deque
 
@@ -159,8 +160,8 @@ class Backbones:
 # --------------------------------------------------------------- main loop
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="D:/TTA")
-    ap.add_argument("--out", default="D:/TTA/features")
+    ap.add_argument("--data", default=ROOT)
+    ap.add_argument("--out", default=os.path.join(ROOT, "features"))
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--limit", type=int, default=0, help="debug: videos per split")

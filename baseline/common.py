@@ -12,10 +12,10 @@ from sklearn.metrics import average_precision_score
 
 from train_eval import CONDITIONS, GRUHead, load_classes, load_segments, step_labels
 
-_LOCAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-DATA = _LOCAL if os.path.isdir(os.path.join(_LOCAL, "annotations")) else "D:/TTA"     # SSD copy first
-FEAT = (os.path.join(_LOCAL, "features") if os.path.isdir(os.path.join(_LOCAL, "features"))
-        else "D:/TTA/features")
+from paths import ROOT
+
+DATA = ROOT                              # see paths.py: $TTA_ROOT, then tta/data, then D:/TTA
+FEAT = os.path.join(ROOT, "features")
 RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 MAIN = "resnet50_k400_24fps_last"      # main baseline features (24 fps, last frame)
 EARLY = "resnet50_k400_24fps_early"    # early-layer statistics on the same grid

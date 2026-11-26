@@ -35,6 +35,7 @@ import argparse
 import json
 import math
 import os
+from paths import ROOT
 import time
 from collections import deque
 
@@ -231,12 +232,12 @@ class GradAdapter:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--videos", default="D:/TTA/videos/test", help="folder of test .mp4 files")
+    ap.add_argument("--videos", default=os.path.join(ROOT, "videos/test"), help="folder of test .mp4 files")
     ap.add_argument("--lengths", default=None,
                     help="json {video: steps}; default: read from the stored clean features")
-    ap.add_argument("--feat", default="D:/TTA/features")
-    ap.add_argument("--out", default="D:/TTA/features/bn")
-    ap.add_argument("--weights", default="D:/TTA/weights/tsn_r50_k400.pth")
+    ap.add_argument("--feat", default=os.path.join(ROOT, "features"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "features/bn"))
+    ap.add_argument("--weights", default=os.path.join(ROOT, "weights/tsn_r50_k400.pth"))
     ap.add_argument("--heads", default=None,
                     help="folder with head_*_s{0,1,2}.pt, norm_*.npz and fisher_bn.pt: also "
                          "save head probabilities to <out>/probs/<video>.npz")
