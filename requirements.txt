@@ -1,2 +1,8 @@
 # Extra packages installed on top of nvcr.io/nvidia/pytorch:25.04-py3 into .venv
 # Always pin exact versions: package==x.y.z
+# Feature extraction (extract/, SPEC.md section 7), added 2026-11-26
+scikit-image==0.25.0      # impulse / salt / pepper noise (skimage.util.random_noise)
+imageio-ffmpeg==0.6.0     # static ffmpeg 7.0.2 (johnvansickle build) with libx265: fps=24 decoding, H.265 ABR
+av==14.0.1                # PyAV: container bit_rate for H.265 ABR (= ffprobe format.bit_rate)
+imageio==2.38.2           # dependency of scikit-image
+tifffile==2026.3.3        # dependency of scikit-image

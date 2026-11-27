@@ -1,0 +1,231 @@
+{
+  "spec_file": "SPEC.md",
+  "spec_sha256": "fb5554e5f107d64fde17623e0d6c88a41f258471c4b870413b5b91d948e7d9e9",
+  "docker_image": "tag:    nvcr.io/nvidia/pytorch:25.04-py3\ndigest: nvcr.io/nvidia/pytorch@sha256:d1eac6220dd98ef5870b1a76673cfb6f84451135a6d8a174cb92258a6bf4576d\nid:     sha256:43e6802c38a508fb7fb61b2733b7617550d221d03f97e0f6ebc8fc858dafc467\nrecorded: 2026-11-26\n",
+  "packages": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+79aa17489c.nv25.04",
+    "torchvision": "0.22.0a0",
+    "cuda": "12.9",
+    "cudnn": 90900,
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
+    "scikit-image": "0.25.0",
+    "pillow": "11.1.0",
+    "opencv": "4.10.0",
+    "av": "14.0.1",
+    "imageio-ffmpeg": "0.6.0",
+    "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers"
+  },
+  "frame_grid": {
+    "fps": 24,
+    "frames_per_step": 6,
+    "centre_index": 3,
+    "last_index": 5,
+    "decode": "ffmpeg -vf fps=24 -pix_fmt rgb24",
+    "steps": "floor(frames / 6)"
+  },
+  "backbone": {
+    "weights": "data/weights/tsn_r50_k400.pth",
+    "weights_sha256": "cc665e2a86857b4ff4873747ae4e98f9cd6de3f72111cf3379954f551cc63c49",
+    "preprocess": "PIL transforms.Resize(256) + CenterCrop(224) (before corruption), ImageNet mean/std",
+    "precision": "fp16 autocast, features stored float16",
+    "stats_last": "layer1 mean(256), layer1 std(256), layer2 mean(512), layer2 std(512); torch.std unbiased"
+  },
+  "corruptions": {
+    "params": {
+      "gaussian_noise": {
+        "3": 0.18,
+        "5": 0.38
+      },
+      "shot_noise": {
+        "3": 50,
+        "5": 15
+      },
+      "impulse_noise": {
+        "3": 0.09,
+        "5": 0.27
+      },
+      "salt_noise": {
+        "3": 0.09,
+        "5": 0.27
+      },
+      "pepper_noise": {
+        "3": 0.09,
+        "5": 0.27
+      },
+      "defocus_blur": {
+        "3": [
+          6,
+          0.5
+        ],
+        "5": [
+          10,
+          0.5
+        ]
+      },
+      "motion_blur": {
+        "3": [
+          15,
+          8
+        ],
+        "5": [
+          20,
+          15
+        ]
+      },
+      "zoom_blur": {
+        "3": "np.arange(1, 1.21, 0.02)",
+        "5": "np.arange(1, 1.31, 0.03)"
+      },
+      "rain": {
+        "3": {
+          "n": 770,
+          "L": 60,
+          "darken": 0.7
+        },
+        "5": {
+          "n": 400,
+          "L": 80,
+          "darken": 0.5
+        }
+      },
+      "contrast": {
+        "3": 0.3,
+        "5": 0.1
+      },
+      "jpeg": {
+        "3": 15,
+        "5": 7
+      },
+      "h265_abr": {
+        "3": 8,
+        "5": 32
+      }
+    },
+    "sources": {
+      "gaussian_noise": "Schiappa video_perturb.py:473-479 (ImageNet-C)",
+      "shot_noise": "Schiappa video_perturb.py:465-471 (milder than Yi/ImageNet-C; matches ViTTA's source-only results)",
+      "impulse_noise": "Schiappa video_perturb.py:457-463 (ImageNet-C)",
+      "salt_noise": "not in either codebase; impulse_noise with mode='salt' (our choice)",
+      "pepper_noise": "not in either codebase; impulse_noise with mode='pepper' (our choice)",
+      "defocus_blur": "Schiappa video_perturb.py:481-508 (ImageNet-C)",
+      "motion_blur": "Schiappa video_perturb.py:521-538 (ImageNet-C, ImageMagick/Wand); numpy re-implementation of the ImageMagick kernel after imagecorruptions (Michaelis et al. 2019). UNVERIFIED vs Wand.",
+      "zoom_blur": "Schiappa video_perturb.py:427-455 (ImageNet-C)",
+      "rain": "Yi create_mini_ssv2_c.py:26-103",
+      "contrast": "Yi create_mini_ssv2_c.py:105-111",
+      "jpeg": "Schiappa video_perturb.py:510-519 (ImageNet-C)",
+      "h265_abr": "Yi create_mini_ssv2_c.py:255-270"
+    },
+    "levels": [
+      3,
+      5
+    ],
+    "test_types": [
+      "gaussian_noise",
+      "shot_noise",
+      "impulse_noise",
+      "salt_noise",
+      "pepper_noise",
+      "defocus_blur",
+      "motion_blur",
+      "zoom_blur",
+      "rain",
+      "contrast",
+      "jpeg",
+      "h265_abr"
+    ],
+    "validation_types": [
+      "gaussian_noise",
+      "defocus_blur",
+      "motion_blur",
+      "rain",
+      "contrast",
+      "jpeg",
+      "h265_abr"
+    ],
+    "x265_params": "pools=1:frame-threads=1:wpp=0:lookahead-slices=0:lookahead-threads=0:log-level=error",
+    "reference_src_sha256": {
+      "schiappa_video_perturb.py": "694dce8470916ae65be6f01fcb257f204172d56ce58969cd115aa5281498eac5",
+      "yi_create_mini_ssv2_c.py": "3a83710026f482fa73beae717177ae7db3ad04c9d55c89cb4f63453e751dfc59"
+    }
+  },
+  "seeds": {
+    "base": "zlib.crc32(f\"{video}|{corruption}|{severity}\")",
+    "per_frame": "np.random.SeedSequence([base, frame_index_24fps]).generate_state(1)[0]",
+    "rng": "np.random.RandomState(seed); skimage random_noise(rng=seed)"
+  },
+  "conditions": {
+    "validation": [
+      "clean",
+      "gaussian_noise_s3",
+      "gaussian_noise_s5",
+      "defocus_blur_s3",
+      "defocus_blur_s5",
+      "motion_blur_s3",
+      "motion_blur_s5",
+      "rain_s3",
+      "rain_s5",
+      "contrast_s3",
+      "contrast_s5",
+      "jpeg_s3",
+      "jpeg_s5",
+      "h265_abr_s3",
+      "h265_abr_s5"
+    ],
+    "test": [
+      "clean",
+      "gaussian_noise_s3",
+      "gaussian_noise_s5",
+      "shot_noise_s3",
+      "shot_noise_s5",
+      "impulse_noise_s3",
+      "impulse_noise_s5",
+      "salt_noise_s3",
+      "salt_noise_s5",
+      "pepper_noise_s3",
+      "pepper_noise_s5",
+      "defocus_blur_s3",
+      "defocus_blur_s5",
+      "motion_blur_s3",
+      "motion_blur_s5",
+      "zoom_blur_s3",
+      "zoom_blur_s5",
+      "rain_s3",
+      "rain_s5",
+      "contrast_s3",
+      "contrast_s5",
+      "jpeg_s3",
+      "jpeg_s5",
+      "h265_abr_s3",
+      "h265_abr_s5"
+    ]
+  },
+  "chunk_steps": 128,
+  "created": "2026-11-26T06:48:05",
+  "history": [
+    {
+      "date": "2026-11-27T05:55:15",
+      "changed_types": [
+        "shot_noise"
+      ],
+      "old_params": {
+        "shot_noise": {
+          "3": 12,
+          "5": 3
+        }
+      },
+      "new_params": {
+        "shot_noise": {
+          "3": 50,
+          "5": 15
+        }
+      },
+      "old_spec_sha256": "dc21b6fce97c4390ac68113b5e6ce8d8a4048e8d930b150f83a0f26db639c953",
+      "reextracted_conditions": [
+        "shot_noise_s3",
+        "shot_noise_s5"
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@ async-lru==2.0.5
 attrs==25.3.0
 audioread==3.0.1
 autocommand==2.2.2
+av==14.0.1
 babel==2.17.0
 backports.tarfile==1.2.0
 beautifulsoup4==4.13.3
@@ -79,6 +80,8 @@ httpcore==1.0.7
 httpx==0.28.1
 hypothesis==6.130.8
 idna==3.10
+ImageIO==2.38.2
+imageio-ffmpeg==0.6.0
 importlib_metadata==8.0.0
 inflect==7.3.1
 iniconfig==2.1.0
@@ -240,6 +243,7 @@ rich==13.9.4
 rmm @ file:///rapids/rmm-25.2.0-cp312-cp312-linux_x86_64.whl#sha256=880f3afe1c9f1cdae2b0cff81200130627eaf3ff921f3f9c2e62bb6388566f75
 rpds-py==0.24.0
 safetensors==0.5.3
+scikit-image==0.25.0
 scikit-learn==1.6.1
 scipy==1.15.2
 Send2Trash==1.8.3
@@ -268,6 +272,7 @@ terminado==0.18.1
 thinc==8.2.5
 threadpoolctl==3.6.0
 thriftpy2 @ file:///rapids/thriftpy2-0.5.2-cp312-cp312-linux_x86_64.whl#sha256=ab77bd3d9997883452f5f4cec6a528ed8580b5a7c3e0d1eb775133350e1d8e8f
+tifffile==2026.3.3
 tinycss2==1.4.0
 tomli==2.0.1
 toolz @ file:///rapids/toolz-1.0.0-py3-none-any.whl#sha256=292c8f1c4e7516bf9086f8850935c799a874039c8bcf959d47b600e4c44a6236

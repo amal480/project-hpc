@@ -1,0 +1,128 @@
+# Feature extraction spec
+
+Fixed for the whole project. Change only by editing this file, and re-extract if anything below changes.
+Scope: test-time adaptation (TTA) for online action detection, following the video action
+recognition TTA setup of ViTTA (Lin et al., CVPR 2023).
+
+## 1. Data
+
+| Item | Choice |
+|---|---|
+| Dataset | THUMOS'14, 20 action classes + background |
+| Validation split | 200 annotated validation videos: train the GRU head (clean), tune TTA hyper-parameters (corrupted) |
+| Test split | 212 of 213 annotated test videos (`video_test_0001292` unavailable; it has only Ambiguous labels) |
+| Location on DGX | `~/tta/data/videos/{validation,test}/*.mp4`, annotations in `~/tta/data/annotations/` |
+
+## 2. Frame grid
+
+| Item | Choice | Source |
+|---|---|---|
+| Frame rate | Resample every video to exactly **24 fps** with ffmpeg (`-vf fps=24`), not `cv2.VideoCapture`, so the grid does not depend on the OpenCV version | LSTR, MiniROAD, TLS-RWKV, MAT |
+| Chunk | **6 frames = 0.25 s = one decision step** (4 Hz) | same |
+| Steps per video | `T = floor(number of 24 fps frames / 6)`; an incomplete last chunk is dropped |  |
+| Frames used per step | **both**: `centre` = index 3 of 6 (+0.125 s, as in LSTR) and `last` = index 5 of 6 (freshest). Both are inside the step, so both are causal. | LSTR (centre) |
+
+## 3. Backbone
+
+| Item | Choice |
+|---|---|
+| Model | MMAction2 TSN ResNet-50, Kinetics-400, RGB (`tsn_r50_320p_1x1x3_100e_kinetics400_rgb_20200702-cc665e2a.pth`, at `~/tta/data/weights/tsn_r50_k400.pth`), frozen, eval mode |
+| Input | RGB only (no optical flow: it dominates latency and breaks the 250 ms deadline) |
+| Preprocessing | MMAction2 test pipeline: resize short side to 256, centre crop 224, ImageNet mean/std |
+
+## 4. Corruptions
+
+| Item | Choice | Source |
+|---|---|---|
+| Types (12) | Gaussian noise, shot noise, impulse noise, salt noise, pepper noise, defocus blur, motion blur, zoom blur, rain, contrast, JPEG, H.265 ABR | ViTTA (CVPR 2023); same list in Zeng et al. (TCSVT 2025) |
+| Severity | **Levels 3 and 5**. Level 5 is the standard (ViTTA, EATA-C). Level 3 is the fallback if level 5 leaves too little signal to adapt. | ViTTA; EATA-C |
+| Implementation | Parameters copied from the two codebases ViTTA cites (table below). ViTTA itself publishes only the corrupted videos (level 5), not code or parameters. | ViTTA §4.1.2 |
+| Where applied | **Every frame.** Per-frame corruptions are applied **after** resize (short side 256) and centre crop (224), as in Yi et al. (`create_mini_kinetics_c.py`: `Resize(256)`, `CenterCrop(224)`, then the corruption). H.265 is applied by re-encoding the **original video file** with ffmpeg, before frame extraction, as in Yi et al. | Yi et al. code |
+
+### Corruption parameters (levels 3 and 5)
+
+Sources: **Yi** = `Newbeeyoung/Video-Corruption-Robustness/create_mini_ssv2_c.py` (Yi et al., NeurIPS 2021);
+**Schiappa** = `Maddy12/ActionRecognitionRobustnessEval/core/video_perturb.py` (Schiappa et al., CVPR 2023).
+Schiappa's per-frame values are the ImageNet-C values.
+
+| Corruption | Source | Formula | Level 3 | Level 5 |
+|---|---|---|---|---|
+| Gaussian noise | Schiappa | `clip(x + N(0, c))`, x in [0,1] | c = 0.18 | c = 0.38 |
+| Shot noise | Schiappa | `clip(Poisson(x*c)/c)` | c = 50 | c = 15 |
+| Impulse noise | Schiappa | `skimage.util.random_noise(x, mode='s&p', amount=c)` | c = 0.09 | c = 0.27 |
+| Salt noise | **not in either codebase**; same amounts as impulse with `mode='salt'` (our choice, state it in the paper) | | c = 0.09 | c = 0.27 |
+| Pepper noise | **not in either codebase**; same amounts as impulse with `mode='pepper'` (our choice) | | c = 0.09 | c = 0.27 |
+| Defocus blur | Schiappa | disk kernel (radius, alias blur), `cv2.filter2D` per channel | (6, 0.5) | (10, 0.5) |
+| Motion blur | Schiappa (ImageNet-C, ImageMagick/Wand) | `motion_blur(radius, sigma, angle ~ U(-45, 45))` per frame | (15, 8) | (20, 15) |
+| Zoom blur | Schiappa | mean of zoomed copies, factors | `arange(1, 1.21, 0.02)` | `arange(1, 1.31, 0.03)` |
+| Rain | Yi | lines: count = area // n, length L, slant ~ U(-10, 10) per frame, 3x3 blur, darken d | n = 770, L = 60, d = 0.7 | n = 400, L = 80, d = 0.5 |
+| Contrast | Yi | `clip((x - mean)*c + mean)` | c = 0.3 | c = 0.1 |
+| JPEG | Schiappa | PIL JPEG quality | q = 15 | q = 7 |
+| H.265 ABR | Yi | ffmpeg `libx265`, `-b:v = -maxrate = -bufsize = original bitrate / c` | c = 8 | c = 32 |
+
+Notes:
+- Shot noise differs between the two codebases: Yi uses `[60, 25, 12, 5, 3]` (ImageNet-C), Schiappa a milder
+  `[250, 100, 50, 30, 15]` (`core/video_perturb.py:465-471`). We use **Schiappa's**: ViTTA's source-only
+  results (shot noise keeps 75-81% of clean accuracy, far milder than Gaussian noise) match Schiappa's values,
+  not Yi's. Changed 2026-11-27; the first extraction used Yi's values (level 3: 9.2 mAP, level 5: 2.2 mAP,
+  about as harsh as Gaussian noise). Those features are kept in `data/features_old/shot_noise_yi/`.
+- Motion blur differs too: Yi's `motion_blur` is a temporal average of +/-c neighbouring frames
+  (c = 7 at level 3, 11 at level 5); Schiappa's is ImageNet-C camera-shake blur per frame. ViTTA describes it as
+  camera shake, so we use Schiappa's. ImageMagick (Wand) is not in the Docker image and cannot be installed
+  without root; use a numpy re-implementation of the ImageNet-C motion-blur kernel and verify it on a few frames
+  against Wand output (e.g. on the laptop).
+- All random draws (noise, rain lines and slant, motion-blur angle) use the fixed seed below.
+- For reference, the old laptop features used Gaussian std 0.18 and JPEG 15 (= level 3) and defocus radius 4 (= level 2).
+| Randomness | Fixed seed per (video, corruption, severity), e.g. `crc32(f"{video}|{corruption}|{severity}")`, so every run and machine gives identical corrupted frames | ImageNet-C ships fixed files |
+| Splits | **Test:** all 12 types at levels 3 and 5 (final results). **Validation:** only the 7 tuning types at levels 3 and 5 (hyper-parameter tuning). Hyper-parameters are tuned on validation only, never on test. |  |
+| Use of the 12 | Tuning and ablations use a 7-type subset, one per family: **Gaussian noise, defocus blur, motion blur, rain, contrast, JPEG, H.265 ABR** (validation videos). **Final tables report all 12** on test, plus their mean. | ViTTA; Zeng et al. (TCSVT 2025) report all 12 |
+| Public data | No public corrupted THUMOS'14 exists for this setting: ViTTA and Yi et al. release only UCF101 / Kinetics / SSv2; THUMOS14-C (Zeng et al., CVPR 2024) releases code only and corrupts 1/5/10% of frames, not every frame. We generate our own with the same parameters, as each of those papers did for its datasets. | checked 2026-11-26 |
+
+Conditions per video: test `clean` + 12 types x 2 levels = **25**; validation `clean` + 7 types x 2 levels = **15**.
+Condition names: `clean`, `<type>_s3`, `<type>_s5` (e.g. `gaussian_noise_s5`, `h265_abr_s3`).
+
+## 5. What is saved per step
+
+| Output | Frames | Shape per video | Purpose |
+|---|---|---|---|
+| `feat_last` | last | `[T, 2048]` float16 | Detector input (main) |
+| `feat_centre` | centre | `[T, 2048]` float16 | Detector input (LSTR-standard comparison) |
+| `stats_last` | last | `[T, 1536]` float16: per-channel spatial mean and std after layer1 (256 + 256) and layer2 (512 + 512) | Shift alarm (early layers detect corruption; final feature does not) |
+
+Statistics come from the **same forward pass** as `feat_last`, as a real-time system would compute them.
+Late-layer statistics are not saved: adaptation inside the backbone (ViTTA, BN-adapt, TENT, EATA) must
+run the backbone live on the video anyway, so it does not use stored features.
+
+## 6. Output layout and size
+
+```
+~/tta/data/features/
+  feat_last/<condition>/<video>.npy
+  feat_centre/<condition>/<video>.npy
+  stats_last/<condition>/<video>.npy
+  meta.json        # this spec's version, image digest, package versions, corruption parameters, seeds
+```
+
+Steps: 167,028 (validation) + 183,629 (test). Step-conditions: 167,028 x 15 + 183,629 x 25 = 7,096,145.
+Estimated size (float16): `feat_last` 7,096,145 x 2048 x 2 B = **29 GB**, `feat_centre` **29 GB**,
+`stats_last` 7,096,145 x 1536 x 2 B = **22 GB**, total **about 80 GB**. Check `df -h ~` and get approval before starting.
+
+## 7. Environment
+
+- Docker image `nvcr.io/nvidia/pytorch:25.04-py3` only (see `~/tta/CLAUDE.md`), venv `~/tta/.venv`.
+- ffmpeg (and any extra packages, e.g. for the Yi et al. corruptions) installed in the venv or a
+  user-level static binary, pinned in `requirements.txt`.
+- One GPU, chosen with `nvidia-smi`; DataLoader `num_workers` 8 or fewer.
+- The run is resumable: finished `<video>.npy` files are skipped.
+
+## 8. Checks before using the features
+
+1. **Step counts:** for every test video, `T` matches `lengths.json` from the old laptop features
+   (small differences can come from the ffmpeg resampling; list any mismatches).
+2. **Same backbone output:** on 3 clean test videos, cosine similarity between new and old
+   `feat_last` is close to 1.0 (old features: `data/features/resnet50_k400_24fps_last/clean`).
+3. **Clean mAP:** train the GRU head (3 seeds) on new clean validation `feat_last` and evaluate on clean
+   test. Expect about **51.8** (old last-frame result) and about **50.2** for `feat_centre`.
+4. **Corrupted mAP:** no-adaptation mAP for each corruption at levels 3 and 5. If level 5 is near 0 for
+   most types, use level 3 as the main setting.
+5. **Determinism:** re-run one corrupted video; the output must be bit-identical.

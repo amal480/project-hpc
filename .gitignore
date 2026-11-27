@@ -3,9 +3,12 @@
 __pycache__/
 *.pyc
 
-# Large data and outputs
+# Large data and outputs (THUMOS videos, ~80 GB of features, logs): never commit
 data/
 out/
+
+# Third-party reference code (license not confirmed); sha256 recorded in extract/corruptions.py
+extract/reference_src/
 
 # Model checkpoints (~23 MB each); keep them on disk, not in git
 *.pt

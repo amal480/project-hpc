@@ -43,6 +43,18 @@ docker run --rm --name tve25csai03_<job> \
   `docker logs -f tve25csai03_<job>`.
 - Folders: `tta/baseline`, `tta/data`, `tta/out` (write outputs here).
 
+## Features (SPEC.md)
+
+- Extracted by `extract/extract.py` into `data/features/` (meta.json records spec hash, versions, params, seeds).
+  Old laptop features (reference only): `data/features_old/`.
+- **Step counts: always use T from the new feature files** (`feat_last/clean/<video>.npy`.shape[0]),
+  never the old `baseline/lengths.json`. ffmpeg's exact 24 fps grid can give one more step than the old
+  OpenCV grid (e.g. video_test_0000004: 135 vs 134). Labels and evaluation must follow the new T.
+- TODO (later): verify the numpy motion blur (`extract/corruptions.py`) against ImageMagick/Wand on ~20
+  frames, e.g. in a user-level conda-forge imagemagick env. If it differs, re-extract only the
+  `motion_blur_s3` / `motion_blur_s5` conditions.
+- Full run 2026-11-26: 16 workers for this one job (load 12.6 / 256 threads at start), GPU 3.
+
 ## Environment tracking (rules)
 
 - **Always run scripts with `/workspace/tta/.venv/bin/python`**, never plain `python`.
