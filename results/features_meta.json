@@ -1,6 +1,6 @@
 {
   "spec_file": "SPEC.md",
-  "spec_sha256": "fb5554e5f107d64fde17623e0d6c88a41f258471c4b870413b5b91d948e7d9e9",
+  "spec_sha256": "cd5fe3ac9f87e0c28f696622ff44764b37230edfc6a2e3c589bc7d4ffc324649",
   "docker_image": "tag:    nvcr.io/nvidia/pytorch:25.04-py3\ndigest: nvcr.io/nvidia/pytorch@sha256:d1eac6220dd98ef5870b1a76673cfb6f84451135a6d8a174cb92258a6bf4576d\nid:     sha256:43e6802c38a508fb7fb61b2733b7617550d221d03f97e0f6ebc8fc858dafc467\nrecorded: 2026-11-26\n",
   "packages": {
     "python": "3.12.3",
@@ -226,6 +226,14 @@
         "shot_noise_s3",
         "shot_noise_s5"
       ]
+    },
+    {
+      "date": "2026-11-27T14:59:47",
+      "changed_types": [],
+      "old_spec_sha256": "fb5554e5f107d64fde17623e0d6c88a41f258471c4b870413b5b91d948e7d9e9",
+      "new_spec_sha256": "cd5fe3ac9f87e0c28f696622ff44764b37230edfc6a2e3c589bc7d4ffc324649",
+      "reextracted_conditions": [],
+      "note": "SPEC.md text only: severity/protocol decision, ViTTA calibration notes, check 3/4 results; no parameter change"
     }
   ]
 }

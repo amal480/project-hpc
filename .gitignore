@@ -16,3 +16,4 @@ extract/reference_src/
 *.ckpt
 *.npz
 *.npy
+*.zip
