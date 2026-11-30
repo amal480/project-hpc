@@ -1,0 +1,38 @@
+{
+ "choice": "b",
+ "decided": "2026-11-30, by the project lead (pre-registered rule gave a; see RESULTS.md)",
+ "backbone": "experiments/source_model/out/ckpt_b_backbone_s0.pt",
+ "features": "data/features_b",
+ "main_head": {
+  "head": "experiments/source_model/out/ckpt_b_head_s0.pt",
+  "norm": "experiments/source_model/out/head_a_norm.npz",
+  "clean_test_mAP": 53.8,
+  "seeds": 1
+ },
+ "fresh_heads": {
+  "heads": [
+   "experiments/source_model/out/head_b_s0.pt",
+   "experiments/source_model/out/head_b_s1.pt",
+   "experiments/source_model/out/head_b_s2.pt"
+  ],
+  "norm": "experiments/source_model/out/head_b_norm.npz",
+  "clean_test_mAP": "52.3 +- 0.6"
+ },
+ "split_file": "splits/heldout20.txt",
+ "rule_outcome": {
+  "choice": "a",
+  "rule": "b iff mean held-out(b fresh GRU) >= mean held-out(a) + 1.0",
+  "a_heldout_mean": 55.16826653703611,
+  "b_heldout_mean": 54.96315265625552,
+  "threshold": 56.16826653703611,
+  "backbone": "out/ckpt_a_backbone.pt",
+  "features": "data/features_a",
+  "heads": [
+   "out/head_a_s0.pt",
+   "out/head_a_s1.pt",
+   "out/head_a_s2.pt"
+  ],
+  "norm": "out/head_a_norm.npz",
+  "split_file": "splits/heldout20.txt"
+ }
+}

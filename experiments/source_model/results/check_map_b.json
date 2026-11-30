@@ -1,0 +1,80 @@
+{
+  "env": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+79aa17489c.nv25.04",
+    "cuda": "12.9",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "name": "b",
+  "kind": "feat_last",
+  "date": "2026-11-30",
+  "split_file": "splits/heldout20.txt",
+  "split_sha256": "2f3d7402835be7c5cb7ecce1f3bc5660f9abccb5a6880defb3402caeb6e906e7",
+  "split_label": "new split (train.md Step 0)",
+  "feat": "data/features_b",
+  "feat_spec_sha256": "0a51598b25ae43a2976e95fd80fbe690c1bd45ca1a20afbf0dc5c3c5514e4eef",
+  "feat_backbone": {
+    "weights": "data/weights/tsn_r50_k400.pth",
+    "weights_sha256": "cc665e2a86857b4ff4873747ae4e98f9cd6de3f72111cf3379954f551cc63c49",
+    "preprocess": "PIL transforms.Resize(256) + CenterCrop(224) (before corruption), ImageNet mean/std",
+    "precision": "fp16 autocast, features stored float16",
+    "stats_last": "layer1 mean(256), layer1 std(256), layer2 mean(512), layer2 std(512); torch.std unbiased",
+    "backbone_ckpt": "experiments/source_model/out/ckpt_b_backbone_s0.pt",
+    "backbone_ckpt_sha256": "ac29c06a9f69bb0c47e59edcd144d0356c01a763a94e65ddaa0254cb3856a1b6"
+  },
+  "seeds": 3,
+  "train_videos": 180,
+  "heldout_videos": [
+    "video_validation_0000051",
+    "video_validation_0000154",
+    "video_validation_0000164",
+    "video_validation_0000182",
+    "video_validation_0000188",
+    "video_validation_0000209",
+    "video_validation_0000268",
+    "video_validation_0000320",
+    "video_validation_0000364",
+    "video_validation_0000416",
+    "video_validation_0000482",
+    "video_validation_0000663",
+    "video_validation_0000688",
+    "video_validation_0000785",
+    "video_validation_0000858",
+    "video_validation_0000906",
+    "video_validation_0000932",
+    "video_validation_0000937",
+    "video_validation_0000946",
+    "video_validation_0000989"
+  ],
+  "test_videos": 212,
+  "held_out_mAP": [
+    55.214981019272315,
+    54.32630663801227,
+    55.34817031148196
+  ],
+  "held_out_mAP_mean": 54.96315265625552,
+  "held_out_mAP_std": 0.45358901008441027,
+  "hyper": {
+    "epochs": 25,
+    "iters": 100,
+    "batch": 32,
+    "clip": 128,
+    "warm": 32,
+    "lr": 0.001
+  },
+  "old_clean_mAP": 51.8,
+  "conditions": {
+    "clean": {
+      "mAP_mean": 52.296466763949816,
+      "mAP_std": 0.6070662167934614,
+      "per_seed": [
+        52.84125761075338,
+        51.4494442551377,
+        52.59869842595838
+      ],
+      "drop_vs_clean": 0.0
+    }
+  }
+}

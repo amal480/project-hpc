@@ -1,0 +1,475 @@
+2026-11-30 06:16:09 ### stage 2: seeds 0, 1, 2 in parallel, 5 data workers each (load 420.34), commit 82075ac280c81fcc4fbd96eafca37040114ee5b0
+stage 2 seed 0: best epoch 6, held-out 57.05, 14.7 min, peak 6.6 GiB, frozen diff 0
+stage 2 seed 1: best epoch 5, held-out 56.07, 14.8 min, peak 6.6 GiB, frozen diff 0
+stage 2 seed 2: best epoch 10, held-out 56.35, 14.7 min, peak 6.6 GiB, frozen diff 0
+2026-11-30 06:31:15 ### (b) clean extraction with the seed-0 backbone from raw video (8 workers, load 398.76)
+2026-11-30 06:31:19  412 units to do, 0 already done; out=data/features_b workers=8 chunk=128 gpu=NVIDIA A100-SXM4-80GB
+[1/412] validation video_validation_0000984 clean T=185 cpu=2.7s | elapsed 0.1 min, ETA 0.36 h, 58 steps/s, GPU busy 62%
+[2/412] test video_test_0001135 clean T=190 cpu=4.1s | elapsed 0.1 min, ETA 0.19 h, 113 steps/s, GPU busy 63%
+[3/412] test video_test_0000560 clean T=200 cpu=4.1s | elapsed 0.1 min, ETA 0.13 h, 172 steps/s, GPU busy 63%
+[4/412] test video_test_0000765 clean T=468 cpu=8.6s | elapsed 0.1 min, ETA 0.16 h, 187 steps/s, GPU busy 49%
+[5/412] test video_test_0001040 clean T=707 cpu=11.1s | elapsed 0.1 min, ETA 0.14 h, 277 steps/s, GPU busy 47%
+[6/412] test video_test_0000426 clean T=612 cpu=8.8s | elapsed 0.1 min, ETA 0.14 h, 308 steps/s, GPU busy 42%
+[7/412] validation video_validation_0000941 clean T=925 cpu=15.9s | elapsed 0.2 min, ETA 0.16 h, 341 steps/s, GPU busy 37%
+[8/412] validation video_validation_0000670 clean T=545 cpu=10.6s | elapsed 0.2 min, ETA 0.14 h, 373 steps/s, GPU busy 36%
+[9/412] test video_test_0001447 clean T=919 cpu=17.8s | elapsed 0.2 min, ETA 0.14 h, 423 steps/s, GPU busy 36%
+[10/412] validation video_validation_0000057 clean T=910 cpu=8.6s | elapsed 0.2 min, ETA 0.15 h, 421 steps/s, GPU busy 33%
+[11/412] test video_test_0001276 clean T=249 cpu=2.9s | elapsed 0.2 min, ETA 0.15 h, 395 steps/s, GPU busy 32%
+[12/412] validation video_validation_0000908 clean T=1054 cpu=23.0s | elapsed 0.3 min, ETA 0.14 h, 462 steps/s, GPU busy 32%
+[13/412] test video_test_0000250 clean T=848 cpu=16.3s | elapsed 0.3 min, ETA 0.13 h, 496 steps/s, GPU busy 32%
+[14/412] validation video_validation_0000169 clean T=776 cpu=15.5s | elapsed 0.3 min, ETA 0.14 h, 493 steps/s, GPU busy 32%
+[15/412] test video_test_0000714 clean T=717 cpu=13.2s | elapsed 0.3 min, ETA 0.14 h, 497 steps/s, GPU busy 32%
+[16/412] test video_test_0000940 clean T=372 cpu=7.0s | elapsed 0.3 min, ETA 0.13 h, 493 steps/s, GPU busy 31%
+[17/412] test video_test_0000308 clean T=968 cpu=10.3s | elapsed 0.3 min, ETA 0.13 h, 533 steps/s, GPU busy 31%
+[18/412] validation video_validation_0000204 clean T=1177 cpu=22.3s | elapsed 0.3 min, ETA 0.12 h, 583 steps/s, GPU busy 31%
+[19/412] test video_test_0001281 clean T=281 cpu=3.9s | elapsed 0.3 min, ETA 0.12 h, 584 steps/s, GPU busy 31%
+[20/412] test video_test_0000254 clean T=839 cpu=16.7s | elapsed 0.4 min, ETA 0.12 h, 596 steps/s, GPU busy 30%
+[21/412] test video_test_0000611 clean T=714 cpu=8.7s | elapsed 0.4 min, ETA 0.12 h, 588 steps/s, GPU busy 30%
+[22/412] test video_test_0000046 clean T=711 cpu=8.2s | elapsed 0.4 min, ETA 0.12 h, 597 steps/s, GPU busy 30%
+[23/412] validation video_validation_0000487 clean T=1229 cpu=16.5s | elapsed 0.4 min, ETA 0.11 h, 637 steps/s, GPU busy 30%
+[24/412] test video_test_0001549 clean T=459 cpu=6.1s | elapsed 0.4 min, ETA 0.11 h, 644 steps/s, GPU busy 30%
+[25/412] validation video_validation_0000055 clean T=651 cpu=8.3s | elapsed 0.4 min, ETA 0.11 h, 662 steps/s, GPU busy 31%
+[26/412] validation video_validation_0000986 clean T=80 cpu=1.3s | elapsed 0.4 min, ETA 0.10 h, 664 steps/s, GPU busy 31%
+[27/412] validation video_validation_0000688 clean T=528 cpu=9.8s | elapsed 0.4 min, ETA 0.10 h, 669 steps/s, GPU busy 31%
+[28/412] validation video_validation_0000312 clean T=317 cpu=4.4s | elapsed 0.5 min, ETA 0.10 h, 642 steps/s, GPU busy 31%
+[29/412] validation video_validation_0000270 clean T=270 cpu=4.7s | elapsed 0.5 min, ETA 0.10 h, 640 steps/s, GPU busy 31%
+[30/412] validation video_validation_0000266 clean T=685 cpu=10.5s | elapsed 0.5 min, ETA 0.10 h, 643 steps/s, GPU busy 31%
+[31/412] validation video_validation_0000281 clean T=911 cpu=9.9s | elapsed 0.5 min, ETA 0.10 h, 646 steps/s, GPU busy 31%
+[32/412] test video_test_0000771 clean T=892 cpu=7.5s | elapsed 0.5 min, ETA 0.10 h, 641 steps/s, GPU busy 31%
+[33/412] validation video_validation_0000486 clean T=766 cpu=14.6s | elapsed 0.6 min, ETA 0.11 h, 640 steps/s, GPU busy 30%
+[34/412] test video_test_0000622 clean T=821 cpu=10.0s | elapsed 0.6 min, ETA 0.10 h, 654 steps/s, GPU busy 30%
+[35/412] validation video_validation_0000682 clean T=676 cpu=14.4s | elapsed 0.6 min, ETA 0.10 h, 660 steps/s, GPU busy 30%
+[36/412] test video_test_0000991 clean T=329 cpu=6.1s | elapsed 0.6 min, ETA 0.11 h, 612 steps/s, GPU busy 30%
+[37/412] validation video_validation_0000662 clean T=392 cpu=5.9s | elapsed 0.6 min, ETA 0.11 h, 621 steps/s, GPU busy 30%
+[38/412] test video_test_0000423 clean T=837 cpu=10.3s | elapsed 0.6 min, ETA 0.10 h, 639 steps/s, GPU busy 30%
+[39/412] test video_test_0000464 clean T=2840 cpu=57.2s | elapsed 0.6 min, ETA 0.10 h, 698 steps/s, GPU busy 30%
+[40/412] validation video_validation_0000414 clean T=1211 cpu=16.8s | elapsed 0.6 min, ETA 0.10 h, 725 steps/s, GPU busy 30%
+[41/412] test video_test_0000062 clean T=59 cpu=0.7s | elapsed 0.7 min, ETA 0.10 h, 721 steps/s, GPU busy 30%
+[42/412] test video_test_0000188 clean T=2154 cpu=28.2s | elapsed 0.7 min, ETA 0.10 h, 727 steps/s, GPU busy 29%
+[43/412] test video_test_0001209 clean T=1404 cpu=20.6s | elapsed 0.7 min, ETA 0.10 h, 729 steps/s, GPU busy 29%
+[44/412] validation video_validation_0000177 clean T=606 cpu=9.5s | elapsed 0.7 min, ETA 0.10 h, 736 steps/s, GPU busy 29%
+[45/412] test video_test_0000882 clean T=993 cpu=13.8s | elapsed 0.7 min, ETA 0.10 h, 746 steps/s, GPU busy 29%
+[46/412] validation video_validation_0000905 clean T=676 cpu=12.9s | elapsed 0.8 min, ETA 0.10 h, 749 steps/s, GPU busy 29%
+[47/412] validation video_validation_0000985 clean T=745 cpu=13.9s | elapsed 0.8 min, ETA 0.10 h, 754 steps/s, GPU busy 28%
+[48/412] validation video_validation_0000851 clean T=124 cpu=1.3s | elapsed 0.8 min, ETA 0.10 h, 747 steps/s, GPU busy 28%
+[49/412] test video_test_0000691 clean T=708 cpu=13.0s | elapsed 0.8 min, ETA 0.10 h, 758 steps/s, GPU busy 28%
+[50/412] test video_test_0000624 clean T=479 cpu=8.4s | elapsed 0.8 min, ETA 0.10 h, 734 steps/s, GPU busy 29%
+[51/412] test video_test_0000847 clean T=944 cpu=13.5s | elapsed 0.8 min, ETA 0.10 h, 752 steps/s, GPU busy 29%
+[52/412] validation video_validation_0000263 clean T=189 cpu=3.3s | elapsed 0.8 min, ETA 0.10 h, 756 steps/s, GPU busy 29%
+[53/412] validation video_validation_0000936 clean T=169 cpu=1.7s | elapsed 0.8 min, ETA 0.09 h, 748 steps/s, GPU busy 29%
+[54/412] validation video_validation_0000315 clean T=638 cpu=10.8s | elapsed 0.9 min, ETA 0.09 h, 740 steps/s, GPU busy 29%
+[55/412] test video_test_0000448 clean T=401 cpu=4.6s | elapsed 0.9 min, ETA 0.10 h, 729 steps/s, GPU busy 29%
+[56/412] test video_test_0001484 clean T=819 cpu=12.7s | elapsed 0.9 min, ETA 0.09 h, 743 steps/s, GPU busy 29%
+[57/412] validation video_validation_0000269 clean T=87 cpu=1.8s | elapsed 0.9 min, ETA 0.09 h, 729 steps/s, GPU busy 29%
+[58/412] validation video_validation_0000363 clean T=2986 cpu=57.2s | elapsed 0.9 min, ETA 0.09 h, 760 steps/s, GPU busy 28%
+[59/412] test video_test_0001339 clean T=625 cpu=11.8s | elapsed 0.9 min, ETA 0.09 h, 759 steps/s, GPU busy 28%
+[60/412] validation video_validation_0000163 clean T=935 cpu=17.9s | elapsed 1.0 min, ETA 0.09 h, 760 steps/s, GPU busy 28%
+[61/412] validation video_validation_0000170 clean T=863 cpu=15.7s | elapsed 1.1 min, ETA 0.10 h, 688 steps/s, GPU busy 27%
+[62/412] test video_test_0001134 clean T=735 cpu=13.0s | elapsed 1.1 min, ETA 0.10 h, 691 steps/s, GPU busy 27%
+[63/412] test video_test_0001314 clean T=1379 cpu=23.3s | elapsed 1.1 min, ETA 0.10 h, 695 steps/s, GPU busy 26%
+[64/412] validation video_validation_0000364 clean T=450 cpu=8.8s | elapsed 1.2 min, ETA 0.11 h, 669 steps/s, GPU busy 26%
+[65/412] test video_test_0001201 clean T=1651 cpu=32.4s | elapsed 1.2 min, ETA 0.11 h, 686 steps/s, GPU busy 26%
+[66/412] test video_test_0000319 clean T=555 cpu=8.8s | elapsed 1.2 min, ETA 0.11 h, 685 steps/s, GPU busy 26%
+[67/412] test video_test_0001522 clean T=185 cpu=2.1s | elapsed 1.2 min, ETA 0.11 h, 677 steps/s, GPU busy 26%
+[68/412] validation video_validation_0000056 clean T=550 cpu=5.5s | elapsed 1.2 min, ETA 0.10 h, 680 steps/s, GPU busy 26%
+[69/412] test video_test_0001268 clean T=378 cpu=6.3s | elapsed 1.3 min, ETA 0.11 h, 651 steps/s, GPU busy 26%
+[70/412] test video_test_0001496 clean T=603 cpu=12.7s | elapsed 1.3 min, ETA 0.11 h, 649 steps/s, GPU busy 26%
+[71/412] validation video_validation_0000205 clean T=2146 cpu=41.2s | elapsed 1.3 min, ETA 0.11 h, 674 steps/s, GPU busy 26%
+[72/412] validation video_validation_0000412 clean T=1534 cpu=26.0s | elapsed 1.3 min, ETA 0.11 h, 680 steps/s, GPU busy 26%
+[73/412] test video_test_0000357 clean T=507 cpu=6.7s | elapsed 1.4 min, ETA 0.11 h, 680 steps/s, GPU busy 26%
+[74/412] test video_test_0000011 clean T=316 cpu=4.1s | elapsed 1.4 min, ETA 0.10 h, 683 steps/s, GPU busy 26%
+[75/412] test video_test_0000051 clean T=464 cpu=5.0s | elapsed 1.4 min, ETA 0.10 h, 677 steps/s, GPU busy 26%
+[76/412] test video_test_0001098 clean T=665 cpu=11.6s | elapsed 1.4 min, ETA 0.11 h, 663 steps/s, GPU busy 26%
+[77/412] validation video_validation_0000685 clean T=516 cpu=7.1s | elapsed 1.4 min, ETA 0.10 h, 667 steps/s, GPU busy 26%
+[78/412] validation video_validation_0000854 clean T=67 cpu=1.0s | elapsed 1.4 min, ETA 0.10 h, 663 steps/s, GPU busy 26%
+[79/412] test video_test_0001463 clean T=426 cpu=4.7s | elapsed 1.5 min, ETA 0.10 h, 658 steps/s, GPU busy 26%
+[80/412] validation video_validation_0000179 clean T=742 cpu=12.2s | elapsed 1.5 min, ETA 0.10 h, 661 steps/s, GPU busy 26%
+[81/412] test video_test_0000028 clean T=583 cpu=6.5s | elapsed 1.5 min, ETA 0.10 h, 656 steps/s, GPU busy 26%
+[82/412] test video_test_0000372 clean T=1175 cpu=14.6s | elapsed 1.5 min, ETA 0.10 h, 668 steps/s, GPU busy 26%
+[83/412] test video_test_0001433 clean T=78 cpu=0.7s | elapsed 1.5 min, ETA 0.10 h, 669 steps/s, GPU busy 26%
+[84/412] validation video_validation_0000289 clean T=525 cpu=5.4s | elapsed 1.5 min, ETA 0.10 h, 667 steps/s, GPU busy 26%
+[85/412] test video_test_0001343 clean T=1664 cpu=31.5s | elapsed 1.6 min, ETA 0.10 h, 673 steps/s, GPU busy 26%
+[86/412] test video_test_0000392 clean T=441 cpu=7.3s | elapsed 1.6 min, ETA 0.10 h, 667 steps/s, GPU busy 26%
+[87/412] test video_test_0000353 clean T=288 cpu=3.4s | elapsed 1.6 min, ETA 0.10 h, 668 steps/s, GPU busy 26%
+[88/412] test video_test_0001409 clean T=690 cpu=14.0s | elapsed 1.6 min, ETA 0.10 h, 663 steps/s, GPU busy 26%
+[89/412] validation video_validation_0000168 clean T=547 cpu=10.9s | elapsed 1.6 min, ETA 0.10 h, 658 steps/s, GPU busy 26%
+[90/412] validation video_validation_0000053 clean T=788 cpu=15.0s | elapsed 1.7 min, ETA 0.10 h, 655 steps/s, GPU busy 26%
+[91/412] validation video_validation_0000317 clean T=856 cpu=12.4s | elapsed 1.7 min, ETA 0.10 h, 653 steps/s, GPU busy 26%
+[92/412] test video_test_0000538 clean T=729 cpu=10.9s | elapsed 1.7 min, ETA 0.10 h, 654 steps/s, GPU busy 26%
+[93/412] test video_test_0000854 clean T=908 cpu=13.3s | elapsed 1.8 min, ETA 0.10 h, 634 steps/s, GPU busy 25%
+[94/412] validation video_validation_0000268 clean T=1225 cpu=21.7s | elapsed 1.8 min, ETA 0.10 h, 640 steps/s, GPU busy 25%
+[95/412] test video_test_0001207 clean T=4414 cpu=80.9s | elapsed 1.8 min, ETA 0.10 h, 678 steps/s, GPU busy 25%
+[96/412] test video_test_0001446 clean T=1142 cpu=19.0s | elapsed 1.8 min, ETA 0.10 h, 688 steps/s, GPU busy 25%
+[97/412] validation video_validation_0000687 clean T=130 cpu=2.4s | elapsed 1.8 min, ETA 0.10 h, 687 steps/s, GPU busy 25%
+[98/412] validation video_validation_0000787 clean T=157 cpu=2.7s | elapsed 1.8 min, ETA 0.10 h, 681 steps/s, GPU busy 25%
+[99/412] validation video_validation_0000167 clean T=843 cpu=17.3s | elapsed 1.9 min, ETA 0.10 h, 669 steps/s, GPU busy 25%
+[100/412] validation video_validation_0000783 clean T=788 cpu=10.8s | elapsed 1.9 min, ETA 0.10 h, 676 steps/s, GPU busy 25%
+[101/412] validation video_validation_0000052 clean T=665 cpu=11.1s | elapsed 1.9 min, ETA 0.10 h, 668 steps/s, GPU busy 25%
+[102/412] validation video_validation_0000313 clean T=526 cpu=7.2s | elapsed 2.0 min, ETA 0.10 h, 665 steps/s, GPU busy 25%
+[103/412] validation video_validation_0000666 clean T=5637 cpu=109.7s | elapsed 2.0 min, ETA 0.10 h, 712 steps/s, GPU busy 25%
+[104/412] test video_test_0000324 clean T=596 cpu=11.7s | elapsed 2.0 min, ETA 0.10 h, 695 steps/s, GPU busy 25%
+[105/412] test video_test_0000220 clean T=983 cpu=19.4s | elapsed 2.0 min, ETA 0.10 h, 702 steps/s, GPU busy 25%
+[106/412] test video_test_0000793 clean T=6693 cpu=124.5s | elapsed 2.1 min, ETA 0.10 h, 741 steps/s, GPU busy 25%
+[107/412] validation video_validation_0000162 clean T=792 cpu=14.7s | elapsed 2.1 min, ETA 0.10 h, 740 steps/s, GPU busy 25%
+[108/412] test video_test_0001313 clean T=695 cpu=9.6s | elapsed 2.1 min, ETA 0.10 h, 739 steps/s, GPU busy 25%
+[109/412] test video_test_0000730 clean T=425 cpu=8.7s | elapsed 2.1 min, ETA 0.10 h, 740 steps/s, GPU busy 25%
+[110/412] validation video_validation_0000311 clean T=2796 cpu=45.2s | elapsed 2.1 min, ETA 0.10 h, 757 steps/s, GPU busy 25%
+[111/412] validation video_validation_0000947 clean T=393 cpu=4.0s | elapsed 2.1 min, ETA 0.10 h, 755 steps/s, GPU busy 25%
+[112/412] test video_test_0000839 clean T=1531 cpu=29.3s | elapsed 2.1 min, ETA 0.10 h, 765 steps/s, GPU busy 25%
+[113/412] validation video_validation_0000060 clean T=748 cpu=9.1s | elapsed 2.2 min, ETA 0.10 h, 764 steps/s, GPU busy 25%
+[114/412] validation video_validation_0000860 clean T=124 cpu=1.5s | elapsed 2.2 min, ETA 0.09 h, 759 steps/s, GPU busy 25%
+[115/412] validation video_validation_0000489 clean T=807 cpu=14.8s | elapsed 2.2 min, ETA 0.10 h, 754 steps/s, GPU busy 25%
+[116/412] test video_test_0001162 clean T=483 cpu=8.4s | elapsed 2.2 min, ETA 0.09 h, 751 steps/s, GPU busy 25%
+[117/412] validation video_validation_0000261 clean T=93 cpu=1.2s | elapsed 2.2 min, ETA 0.09 h, 747 steps/s, GPU busy 25%
+[118/412] validation video_validation_0000153 clean T=685 cpu=13.5s | elapsed 2.3 min, ETA 0.09 h, 746 steps/s, GPU busy 25%
+[119/412] validation video_validation_0000946 clean T=373 cpu=3.8s | elapsed 2.3 min, ETA 0.09 h, 746 steps/s, GPU busy 25%
+[120/412] test video_test_0001307 clean T=818 cpu=9.3s | elapsed 2.3 min, ETA 0.09 h, 748 steps/s, GPU busy 25%
+[121/412] test video_test_0000007 clean T=1931 cpu=16.6s | elapsed 2.3 min, ETA 0.09 h, 756 steps/s, GPU busy 25%
+[122/412] test video_test_0001080 clean T=276 cpu=3.0s | elapsed 2.3 min, ETA 0.09 h, 757 steps/s, GPU busy 25%
+[123/412] validation video_validation_0000209 clean T=2304 cpu=37.3s | elapsed 2.3 min, ETA 0.09 h, 773 steps/s, GPU busy 25%
+[124/412] validation video_validation_0000485 clean T=1099 cpu=18.1s | elapsed 2.3 min, ETA 0.09 h, 779 steps/s, GPU busy 25%
+[125/412] validation video_validation_0000949 clean T=80 cpu=1.7s | elapsed 2.3 min, ETA 0.09 h, 774 steps/s, GPU busy 25%
+[126/412] test video_test_0001081 clean T=468 cpu=8.4s | elapsed 2.3 min, ETA 0.09 h, 772 steps/s, GPU busy 25%
+[127/412] test video_test_0000058 clean T=456 cpu=5.3s | elapsed 2.3 min, ETA 0.09 h, 775 steps/s, GPU busy 25%
+[128/412] test video_test_0000504 clean T=290 cpu=3.0s | elapsed 2.4 min, ETA 0.09 h, 769 steps/s, GPU busy 25%
+[129/412] test video_test_0001531 clean T=868 cpu=8.8s | elapsed 2.4 min, ETA 0.09 h, 775 steps/s, GPU busy 25%
+[130/412] validation video_validation_0000945 clean T=761 cpu=11.1s | elapsed 2.4 min, ETA 0.09 h, 769 steps/s, GPU busy 25%
+[131/412] test video_test_0001512 clean T=211 cpu=3.9s | elapsed 2.4 min, ETA 0.09 h, 768 steps/s, GPU busy 25%
+[132/412] test video_test_0000601 clean T=1727 cpu=33.1s | elapsed 2.4 min, ETA 0.09 h, 769 steps/s, GPU busy 25%
+[133/412] validation video_validation_0000852 clean T=942 cpu=13.4s | elapsed 2.5 min, ETA 0.09 h, 775 steps/s, GPU busy 25%
+[134/412] validation video_validation_0000208 clean T=597 cpu=11.5s | elapsed 2.5 min, ETA 0.09 h, 766 steps/s, GPU busy 25%
+[135/412] validation video_validation_0000175 clean T=319 cpu=5.2s | elapsed 2.5 min, ETA 0.09 h, 766 steps/s, GPU busy 25%
+[136/412] validation video_validation_0000901 clean T=485 cpu=9.1s | elapsed 2.5 min, ETA 0.08 h, 767 steps/s, GPU busy 25%
+[137/412] validation video_validation_0000990 clean T=489 cpu=5.4s | elapsed 2.5 min, ETA 0.08 h, 763 steps/s, GPU busy 25%
+[138/412] test video_test_0001194 clean T=516 cpu=10.5s | elapsed 2.6 min, ETA 0.08 h, 760 steps/s, GPU busy 25%
+[139/412] validation video_validation_0000989 clean T=148 cpu=2.7s | elapsed 2.6 min, ETA 0.08 h, 760 steps/s, GPU busy 25%
+[140/412] test video_test_0000039 clean T=909 cpu=10.2s | elapsed 2.6 min, ETA 0.08 h, 761 steps/s, GPU busy 25%
+[141/412] test video_test_0001452 clean T=291 cpu=4.4s | elapsed 2.6 min, ETA 0.08 h, 756 steps/s, GPU busy 25%
+[142/412] test video_test_0000964 clean T=253 cpu=5.3s | elapsed 2.6 min, ETA 0.08 h, 753 steps/s, GPU busy 25%
+[143/412] validation video_validation_0000937 clean T=231 cpu=2.4s | elapsed 2.6 min, ETA 0.08 h, 754 steps/s, GPU busy 25%
+[144/412] validation video_validation_0000290 clean T=266 cpu=3.0s | elapsed 2.6 min, ETA 0.08 h, 749 steps/s, GPU busy 25%
+[145/412] test video_test_0000724 clean T=580 cpu=8.0s | elapsed 2.6 min, ETA 0.08 h, 752 steps/s, GPU busy 25%
+[146/412] validation video_validation_0000420 clean T=3524 cpu=68.7s | elapsed 2.7 min, ETA 0.08 h, 770 steps/s, GPU busy 25%
+[147/412] validation video_validation_0000416 clean T=2164 cpu=38.8s | elapsed 2.7 min, ETA 0.08 h, 776 steps/s, GPU busy 24%
+[148/412] validation video_validation_0000185 clean T=242 cpu=4.1s | elapsed 2.7 min, ETA 0.08 h, 777 steps/s, GPU busy 24%
+[149/412] test video_test_0000796 clean T=509 cpu=8.0s | elapsed 2.7 min, ETA 0.08 h, 779 steps/s, GPU busy 25%
+[150/412] test video_test_0000617 clean T=1307 cpu=20.2s | elapsed 2.7 min, ETA 0.08 h, 784 steps/s, GPU busy 24%
+[151/412] validation video_validation_0000488 clean T=450 cpu=4.9s | elapsed 2.7 min, ETA 0.08 h, 778 steps/s, GPU busy 24%
+[152/412] test video_test_0000756 clean T=143 cpu=2.4s | elapsed 2.7 min, ETA 0.08 h, 772 steps/s, GPU busy 24%
+[153/412] validation video_validation_0000054 clean T=540 cpu=4.7s | elapsed 2.8 min, ETA 0.08 h, 766 steps/s, GPU busy 24%
+[154/412] test video_test_0000814 clean T=724 cpu=11.6s | elapsed 2.8 min, ETA 0.08 h, 768 steps/s, GPU busy 24%
+[155/412] test video_test_0000374 clean T=487 cpu=9.5s | elapsed 2.8 min, ETA 0.08 h, 770 steps/s, GPU busy 24%
+[156/412] test video_test_0001129 clean T=270 cpu=3.9s | elapsed 2.8 min, ETA 0.08 h, 762 steps/s, GPU busy 24%
+[157/412] test video_test_0000665 clean T=1379 cpu=21.4s | elapsed 2.8 min, ETA 0.08 h, 767 steps/s, GPU busy 24%
+[158/412] validation video_validation_0000982 clean T=85 cpu=1.7s | elapsed 2.8 min, ETA 0.08 h, 766 steps/s, GPU busy 24%
+[159/412] validation video_validation_0000933 clean T=698 cpu=9.0s | elapsed 2.9 min, ETA 0.08 h, 765 steps/s, GPU busy 24%
+[160/412] validation video_validation_0000319 clean T=1187 cpu=21.8s | elapsed 2.9 min, ETA 0.08 h, 770 steps/s, GPU busy 24%
+[161/412] test video_test_0000718 clean T=162 cpu=3.1s | elapsed 2.9 min, ETA 0.08 h, 765 steps/s, GPU busy 24%
+[162/412] test video_test_0001039 clean T=938 cpu=12.8s | elapsed 2.9 min, ETA 0.07 h, 769 steps/s, GPU busy 24%
+[163/412] test video_test_0000131 clean T=522 cpu=9.5s | elapsed 2.9 min, ETA 0.07 h, 762 steps/s, GPU busy 24%
+[164/412] validation video_validation_0000165 clean T=425 cpu=8.1s | elapsed 3.0 min, ETA 0.07 h, 760 steps/s, GPU busy 24%
+[165/412] validation video_validation_0000939 clean T=622 cpu=7.2s | elapsed 3.0 min, ETA 0.07 h, 753 steps/s, GPU busy 24%
+[166/412] validation video_validation_0000203 clean T=758 cpu=11.3s | elapsed 3.0 min, ETA 0.07 h, 756 steps/s, GPU busy 24%
+[167/412] validation video_validation_0000983 clean T=544 cpu=7.5s | elapsed 3.0 min, ETA 0.07 h, 754 steps/s, GPU busy 24%
+[168/412] validation video_validation_0000938 clean T=138 cpu=1.3s | elapsed 3.0 min, ETA 0.07 h, 751 steps/s, GPU busy 24%
+[169/412] test video_test_0001431 clean T=1433 cpu=22.3s | elapsed 3.1 min, ETA 0.07 h, 742 steps/s, GPU busy 24%
+[170/412] test video_test_0000987 clean T=739 cpu=12.3s | elapsed 3.1 min, ETA 0.07 h, 743 steps/s, GPU busy 24%
+[171/412] validation video_validation_0000667 clean T=1329 cpu=20.4s | elapsed 3.2 min, ETA 0.08 h, 725 steps/s, GPU busy 24%
+[172/412] test video_test_0001459 clean T=3259 cpu=54.8s | elapsed 3.2 min, ETA 0.08 h, 741 steps/s, GPU busy 24%
+[173/412] validation video_validation_0000207 clean T=734 cpu=14.0s | elapsed 3.3 min, ETA 0.07 h, 740 steps/s, GPU busy 24%
+[174/412] test video_test_0000556 clean T=270 cpu=3.7s | elapsed 3.3 min, ETA 0.07 h, 734 steps/s, GPU busy 24%
+[175/412] test video_test_0000950 clean T=5261 cpu=94.4s | elapsed 3.3 min, ETA 0.07 h, 761 steps/s, GPU busy 24%
+[176/412] validation video_validation_0000362 clean T=1986 cpu=31.8s | elapsed 3.3 min, ETA 0.07 h, 765 steps/s, GPU busy 24%
+[177/412] validation video_validation_0000156 clean T=949 cpu=18.6s | elapsed 3.3 min, ETA 0.07 h, 769 steps/s, GPU busy 24%
+[178/412] validation video_validation_0000369 clean T=4596 cpu=90.0s | elapsed 3.3 min, ETA 0.07 h, 785 steps/s, GPU busy 24%
+[179/412] test video_test_0000887 clean T=1545 cpu=17.2s | elapsed 3.4 min, ETA 0.07 h, 788 steps/s, GPU busy 24%
+[180/412] test video_test_0001319 clean T=222 cpu=2.5s | elapsed 3.4 min, ETA 0.07 h, 784 steps/s, GPU busy 24%
+[181/412] test video_test_0000211 clean T=395 cpu=5.2s | elapsed 3.4 min, ETA 0.07 h, 785 steps/s, GPU busy 24%
+[182/412] validation video_validation_0000190 clean T=35 cpu=0.7s | elapsed 3.4 min, ETA 0.07 h, 785 steps/s, GPU busy 24%
+[183/412] test video_test_0000367 clean T=889 cpu=16.3s | elapsed 3.4 min, ETA 0.07 h, 787 steps/s, GPU busy 24%
+[184/412] test video_test_0000672 clean T=163 cpu=3.2s | elapsed 3.4 min, ETA 0.07 h, 783 steps/s, GPU busy 24%
+[185/412] test video_test_0001076 clean T=258 cpu=4.5s | elapsed 3.4 min, ETA 0.07 h, 779 steps/s, GPU busy 24%
+[186/412] validation video_validation_0000490 clean T=1376 cpu=17.6s | elapsed 3.4 min, ETA 0.07 h, 785 steps/s, GPU busy 24%
+[187/412] validation video_validation_0000174 clean T=611 cpu=8.4s | elapsed 3.5 min, ETA 0.07 h, 785 steps/s, GPU busy 24%
+[188/412] validation video_validation_0000158 clean T=1226 cpu=16.9s | elapsed 3.5 min, ETA 0.07 h, 790 steps/s, GPU busy 24%
+[189/412] test video_test_0000635 clean T=126 cpu=1.3s | elapsed 3.5 min, ETA 0.07 h, 787 steps/s, GPU busy 24%
+[190/412] test video_test_0000558 clean T=803 cpu=8.8s | elapsed 3.5 min, ETA 0.07 h, 783 steps/s, GPU busy 24%
+[191/412] test video_test_0000689 clean T=520 cpu=5.4s | elapsed 3.5 min, ETA 0.07 h, 785 steps/s, GPU busy 24%
+[192/412] validation video_validation_0000858 clean T=444 cpu=9.9s | elapsed 3.6 min, ETA 0.07 h, 779 steps/s, GPU busy 24%
+[193/412] validation video_validation_0000159 clean T=1781 cpu=30.5s | elapsed 3.6 min, ETA 0.07 h, 784 steps/s, GPU busy 23%
+[194/412] validation video_validation_0000314 clean T=3593 cpu=70.3s | elapsed 3.6 min, ETA 0.07 h, 800 steps/s, GPU busy 23%
+[195/412] validation video_validation_0000154 clean T=209 cpu=2.4s | elapsed 3.6 min, ETA 0.07 h, 797 steps/s, GPU busy 23%
+[196/412] test video_test_0000737 clean T=590 cpu=7.6s | elapsed 3.6 min, ETA 0.07 h, 794 steps/s, GPU busy 23%
+[197/412] test video_test_0001325 clean T=700 cpu=11.9s | elapsed 3.6 min, ETA 0.07 h, 793 steps/s, GPU busy 23%
+[198/412] validation video_validation_0000690 clean T=1121 cpu=18.0s | elapsed 3.7 min, ETA 0.07 h, 785 steps/s, GPU busy 23%
+[199/412] validation video_validation_0000318 clean T=747 cpu=9.2s | elapsed 3.7 min, ETA 0.07 h, 784 steps/s, GPU busy 23%
+[200/412] test video_test_0001066 clean T=609 cpu=12.4s | elapsed 3.7 min, ETA 0.07 h, 786 steps/s, GPU busy 23%
+[201/412] test video_test_0000293 clean T=933 cpu=14.9s | elapsed 3.7 min, ETA 0.07 h, 790 steps/s, GPU busy 23%
+[202/412] test video_test_0000698 clean T=68 cpu=1.1s | elapsed 3.7 min, ETA 0.06 h, 788 steps/s, GPU busy 23%
+[203/412] test video_test_0001127 clean T=723 cpu=7.7s | elapsed 3.8 min, ETA 0.07 h, 778 steps/s, GPU busy 23%
+[204/412] validation video_validation_0000932 clean T=452 cpu=8.1s | elapsed 3.8 min, ETA 0.06 h, 780 steps/s, GPU busy 23%
+[205/412] validation video_validation_0000417 clean T=1427 cpu=21.5s | elapsed 3.8 min, ETA 0.06 h, 781 steps/s, GPU busy 23%
+[206/412] validation video_validation_0000152 clean T=663 cpu=12.9s | elapsed 3.8 min, ETA 0.06 h, 783 steps/s, GPU busy 23%
+[207/412] test video_test_0000786 clean T=392 cpu=5.6s | elapsed 3.8 min, ETA 0.06 h, 781 steps/s, GPU busy 23%
+[208/412] test video_test_0000242 clean T=187 cpu=3.5s | elapsed 3.9 min, ETA 0.06 h, 779 steps/s, GPU busy 23%
+[209/412] validation video_validation_0000857 clean T=196 cpu=2.3s | elapsed 3.9 min, ETA 0.06 h, 779 steps/s, GPU busy 23%
+[210/412] test video_test_0000450 clean T=113 cpu=1.2s | elapsed 3.9 min, ETA 0.06 h, 778 steps/s, GPU busy 23%
+[211/412] validation video_validation_0000781 clean T=509 cpu=8.8s | elapsed 3.9 min, ETA 0.06 h, 777 steps/s, GPU busy 23%
+[212/412] test video_test_0001075 clean T=845 cpu=9.7s | elapsed 3.9 min, ETA 0.06 h, 775 steps/s, GPU busy 23%
+[213/412] test video_test_0000004 clean T=135 cpu=2.6s | elapsed 3.9 min, ETA 0.06 h, 775 steps/s, GPU busy 23%
+[214/412] validation video_validation_0000784 clean T=355 cpu=6.8s | elapsed 3.9 min, ETA 0.06 h, 772 steps/s, GPU busy 23%
+[215/412] validation video_validation_0000681 clean T=260 cpu=4.5s | elapsed 4.0 min, ETA 0.06 h, 764 steps/s, GPU busy 23%
+[216/412] validation video_validation_0000316 clean T=806 cpu=13.6s | elapsed 4.0 min, ETA 0.06 h, 766 steps/s, GPU busy 23%
+[217/412] test video_test_0000405 clean T=735 cpu=10.5s | elapsed 4.0 min, ETA 0.06 h, 766 steps/s, GPU busy 23%
+[218/412] test video_test_0001195 clean T=3598 cpu=71.5s | elapsed 4.0 min, ETA 0.06 h, 777 steps/s, GPU busy 23%
+[219/412] validation video_validation_0000361 clean T=2785 cpu=56.3s | elapsed 4.0 min, ETA 0.06 h, 785 steps/s, GPU busy 23%
+[220/412] test video_test_0000179 clean T=674 cpu=13.2s | elapsed 4.1 min, ETA 0.06 h, 787 steps/s, GPU busy 23%
+[221/412] test video_test_0000073 clean T=395 cpu=6.1s | elapsed 4.1 min, ETA 0.06 h, 788 steps/s, GPU busy 23%
+[222/412] test video_test_0001146 clean T=869 cpu=9.6s | elapsed 4.1 min, ETA 0.06 h, 790 steps/s, GPU busy 23%
+[223/412] test video_test_0001159 clean T=2414 cpu=37.9s | elapsed 4.1 min, ETA 0.06 h, 800 steps/s, GPU busy 23%
+[224/412] test video_test_0000569 clean T=352 cpu=5.1s | elapsed 4.1 min, ETA 0.06 h, 797 steps/s, GPU busy 23%
+[225/412] test video_test_0000292 clean T=303 cpu=5.7s | elapsed 4.1 min, ETA 0.06 h, 791 steps/s, GPU busy 23%
+[226/412] test video_test_0000593 clean T=224 cpu=2.9s | elapsed 4.1 min, ETA 0.06 h, 788 steps/s, GPU busy 23%
+[227/412] validation video_validation_0000181 clean T=595 cpu=9.0s | elapsed 4.1 min, ETA 0.06 h, 790 steps/s, GPU busy 23%
+[228/412] test video_test_0001532 clean T=955 cpu=14.8s | elapsed 4.2 min, ETA 0.06 h, 787 steps/s, GPU busy 23%
+[229/412] validation video_validation_0000664 clean T=875 cpu=17.3s | elapsed 4.2 min, ETA 0.06 h, 790 steps/s, GPU busy 23%
+[230/412] validation video_validation_0000176 clean T=549 cpu=7.1s | elapsed 4.2 min, ETA 0.06 h, 789 steps/s, GPU busy 23%
+[231/412] test video_test_0000785 clean T=351 cpu=5.3s | elapsed 4.2 min, ETA 0.06 h, 785 steps/s, GPU busy 23%
+[232/412] test video_test_0001527 clean T=850 cpu=15.3s | elapsed 4.2 min, ETA 0.05 h, 785 steps/s, GPU busy 23%
+[233/412] validation video_validation_0000184 clean T=673 cpu=10.6s | elapsed 4.2 min, ETA 0.05 h, 787 steps/s, GPU busy 23%
+[234/412] validation video_validation_0000790 clean T=404 cpu=4.3s | elapsed 4.3 min, ETA 0.05 h, 786 steps/s, GPU busy 23%
+[235/412] validation video_validation_0000187 clean T=239 cpu=3.8s | elapsed 4.3 min, ETA 0.05 h, 781 steps/s, GPU busy 23%
+[236/412] validation video_validation_0000909 clean T=787 cpu=16.0s | elapsed 4.3 min, ETA 0.05 h, 775 steps/s, GPU busy 23%
+[237/412] validation video_validation_0000789 clean T=731 cpu=15.2s | elapsed 4.4 min, ETA 0.05 h, 775 steps/s, GPU busy 23%
+[238/412] validation video_validation_0000935 clean T=391 cpu=4.7s | elapsed 4.4 min, ETA 0.05 h, 772 steps/s, GPU busy 23%
+[239/412] validation video_validation_0000788 clean T=269 cpu=3.4s | elapsed 4.4 min, ETA 0.05 h, 773 steps/s, GPU busy 23%
+[240/412] validation video_validation_0000265 clean T=206 cpu=2.3s | elapsed 4.4 min, ETA 0.05 h, 771 steps/s, GPU busy 23%
+[241/412] test video_test_0000278 clean T=860 cpu=17.2s | elapsed 4.4 min, ETA 0.05 h, 770 steps/s, GPU busy 23%
+[242/412] test video_test_0001255 clean T=5052 cpu=95.2s | elapsed 4.4 min, ETA 0.05 h, 788 steps/s, GPU busy 23%
+[243/412] validation video_validation_0000686 clean T=123 cpu=2.6s | elapsed 4.5 min, ETA 0.05 h, 784 steps/s, GPU busy 23%
+[244/412] validation video_validation_0000173 clean T=839 cpu=15.9s | elapsed 4.5 min, ETA 0.05 h, 787 steps/s, GPU busy 23%
+[245/412] validation video_validation_0000155 clean T=301 cpu=6.2s | elapsed 4.5 min, ETA 0.05 h, 787 steps/s, GPU busy 23%
+[246/412] test video_test_0001114 clean T=193 cpu=3.5s | elapsed 4.5 min, ETA 0.05 h, 783 steps/s, GPU busy 23%
+[247/412] validation video_validation_0000264 clean T=1134 cpu=15.9s | elapsed 4.5 min, ETA 0.05 h, 781 steps/s, GPU busy 23%
+[248/412] test video_test_0001164 clean T=3385 cpu=51.5s | elapsed 4.5 min, ETA 0.05 h, 791 steps/s, GPU busy 23%
+[249/412] validation video_validation_0000987 clean T=411 cpu=8.3s | elapsed 4.5 min, ETA 0.05 h, 792 steps/s, GPU busy 23%
+[250/412] validation video_validation_0000182 clean T=405 cpu=4.3s | elapsed 4.6 min, ETA 0.05 h, 791 steps/s, GPU busy 23%
+[251/412] validation video_validation_0000948 clean T=120 cpu=1.6s | elapsed 4.6 min, ETA 0.05 h, 790 steps/s, GPU busy 23%
+[252/412] test video_test_0001038 clean T=484 cpu=10.0s | elapsed 4.6 min, ETA 0.05 h, 791 steps/s, GPU busy 23%
+[253/412] validation video_validation_0000151 clean T=133 cpu=2.2s | elapsed 4.6 min, ETA 0.05 h, 788 steps/s, GPU busy 23%
+[254/412] validation video_validation_0000853 clean T=284 cpu=3.7s | elapsed 4.6 min, ETA 0.05 h, 787 steps/s, GPU busy 23%
+[255/412] validation video_validation_0000411 clean T=3239 cpu=42.2s | elapsed 4.6 min, ETA 0.05 h, 798 steps/s, GPU busy 23%
+[256/412] test video_test_0000270 clean T=704 cpu=12.2s | elapsed 4.6 min, ETA 0.05 h, 800 steps/s, GPU busy 23%
+[257/412] validation video_validation_0000288 clean T=447 cpu=6.3s | elapsed 4.7 min, ETA 0.05 h, 794 steps/s, GPU busy 23%
+[258/412] validation video_validation_0000368 clean T=1143 cpu=12.6s | elapsed 4.7 min, ETA 0.05 h, 797 steps/s, GPU busy 23%
+[259/412] validation video_validation_0000942 clean T=318 cpu=6.1s | elapsed 4.7 min, ETA 0.05 h, 796 steps/s, GPU busy 23%
+[260/412] test video_test_0000946 clean T=111 cpu=2.2s | elapsed 4.7 min, ETA 0.05 h, 794 steps/s, GPU busy 23%
+[261/412] validation video_validation_0000201 clean T=176 cpu=3.4s | elapsed 4.7 min, ETA 0.05 h, 791 steps/s, GPU busy 23%
+[262/412] validation video_validation_0000668 clean T=1483 cpu=28.8s | elapsed 4.7 min, ETA 0.05 h, 791 steps/s, GPU busy 23%
+[263/412] test video_test_0001174 clean T=935 cpu=18.1s | elapsed 4.7 min, ETA 0.04 h, 794 steps/s, GPU busy 23%
+[264/412] test video_test_0001358 clean T=877 cpu=13.0s | elapsed 4.8 min, ETA 0.04 h, 792 steps/s, GPU busy 23%
+[265/412] validation video_validation_0000189 clean T=443 cpu=7.0s | elapsed 4.8 min, ETA 0.04 h, 793 steps/s, GPU busy 23%
+[266/412] test video_test_0000577 clean T=657 cpu=11.0s | elapsed 4.8 min, ETA 0.04 h, 793 steps/s, GPU busy 23%
+[267/412] validation video_validation_0000782 clean T=481 cpu=6.2s | elapsed 4.8 min, ETA 0.04 h, 794 steps/s, GPU busy 23%
+[268/412] test video_test_0000238 clean T=410 cpu=4.4s | elapsed 4.8 min, ETA 0.04 h, 790 steps/s, GPU busy 23%
+[269/412] test video_test_0001058 clean T=3863 cpu=76.0s | elapsed 4.8 min, ETA 0.04 h, 802 steps/s, GPU busy 23%
+[270/412] validation video_validation_0000186 clean T=361 cpu=4.5s | elapsed 4.8 min, ETA 0.04 h, 802 steps/s, GPU busy 23%
+[271/412] validation video_validation_0000944 clean T=763 cpu=11.8s | elapsed 4.9 min, ETA 0.04 h, 798 steps/s, GPU busy 23%
+[272/412] validation video_validation_0000161 clean T=247 cpu=3.9s | elapsed 4.9 min, ETA 0.04 h, 793 steps/s, GPU busy 23%
+[273/412] validation video_validation_0000171 clean T=608 cpu=9.4s | elapsed 4.9 min, ETA 0.04 h, 794 steps/s, GPU busy 23%
+[274/412] validation video_validation_0000906 clean T=1654 cpu=32.2s | elapsed 4.9 min, ETA 0.04 h, 799 steps/s, GPU busy 23%
+[275/412] test video_test_0000006 clean T=268 cpu=4.2s | elapsed 5.0 min, ETA 0.04 h, 794 steps/s, GPU busy 23%
+[276/412] test video_test_0001483 clean T=166 cpu=2.0s | elapsed 5.0 min, ETA 0.04 h, 792 steps/s, GPU busy 23%
+[277/412] test video_test_0000903 clean T=1260 cpu=23.9s | elapsed 5.0 min, ETA 0.04 h, 791 steps/s, GPU busy 23%
+[278/412] test video_test_0001270 clean T=1059 cpu=18.7s | elapsed 5.0 min, ETA 0.04 h, 794 steps/s, GPU busy 23%
+[279/412] validation video_validation_0000262 clean T=130 cpu=2.0s | elapsed 5.0 min, ETA 0.04 h, 792 steps/s, GPU busy 23%
+[280/412] validation video_validation_0000365 clean T=1076 cpu=20.8s | elapsed 5.1 min, ETA 0.04 h, 793 steps/s, GPU busy 23%
+[281/412] test video_test_0001309 clean T=339 cpu=6.2s | elapsed 5.1 min, ETA 0.04 h, 786 steps/s, GPU busy 23%
+[282/412] test video_test_0000273 clean T=514 cpu=6.8s | elapsed 5.1 min, ETA 0.04 h, 786 steps/s, GPU busy 23%
+[283/412] test video_test_0001079 clean T=1963 cpu=36.9s | elapsed 5.1 min, ETA 0.04 h, 792 steps/s, GPU busy 23%
+[284/412] validation video_validation_0000689 clean T=81 cpu=1.9s | elapsed 5.1 min, ETA 0.04 h, 791 steps/s, GPU busy 23%
+[285/412] validation video_validation_0000183 clean T=326 cpu=4.5s | elapsed 5.2 min, ETA 0.04 h, 786 steps/s, GPU busy 23%
+[286/412] test video_test_0000443 clean T=1165 cpu=20.9s | elapsed 5.2 min, ETA 0.04 h, 786 steps/s, GPU busy 23%
+[287/412] test video_test_0000896 clean T=906 cpu=17.6s | elapsed 5.2 min, ETA 0.04 h, 788 steps/s, GPU busy 23%
+[288/412] test video_test_0001219 clean T=613 cpu=9.1s | elapsed 5.2 min, ETA 0.04 h, 789 steps/s, GPU busy 23%
+[289/412] test video_test_0000767 clean T=309 cpu=5.7s | elapsed 5.2 min, ETA 0.04 h, 783 steps/s, GPU busy 23%
+[290/412] validation video_validation_0000661 clean T=673 cpu=11.1s | elapsed 5.3 min, ETA 0.04 h, 783 steps/s, GPU busy 23%
+[291/412] test video_test_0001235 clean T=3361 cpu=63.8s | elapsed 5.3 min, ETA 0.04 h, 792 steps/s, GPU busy 23%
+[292/412] validation video_validation_0000683 clean T=151 cpu=3.1s | elapsed 5.3 min, ETA 0.04 h, 792 steps/s, GPU busy 23%
+[293/412] test video_test_0000846 clean T=108 cpu=1.3s | elapsed 5.3 min, ETA 0.04 h, 791 steps/s, GPU busy 23%
+[294/412] validation video_validation_0000287 clean T=516 cpu=5.8s | elapsed 5.3 min, ETA 0.04 h, 788 steps/s, GPU busy 23%
+[295/412] validation video_validation_0000366 clean T=128 cpu=1.8s | elapsed 5.3 min, ETA 0.04 h, 786 steps/s, GPU busy 23%
+[296/412] validation video_validation_0000904 clean T=914 cpu=17.5s | elapsed 5.4 min, ETA 0.04 h, 780 steps/s, GPU busy 22%
+[297/412] validation video_validation_0000320 clean T=2095 cpu=28.5s | elapsed 5.4 min, ETA 0.03 h, 782 steps/s, GPU busy 22%
+[298/412] validation video_validation_0000418 clean T=985 cpu=16.1s | elapsed 5.4 min, ETA 0.03 h, 782 steps/s, GPU busy 22%
+[299/412] test video_test_0000807 clean T=637 cpu=12.7s | elapsed 5.5 min, ETA 0.03 h, 781 steps/s, GPU busy 22%
+[300/412] validation video_validation_0000950 clean T=80 cpu=1.7s | elapsed 5.5 min, ETA 0.03 h, 782 steps/s, GPU busy 22%
+[301/412] test video_test_0000723 clean T=905 cpu=9.2s | elapsed 5.5 min, ETA 0.03 h, 784 steps/s, GPU busy 22%
+[302/412] validation video_validation_0000166 clean T=581 cpu=11.7s | elapsed 5.5 min, ETA 0.03 h, 774 steps/s, GPU busy 22%
+[303/412] validation video_validation_0000051 clean T=678 cpu=10.7s | elapsed 5.6 min, ETA 0.03 h, 773 steps/s, GPU busy 22%
+[304/412] validation video_validation_0000164 clean T=693 cpu=12.9s | elapsed 5.6 min, ETA 0.03 h, 772 steps/s, GPU busy 22%
+[305/412] validation video_validation_0000684 clean T=273 cpu=4.7s | elapsed 5.6 min, ETA 0.03 h, 769 steps/s, GPU busy 22%
+[306/412] test video_test_0000626 clean T=1020 cpu=17.0s | elapsed 5.6 min, ETA 0.03 h, 771 steps/s, GPU busy 22%
+[307/412] test video_test_0000716 clean T=2682 cpu=50.2s | elapsed 5.7 min, ETA 0.03 h, 775 steps/s, GPU busy 22%
+[308/412] validation video_validation_0000981 clean T=523 cpu=7.0s | elapsed 5.7 min, ETA 0.03 h, 777 steps/s, GPU busy 22%
+[309/412] validation video_validation_0000419 clean T=3620 cpu=72.4s | elapsed 5.7 min, ETA 0.03 h, 785 steps/s, GPU busy 22%
+[310/412] test video_test_0000602 clean T=831 cpu=13.5s | elapsed 5.7 min, ETA 0.03 h, 786 steps/s, GPU busy 22%
+[311/412] test video_test_0000442 clean T=619 cpu=9.5s | elapsed 5.7 min, ETA 0.03 h, 783 steps/s, GPU busy 22%
+[312/412] test video_test_0001556 clean T=412 cpu=8.5s | elapsed 5.7 min, ETA 0.03 h, 780 steps/s, GPU busy 22%
+[313/412] test video_test_0000798 clean T=434 cpu=6.8s | elapsed 5.7 min, ETA 0.03 h, 781 steps/s, GPU busy 22%
+[314/412] test video_test_0000437 clean T=817 cpu=11.9s | elapsed 5.8 min, ETA 0.03 h, 781 steps/s, GPU busy 22%
+[315/412] test video_test_0000762 clean T=532 cpu=7.6s | elapsed 5.8 min, ETA 0.03 h, 773 steps/s, GPU busy 22%
+[316/412] validation video_validation_0000663 clean T=903 cpu=14.0s | elapsed 5.8 min, ETA 0.03 h, 775 steps/s, GPU busy 22%
+[317/412] validation video_validation_0000285 clean T=519 cpu=9.6s | elapsed 5.8 min, ETA 0.03 h, 776 steps/s, GPU busy 22%
+[318/412] test video_test_0001324 clean T=655 cpu=9.4s | elapsed 5.9 min, ETA 0.03 h, 767 steps/s, GPU busy 22%
+[319/412] test video_test_0000444 clean T=628 cpu=10.9s | elapsed 6.0 min, ETA 0.03 h, 766 steps/s, GPU busy 22%
+[320/412] test video_test_0001163 clean T=403 cpu=4.0s | elapsed 6.0 min, ETA 0.03 h, 766 steps/s, GPU busy 22%
+[321/412] test video_test_0000671 clean T=467 cpu=7.5s | elapsed 6.0 min, ETA 0.03 h, 759 steps/s, GPU busy 22%
+[322/412] test video_test_0001064 clean T=1103 cpu=20.3s | elapsed 6.1 min, ETA 0.03 h, 758 steps/s, GPU busy 22%
+[323/412] test video_test_0001008 clean T=398 cpu=6.3s | elapsed 6.1 min, ETA 0.03 h, 756 steps/s, GPU busy 22%
+[324/412] validation video_validation_0000902 clean T=2372 cpu=46.6s | elapsed 6.1 min, ETA 0.03 h, 760 steps/s, GPU busy 22%
+[325/412] validation video_validation_0000178 clean T=458 cpu=6.3s | elapsed 6.2 min, ETA 0.03 h, 754 steps/s, GPU busy 22%
+[326/412] test video_test_0001229 clean T=961 cpu=13.6s | elapsed 6.2 min, ETA 0.03 h, 754 steps/s, GPU busy 22%
+[327/412] validation video_validation_0000413 clean T=2871 cpu=46.2s | elapsed 6.2 min, ETA 0.03 h, 762 steps/s, GPU busy 22%
+[328/412] validation video_validation_0000370 clean T=3017 cpu=55.4s | elapsed 6.2 min, ETA 0.03 h, 762 steps/s, GPU busy 22%
+[329/412] validation video_validation_0000910 clean T=768 cpu=15.9s | elapsed 6.2 min, ETA 0.03 h, 764 steps/s, GPU busy 22%
+[330/412] test video_test_0001202 clean T=183 cpu=3.9s | elapsed 6.3 min, ETA 0.03 h, 760 steps/s, GPU busy 22%
+[331/412] test video_test_0000897 clean T=480 cpu=5.9s | elapsed 6.3 min, ETA 0.03 h, 760 steps/s, GPU busy 22%
+[332/412] validation video_validation_0000282 clean T=153 cpu=2.4s | elapsed 6.3 min, ETA 0.03 h, 759 steps/s, GPU busy 22%
+[333/412] validation video_validation_0000481 clean T=1744 cpu=35.1s | elapsed 6.3 min, ETA 0.03 h, 760 steps/s, GPU busy 22%
+[334/412] test video_test_0000173 clean T=766 cpu=15.4s | elapsed 6.3 min, ETA 0.02 h, 760 steps/s, GPU busy 22%
+[335/412] validation video_validation_0000669 clean T=928 cpu=18.1s | elapsed 6.4 min, ETA 0.02 h, 762 steps/s, GPU busy 22%
+[336/412] test video_test_0000981 clean T=111 cpu=1.9s | elapsed 6.4 min, ETA 0.02 h, 761 steps/s, GPU busy 22%
+[337/412] test video_test_0001223 clean T=464 cpu=8.5s | elapsed 6.4 min, ETA 0.02 h, 761 steps/s, GPU busy 22%
+[338/412] validation video_validation_0000284 clean T=271 cpu=2.3s | elapsed 6.4 min, ETA 0.02 h, 761 steps/s, GPU busy 22%
+[339/412] validation video_validation_0000482 clean T=353 cpu=6.8s | elapsed 6.4 min, ETA 0.02 h, 757 steps/s, GPU busy 21%
+[340/412] test video_test_0000461 clean T=496 cpu=5.9s | elapsed 6.4 min, ETA 0.02 h, 757 steps/s, GPU busy 21%
+[341/412] test video_test_0000740 clean T=1645 cpu=28.2s | elapsed 6.5 min, ETA 0.02 h, 759 steps/s, GPU busy 22%
+[342/412] test video_test_0000549 clean T=286 cpu=4.4s | elapsed 6.5 min, ETA 0.02 h, 758 steps/s, GPU busy 22%
+[343/412] test video_test_0000045 clean T=941 cpu=16.7s | elapsed 6.5 min, ETA 0.02 h, 759 steps/s, GPU busy 22%
+[344/412] validation video_validation_0000059 clean T=915 cpu=11.9s | elapsed 6.5 min, ETA 0.02 h, 762 steps/s, GPU busy 22%
+[345/412] validation video_validation_0000180 clean T=882 cpu=10.7s | elapsed 6.5 min, ETA 0.02 h, 759 steps/s, GPU busy 22%
+[346/412] validation video_validation_0000943 clean T=433 cpu=5.7s | elapsed 6.5 min, ETA 0.02 h, 759 steps/s, GPU busy 22%
+[347/412] test video_test_0001247 clean T=373 cpu=3.5s | elapsed 6.5 min, ETA 0.02 h, 758 steps/s, GPU busy 22%
+[348/412] test video_test_0000591 clean T=133 cpu=1.7s | elapsed 6.5 min, ETA 0.02 h, 759 steps/s, GPU busy 22%
+[349/412] validation video_validation_0000160 clean T=1631 cpu=28.4s | elapsed 6.6 min, ETA 0.02 h, 755 steps/s, GPU busy 21%
+[350/412] validation video_validation_0000157 clean T=201 cpu=2.2s | elapsed 6.6 min, ETA 0.02 h, 753 steps/s, GPU busy 21%
+[351/412] test video_test_0001072 clean T=1139 cpu=20.1s | elapsed 6.7 min, ETA 0.02 h, 753 steps/s, GPU busy 21%
+[352/412] test video_test_0001558 clean T=571 cpu=9.5s | elapsed 6.8 min, ETA 0.02 h, 744 steps/s, GPU busy 21%
+[353/412] validation video_validation_0000267 clean T=1526 cpu=27.8s | elapsed 6.8 min, ETA 0.02 h, 738 steps/s, GPU busy 21%
+[354/412] test video_test_0001257 clean T=990 cpu=19.0s | elapsed 6.9 min, ETA 0.02 h, 738 steps/s, GPU busy 21%
+[355/412] test video_test_0001267 clean T=504 cpu=9.0s | elapsed 6.9 min, ETA 0.02 h, 738 steps/s, GPU busy 21%
+[356/412] validation video_validation_0000367 clean T=540 cpu=6.6s | elapsed 6.9 min, ETA 0.02 h, 735 steps/s, GPU busy 21%
+[357/412] validation video_validation_0000206 clean T=716 cpu=11.6s | elapsed 7.0 min, ETA 0.02 h, 729 steps/s, GPU busy 21%
+[358/412] test video_test_0000285 clean T=771 cpu=14.6s | elapsed 7.0 min, ETA 0.02 h, 727 steps/s, GPU busy 21%
+[359/412] validation video_validation_0000283 clean T=246 cpu=2.5s | elapsed 7.0 min, ETA 0.02 h, 727 steps/s, GPU busy 21%
+[360/412] test video_test_0000355 clean T=2583 cpu=48.1s | elapsed 7.0 min, ETA 0.02 h, 731 steps/s, GPU busy 21%
+[361/412] validation video_validation_0000907 clean T=138 cpu=2.8s | elapsed 7.1 min, ETA 0.02 h, 731 steps/s, GPU busy 21%
+[362/412] validation video_validation_0000934 clean T=305 cpu=2.9s | elapsed 7.1 min, ETA 0.02 h, 730 steps/s, GPU busy 21%
+[363/412] validation video_validation_0000931 clean T=370 cpu=5.2s | elapsed 7.1 min, ETA 0.02 h, 729 steps/s, GPU busy 21%
+[364/412] validation video_validation_0000786 clean T=429 cpu=4.5s | elapsed 7.1 min, ETA 0.02 h, 727 steps/s, GPU busy 21%
+[365/412] validation video_validation_0000058 clean T=527 cpu=4.8s | elapsed 7.1 min, ETA 0.02 h, 727 steps/s, GPU busy 21%
+[366/412] test video_test_0001123 clean T=1027 cpu=19.9s | elapsed 7.1 min, ETA 0.01 h, 729 steps/s, GPU busy 21%
+[367/412] test video_test_0000026 clean T=831 cpu=10.6s | elapsed 7.1 min, ETA 0.01 h, 731 steps/s, GPU busy 21%
+[368/412] validation video_validation_0000940 clean T=143 cpu=1.8s | elapsed 7.1 min, ETA 0.01 h, 730 steps/s, GPU busy 21%
+[369/412] test video_test_0001168 clean T=438 cpu=4.5s | elapsed 7.2 min, ETA 0.01 h, 729 steps/s, GPU busy 21%
+[370/412] test video_test_0000541 clean T=117 cpu=2.7s | elapsed 7.2 min, ETA 0.01 h, 726 steps/s, GPU busy 21%
+[371/412] validation video_validation_0000415 clean T=1128 cpu=14.8s | elapsed 7.3 min, ETA 0.01 h, 722 steps/s, GPU busy 21%
+[372/412] test video_test_0001468 clean T=738 cpu=13.2s | elapsed 7.3 min, ETA 0.01 h, 722 steps/s, GPU busy 20%
+[373/412] test video_test_0001508 clean T=746 cpu=14.2s | elapsed 7.3 min, ETA 0.01 h, 723 steps/s, GPU busy 20%
+[374/412] validation video_validation_0000202 clean T=755 cpu=14.9s | elapsed 7.4 min, ETA 0.01 h, 709 steps/s, GPU busy 20%
+[375/412] test video_test_0000085 clean T=882 cpu=16.6s | elapsed 7.5 min, ETA 0.01 h, 710 steps/s, GPU busy 20%
+[376/412] validation video_validation_0000859 clean T=251 cpu=3.9s | elapsed 7.5 min, ETA 0.01 h, 708 steps/s, GPU busy 20%
+[377/412] test video_test_0000413 clean T=170 cpu=2.9s | elapsed 7.5 min, ETA 0.01 h, 708 steps/s, GPU busy 20%
+[378/412] test video_test_0000989 clean T=774 cpu=11.4s | elapsed 7.6 min, ETA 0.01 h, 696 steps/s, GPU busy 20%
+[379/412] test video_test_0001078 clean T=389 cpu=4.7s | elapsed 7.8 min, ETA 0.01 h, 686 steps/s, GPU busy 20%
+[380/412] validation video_validation_0000483 clean T=480 cpu=10.3s | elapsed 7.9 min, ETA 0.01 h, 677 steps/s, GPU busy 20%
+[381/412] validation video_validation_0000484 clean T=3794 cpu=67.5s | elapsed 7.9 min, ETA 0.01 h, 683 steps/s, GPU busy 20%
+[382/412] test video_test_0000873 clean T=139 cpu=2.6s | elapsed 7.9 min, ETA 0.01 h, 682 steps/s, GPU busy 20%
+[383/412] test video_test_0001369 clean T=2306 cpu=43.5s | elapsed 7.9 min, ETA 0.01 h, 685 steps/s, GPU busy 20%
+[384/412] test video_test_0000379 clean T=3393 cpu=66.5s | elapsed 8.0 min, ETA 0.01 h, 689 steps/s, GPU busy 20%
+[385/412] validation video_validation_0000172 clean T=414 cpu=3.9s | elapsed 8.0 min, ETA 0.01 h, 689 steps/s, GPU busy 20%
+[386/412] validation video_validation_0000210 clean T=557 cpu=9.1s | elapsed 8.0 min, ETA 0.01 h, 690 steps/s, GPU busy 20%
+[387/412] test video_test_0000113 clean T=344 cpu=3.5s | elapsed 8.0 min, ETA 0.01 h, 688 steps/s, GPU busy 19%
+[388/412] test video_test_0000844 clean T=677 cpu=10.2s | elapsed 8.1 min, ETA 0.01 h, 685 steps/s, GPU busy 19%
+[389/412] test video_test_0001118 clean T=281 cpu=3.0s | elapsed 8.1 min, ETA 0.01 h, 686 steps/s, GPU busy 19%
+[390/412] test video_test_0000412 clean T=829 cpu=13.4s | elapsed 8.1 min, ETA 0.01 h, 687 steps/s, GPU busy 19%
+[391/412] test video_test_0000864 clean T=781 cpu=12.4s | elapsed 8.1 min, ETA 0.01 h, 686 steps/s, GPU busy 19%
+[392/412] validation video_validation_0000785 clean T=561 cpu=7.2s | elapsed 8.1 min, ETA 0.01 h, 685 steps/s, GPU busy 19%
+[393/412] test video_test_0000129 clean T=767 cpu=9.8s | elapsed 8.2 min, ETA 0.01 h, 684 steps/s, GPU busy 19%
+[394/412] test video_test_0001182 clean T=477 cpu=8.5s | elapsed 8.2 min, ETA 0.01 h, 685 steps/s, GPU busy 19%
+[395/412] test video_test_0001153 clean T=513 cpu=7.6s | elapsed 8.2 min, ETA 0.01 h, 684 steps/s, GPU busy 19%
+[396/412] test video_test_0000615 clean T=826 cpu=9.9s | elapsed 8.3 min, ETA 0.01 h, 673 steps/s, GPU busy 19%
+[397/412] test video_test_0001495 clean T=2114 cpu=41.3s | elapsed 8.6 min, ETA 0.01 h, 660 steps/s, GPU busy 19%
+[398/412] test video_test_0000505 clean T=952 cpu=15.6s | elapsed 8.6 min, ETA 0.01 h, 661 steps/s, GPU busy 19%
+[399/412] validation video_validation_0000988 clean T=497 cpu=4.1s | elapsed 8.6 min, ETA 0.00 h, 660 steps/s, GPU busy 19%
+[400/412] validation video_validation_0000903 clean T=2190 cpu=39.8s | elapsed 8.6 min, ETA 0.00 h, 664 steps/s, GPU busy 19%
+[401/412] test video_test_0001389 clean T=566 cpu=6.2s | elapsed 8.6 min, ETA 0.00 h, 661 steps/s, GPU busy 19%
+[402/412] test video_test_0000429 clean T=553 cpu=8.5s | elapsed 8.6 min, ETA 0.00 h, 662 steps/s, GPU busy 19%
+[403/412] validation video_validation_0000855 clean T=615 cpu=7.2s | elapsed 8.7 min, ETA 0.00 h, 659 steps/s, GPU busy 19%
+[404/412] test video_test_0000664 clean T=343 cpu=5.3s | elapsed 8.8 min, ETA 0.00 h, 655 steps/s, GPU busy 18%
+[405/412] validation video_validation_0000665 clean T=2096 cpu=30.4s | elapsed 9.1 min, ETA 0.00 h, 638 steps/s, GPU busy 18%
+[406/412] validation video_validation_0000188 clean T=681 cpu=8.3s | elapsed 9.1 min, ETA 0.00 h, 634 steps/s, GPU busy 18%
+[407/412] test video_test_0000673 clean T=680 cpu=12.1s | elapsed 9.3 min, ETA 0.00 h, 626 steps/s, GPU busy 18%
+[408/412] test video_test_0000701 clean T=258 cpu=2.3s | elapsed 9.3 min, ETA 0.00 h, 626 steps/s, GPU busy 18%
+[409/412] validation video_validation_0000286 clean T=875 cpu=9.1s | elapsed 9.3 min, ETA 0.00 h, 622 steps/s, GPU busy 17%
+[410/412] test video_test_0001460 clean T=116 cpu=2.0s | elapsed 9.4 min, ETA 0.00 h, 621 steps/s, GPU busy 17%
+[411/412] validation video_validation_0000856 clean T=332 cpu=6.0s | elapsed 9.4 min, ETA 0.00 h, 617 steps/s, GPU busy 17%
+[412/412] test video_test_0001391 clean T=1240 cpu=23.3s | elapsed 9.7 min, ETA 0.00 h, 604 steps/s, GPU busy 17%
+2026-11-30 06:41:03  finished: 412 units saved, 0 errors, 0.16 h
+features_b: 412 + 412 files; stats_last (b) vs (a): max |diff| 0 over 412 videos
+2026-11-30 06:41:08 ### joint head (seed 0) on the (b) features
+joint_b_s0: heldout mAP 56.65 (20 videos)
+joint_b_s0: test_clean mAP 53.84 (212 videos)
+2026-11-30 06:41:25 ### fresh GRU on the (b) features (check_map.py, new split, 25 epochs, 3 seeds)
+b (feat_last, data/features_b): train 180, held-out 20, test 212 videos; split splits/heldout20.txt
+seed 0: held-out mAP 55.2 (58s)
+seed 1: held-out mAP 54.3 (52s)
+seed 2: held-out mAP 55.3 (50s)
+  clean                mAP  52.3 +- 0.6  52.8 51.4 52.6
+
+b: held-out mAP 55.0 +- 0.5, clean test mAP 52.3 +- 0.6
+saved experiments/source_model/results/check_map_b.json
+2026-11-30 06:44:25 ### decision rule and RESULTS.md
+# Source model: results (train.md Step 4)
+
+Split: `splits/heldout20.txt` (20 held-out videos, all 20 classes). Clean data only. Held-out mAP is the selection metric; test mAP is reported, never used.
+
+| Model | Held-out mAP (mean ± std) | per seed | Clean test mAP (mean ± std) | per seed | Seeds |
+|---|---|---|---|---|---|
+| Frozen K400 + GRU (new split) | 53.0 ± 0.9 | 53.5, 51.8, 53.7 | 52.5 ± 0.6 | 52.1, 52.1, 53.4 | 3 |
+| (a) BN recalibrated + GRU | 55.2 ± 0.6 | 55.8, 55.3, 54.4 | 51.1 ± 0.9 | 51.0, 50.0, 52.3 | 3 |
+| (b) fine-tuned layer3–4 + GRU, joint head, seed 0 (on `features_b`) | 56.7 | – | 53.8 | – | 1 |
+| (b) joint head, seeds 0–2, best-epoch held-out on the cache path | 56.5 ± 0.4 | 57.1, 56.1, 56.4 | – | – | 3 |
+| (b) features + fresh GRU | 55.0 ± 0.5 | 55.2, 54.3, 55.3 | 52.3 ± 0.6 | 52.8, 51.4, 52.6 | 3 |
+
+## Decision (rule fixed 2026-11-30, before any results)
+
+(b) features + fresh GRU held-out mean **54.96** vs threshold (a) 55.17 + 1.0 = **56.17** → **source model (a)**. Its 3 `check_map.py` heads become the source heads.
+
+## Stage 2: held-out mAP per epoch (cache path; epoch 0 = start, not eligible)
+
+| Seed | ep 0 | ep 1 | ep 2 | ep 3 | ep 4 | ep 5 | ep 6 | ep 7 | ep 8 | ep 9 | ep 10 | best epoch | best |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 55.4 | 55.1 | 55.5 | 55.9 | 53.0 | 51.4 | 57.1 | 54.6 | 53.1 | 54.2 | 51.1 | 6 | 57.1 |
+| 1 | 55.3 | 49.8 | 52.2 | 52.3 | 54.9 | 56.1 | 55.5 | 55.3 | 52.6 | 53.2 | 54.3 | 5 | 56.1 |
+| 2 | 55.3 | 52.2 | 51.2 | 54.2 | 55.2 | 53.7 | 52.1 | 50.5 | 53.0 | 51.8 | 56.4 | 10 | 56.4 |
+
+Stage 2 time and memory: seed 0: 14.7 min, peak 6.6 GiB, 0.16 s data + 0.69 s GPU per iteration, frozen-parts max |diff| 0; seed 1: 14.8 min, peak 6.6 GiB, 0.16 s data + 0.70 s GPU per iteration, frozen-parts max |diff| 0; seed 2: 14.7 min, peak 6.6 GiB, 0.16 s data + 0.70 s GPU per iteration, frozen-parts max |diff| 0
+
+## 2.1 BN change (K400 → (a))
+
+| Stage | BN layers | var rel. change mean / median | mean rel. change mean / median | mean shift in K400 std |
+|---|---|---|---|---|
+| stem | 1 | 0.168 / 0.136 | 0.819 / 0.565 | 0.037 |
+| layer1 | 10 | 0.058 / 0.038 | 0.441 / 0.022 | 0.019 |
+| layer2 | 13 | 0.052 / 0.034 | 0.223 / 0.014 | 0.010 |
+| layer3 | 19 | 0.047 / 0.032 | 0.083 / 0.012 | 0.009 |
+| layer4 | 10 | 0.063 / 0.046 | 0.176 / 0.033 | 0.016 |
+
+## Frame cache check (frozen K400 on cached frames vs stored features)
+
+- video_validation_0000051: feat_last cosine 0.9916 (min 0.9745), stats_last 0.9994 (min 0.9984)
+- video_validation_0000154: feat_last cosine 0.9953 (min 0.9797), stats_last 0.9997 (min 0.9995)
+- Starting point through the stage-2 cache path: held-out 55.42 (stored features: 55.78, seed 0)
+2026-11-30 06:44:25 ### pipeline2 finished

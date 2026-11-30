@@ -184,6 +184,8 @@ Run 2 epochs of 20 iterations, plus one held-out evaluation, and report:
 - Test mAP is reported but never used for the choice.
 - Whichever wins, **its 3 `check_map.py` heads become the source heads** (with its `mu`/`sd`). The joint (b) head is
   only the sanity check above.
+- **Outcome (2026-11-30):** the rule gave (a); the project lead overrode it and chose **(b)** (held-out tied,
+  standard TTA setup, identical BN statistics). Reasons and references in `experiments/source_model/RESULTS.md`.
 - Known limitation: the held-out mAP of the best epoch is slightly optimistic for both models (the epoch is chosen
   on the same 20 videos). The 1.0 margin is there partly for that.
 
