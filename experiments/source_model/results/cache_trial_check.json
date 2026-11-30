@@ -1,0 +1,16 @@
+{
+ "video_validation_0000051": {
+  "T": 678,
+  "feat_last_cos_mean": 0.991588294506073,
+  "feat_last_cos_min": 0.9744983315467834,
+  "stats_last_cos_mean": 0.9993613958358765,
+  "stats_last_cos_min": 0.9983696937561035
+ },
+ "video_validation_0000154": {
+  "T": 209,
+  "feat_last_cos_mean": 0.9952605962753296,
+  "feat_last_cos_min": 0.979671835899353,
+  "stats_last_cos_mean": 0.9996840357780457,
+  "stats_last_cos_min": 0.9994832277297974
+ }
+}

@@ -1,0 +1,12 @@
+[1/10] video_validation_0000154 T=209 [180, 320] 2.8 MB decode 1.6s encode 0.1s
+[2/10] video_validation_0000054 T=540 [180, 320] 10.7 MB decode 2.7s encode 0.3s
+[3/10] video_validation_0000171 T=608 [180, 320] 10.3 MB decode 5.2s encode 0.3s
+[4/10] video_validation_0000051 T=678 [180, 320] 14.9 MB decode 6.2s encode 0.3s
+[5/10] video_validation_0000315 T=638 [180, 320] 14.7 MB decode 6.5s encode 0.3s
+[6/10] video_validation_0000781 T=509 [180, 320] 9.4 MB decode 5.3s encode 0.2s
+[7/10] video_validation_0000208 T=597 [180, 320] 14.8 MB decode 6.9s encode 0.3s
+[8/10] video_validation_0000909 T=787 [180, 320] 25.1 MB decode 9.3s encode 0.4s
+[9/10] video_validation_0000484 T=3794 [180, 320] 93.0 MB decode 40.6s encode 2.1s
+[10/10] video_validation_0000666 T=5637 [180, 320] 162.5 MB decode 65.4s encode 3.2s
+video_validation_0000051: T=678 feat_last cos mean 0.99159 (min 0.97450), stats_last cos mean 0.99936 (min 0.99837)
+video_validation_0000154: T=209 feat_last cos mean 0.99526 (min 0.97967), stats_last cos mean 0.99968 (min 0.99948)

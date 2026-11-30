@@ -1,0 +1,248 @@
+{
+ "rule": "classes sorted by (n videos, name); RandomState(0); candidates[rng.randint(len)] per class",
+ "picks_in_class_order": [
+  {
+   "class": "BasketballDunk",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000906"
+  },
+  {
+   "class": "Billiards",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000051"
+  },
+  {
+   "class": "CleanAndJerk",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000154"
+  },
+  {
+   "class": "CliffDiving",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000164"
+  },
+  {
+   "class": "FrisbeeCatch",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000268"
+  },
+  {
+   "class": "HammerThrow",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000320"
+  },
+  {
+   "class": "HighJump",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000364"
+  },
+  {
+   "class": "JavelinThrow",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000416"
+  },
+  {
+   "class": "PoleVault",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000663"
+  },
+  {
+   "class": "Shotput",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000785"
+  },
+  {
+   "class": "SoccerPenalty",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000858"
+  },
+  {
+   "class": "TennisSwing",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000937"
+  },
+  {
+   "class": "VolleyballSpiking",
+   "videos_with_class": 10,
+   "candidates": 10,
+   "picked": "video_validation_0000989"
+  },
+  {
+   "class": "BaseballPitch",
+   "videos_with_class": 11,
+   "candidates": 11,
+   "picked": "video_validation_0000688"
+  },
+  {
+   "class": "GolfSwing",
+   "videos_with_class": 11,
+   "candidates": 11,
+   "picked": "video_validation_0000932"
+  },
+  {
+   "class": "LongJump",
+   "videos_with_class": 11,
+   "candidates": 11,
+   "picked": "video_validation_0000482"
+  },
+  {
+   "class": "ThrowDiscus",
+   "videos_with_class": 11,
+   "candidates": 11,
+   "picked": "video_validation_0000946"
+  },
+  {
+   "class": "CricketShot",
+   "videos_with_class": 16,
+   "candidates": 16,
+   "picked": "video_validation_0000182"
+  },
+  {
+   "class": "CricketBowling",
+   "videos_with_class": 17,
+   "candidates": 17,
+   "picked": "video_validation_0000188"
+  },
+  {
+   "class": "Diving",
+   "videos_with_class": 20,
+   "candidates": 19,
+   "picked": "video_validation_0000209"
+  }
+ ],
+ "heldout": {
+  "video_validation_0000051": [
+   "Billiards"
+  ],
+  "video_validation_0000154": [
+   "CleanAndJerk"
+  ],
+  "video_validation_0000164": [
+   "CliffDiving",
+   "Diving"
+  ],
+  "video_validation_0000182": [
+   "CricketShot"
+  ],
+  "video_validation_0000188": [
+   "CricketBowling",
+   "CricketShot"
+  ],
+  "video_validation_0000209": [
+   "Diving"
+  ],
+  "video_validation_0000268": [
+   "FrisbeeCatch"
+  ],
+  "video_validation_0000320": [
+   "HammerThrow"
+  ],
+  "video_validation_0000364": [
+   "HighJump"
+  ],
+  "video_validation_0000416": [
+   "JavelinThrow"
+  ],
+  "video_validation_0000482": [
+   "LongJump"
+  ],
+  "video_validation_0000663": [
+   "PoleVault"
+  ],
+  "video_validation_0000688": [
+   "BaseballPitch"
+  ],
+  "video_validation_0000785": [
+   "Shotput"
+  ],
+  "video_validation_0000858": [
+   "SoccerPenalty"
+  ],
+  "video_validation_0000906": [
+   "BasketballDunk"
+  ],
+  "video_validation_0000932": [
+   "GolfSwing",
+   "TennisSwing"
+  ],
+  "video_validation_0000937": [
+   "TennisSwing"
+  ],
+  "video_validation_0000946": [
+   "ThrowDiscus"
+  ],
+  "video_validation_0000989": [
+   "VolleyballSpiking"
+  ]
+ },
+ "coverage": {
+  "heldout_classes": 20,
+  "train_classes": 20,
+  "heldout_videos_per_class": {
+   "BaseballPitch": 1,
+   "BasketballDunk": 1,
+   "Billiards": 1,
+   "CleanAndJerk": 1,
+   "CliffDiving": 1,
+   "CricketBowling": 1,
+   "CricketShot": 2,
+   "Diving": 2,
+   "FrisbeeCatch": 1,
+   "GolfSwing": 1,
+   "HammerThrow": 1,
+   "HighJump": 1,
+   "JavelinThrow": 1,
+   "LongJump": 1,
+   "PoleVault": 1,
+   "Shotput": 1,
+   "SoccerPenalty": 1,
+   "TennisSwing": 2,
+   "ThrowDiscus": 1,
+   "VolleyballSpiking": 1
+  }
+ },
+ "old_split": {
+  "videos": [
+   "video_validation_0000056",
+   "video_validation_0000058",
+   "video_validation_0000153",
+   "video_validation_0000159",
+   "video_validation_0000174",
+   "video_validation_0000178",
+   "video_validation_0000262",
+   "video_validation_0000285",
+   "video_validation_0000311",
+   "video_validation_0000369",
+   "video_validation_0000418",
+   "video_validation_0000666",
+   "video_validation_0000681",
+   "video_validation_0000787",
+   "video_validation_0000853",
+   "video_validation_0000855",
+   "video_validation_0000931",
+   "video_validation_0000938",
+   "video_validation_0000941",
+   "video_validation_0000943"
+  ],
+  "classes_covered": 15,
+  "missing": [
+   "BasketballDunk",
+   "CliffDiving",
+   "Diving",
+   "LongJump",
+   "VolleyballSpiking"
+  ]
+ }
+}

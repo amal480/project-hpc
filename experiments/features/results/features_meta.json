@@ -1,6 +1,6 @@
 {
   "spec_file": "SPEC.md",
-  "spec_sha256": "cd5fe3ac9f87e0c28f696622ff44764b37230edfc6a2e3c589bc7d4ffc324649",
+  "spec_sha256": "0a51598b25ae43a2976e95fd80fbe690c1bd45ca1a20afbf0dc5c3c5514e4eef",
   "docker_image": "tag:    nvcr.io/nvidia/pytorch:25.04-py3\ndigest: nvcr.io/nvidia/pytorch@sha256:d1eac6220dd98ef5870b1a76673cfb6f84451135a6d8a174cb92258a6bf4576d\nid:     sha256:43e6802c38a508fb7fb61b2733b7617550d221d03f97e0f6ebc8fc858dafc467\nrecorded: 2026-11-26\n",
   "packages": {
     "python": "3.12.3",
@@ -234,6 +234,30 @@
       "new_spec_sha256": "cd5fe3ac9f87e0c28f696622ff44764b37230edfc6a2e3c589bc7d4ffc324649",
       "reextracted_conditions": [],
       "note": "SPEC.md text only: severity/protocol decision, ViTTA calibration notes, check 3/4 results; no parameter change"
+    },
+    {
+      "date": "2026-11-30T10:22:16",
+      "changed_types": [],
+      "old_spec_sha256": "cd5fe3ac9f87e0c28f696622ff44764b37230edfc6a2e3c589bc7d4ffc324649",
+      "new_spec_sha256": "2a23b0d8ce4d922b0fd4d67f11bc6092c428c2995a988d2be570a4f41874323d",
+      "reextracted_conditions": [],
+      "note": "SPEC.md text only: old Yi shot-noise features deleted; no parameter change"
+    },
+    {
+      "date": "2026-11-30T10:28:30",
+      "changed_types": [],
+      "old_spec_sha256": "2a23b0d8ce4d922b0fd4d67f11bc6092c428c2995a988d2be570a4f41874323d",
+      "new_spec_sha256": "bd9e3465c8daabeeaa3413c145bcbdf98855d6e96de6c1ba7c17f63e8e7f2ad8",
+      "reextracted_conditions": [],
+      "note": "SPEC.md text only: file paths after the folder rearrangement; no parameter change"
+    },
+    {
+      "date": "2026-11-30T10:48:29",
+      "changed_types": [],
+      "old_spec_sha256": "bd9e3465c8daabeeaa3413c145bcbdf98855d6e96de6c1ba7c17f63e8e7f2ad8",
+      "new_spec_sha256": "0a51598b25ae43a2976e95fd80fbe690c1bd45ca1a20afbf0dc5c3c5514e4eef",
+      "reextracted_conditions": [],
+      "note": "SPEC.md text only: source-model note (train.md), new held-out split, old results labelled 'K400, old split'; no parameter change"
     }
   ]
 }

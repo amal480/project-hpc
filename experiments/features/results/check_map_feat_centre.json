@@ -9,6 +9,9 @@
     "docker_image": "nvcr.io/nvidia/pytorch@sha256:d1eac6220dd98ef5870b1a76673cfb6f84451135a6d8a174cb92258a6bf4576d",
     "note": "added 2026-11-27 from data/features/meta.json; the run used the same image and venv"
   },
+  "split_file": "splits/old_heldout20_randomstate0.txt",
+  "split_label": "K400, old split",
+  "split_note": "held-out = RandomState(0).choice(200 val videos, 20) as in train_eval.py; covers 15 of 20 classes; superseded by splits/heldout20.txt (train.md Step 0, 2026-11-30)",
   "kind": "feat_centre",
   "date": "2026-11-27",
   "seeds": 3,

@@ -41,16 +41,41 @@ docker run --rm --name tve25csai03_<job> \
 - Always prefix container names with `tve25csai03_` so it's clear they are mine.
 - `--rm` removes the container when the job ends. For long jobs, add `-d` and check them with
   `docker logs -f tve25csai03_<job>`.
-- Folders: `tta/baseline`, `tta/data`, `tta/out` (write outputs here).
+## Folder layout (rearranged 2026-11-30)
+
+```
+tta/
+  SPEC.md  CLAUDE.md  requirements.txt  env/  .venv/      project rules, spec, environment
+  data/                     shared inputs only: videos/, annotations/, weights/, features/ (SPEC §6)
+  common/                   shared code: train_eval.py (unchanged copy of the laptop one: labels, GRU head,
+                            training, mAP), paths.py
+  experiments/<name>/       one folder per method / experiment, self-contained:
+      *.py, *.sh            its code
+      PROTOCOL.md           its protocol (when it has one)
+      results/              small results (JSON, tables): committed to git
+      logs/                 run logs: committed
+      out/                  large outputs (heads, caches, examples): git-ignored
+```
+
+| Experiment | What |
+|---|---|
+| `experiments/features/` | SPEC feature extraction and checks 1–5 (`extract.py`, `corruptions.py`, `checks.py`, `check_map.py`); heads of check 3 in `out/heads/` (used as the source heads by later experiments) |
+| `experiments/head_tta/` | head-level TTA baselines on stored features (NoAdapt, LAME, TENT, EATA, EATA-C), `PROTOCOL.md`; on hold |
+| `experiments/laptop_baseline/` | the old laptop code and results; reference / ideas only, not maintained |
+
+New methods (e.g. backbone-level TTA, our own method) get their own `experiments/<name>/` folder with the
+same structure. Scripts find the project root by looking upward for `SPEC.md`, so run them from `~/tta`
+(`-w /workspace/tta`), e.g. `.venv/bin/python experiments/head_tta/htta_test.py`.
 
 ## Features (SPEC.md)
 
-- Extracted by `extract/extract.py` into `data/features/` (meta.json records spec hash, versions, params, seeds).
-  Old laptop features (reference only): `data/features_old/`.
+- Extracted by `experiments/features/extract.py` into `data/features/` (meta.json records spec hash, versions, params, seeds).
+  Old laptop features (`data/features_old/`, `data/features.zip`) were deleted on 2026-11-30 to free space,
+  after SPEC check 2 had used them.
 - **Step counts: always use T from the new feature files** (`feat_last/clean/<video>.npy`.shape[0]),
-  never the old `baseline/lengths.json`. ffmpeg's exact 24 fps grid can give one more step than the old
+  never the old `experiments/laptop_baseline/lengths.json`. ffmpeg's exact 24 fps grid can give one more step than the old
   OpenCV grid (e.g. video_test_0000004: 135 vs 134). Labels and evaluation must follow the new T.
-- TODO (later): verify the numpy motion blur (`extract/corruptions.py`) against ImageMagick/Wand on ~20
+- TODO (later): verify the numpy motion blur (`experiments/features/corruptions.py`) against ImageMagick/Wand on ~20
   frames, e.g. in a user-level conda-forge imagemagick env. If it differs, re-extract only the
   `motion_blur_s3` / `motion_blur_s5` conditions.
 - Full run 2026-11-26: 16 workers for this one job (load 12.6 / 256 threads at start), GPU 3.

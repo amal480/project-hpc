@@ -1,0 +1,43 @@
+2026-11-30 06:04:52 stage 2 smoke_s0: {"seed": 0, "smoke": true, "epochs": 2, "iters": 20, "clips": 8, "clip_len": 96, "warm": 32, "lr_backbone": 1e-05, "lr_head": 0.0001, "wd": 0.0001, "workers": 8, "tag": "smoke_s0", "frames": "data/frames_last (JPEG q95, frame index 5)", "aug": "per clip: random crop 224 of short-side-256 resize + hflip p=0.5", "precision": "bf16 autocast backbone (train), fp16 (held-out eval)", "plan": "RandomState(seed), drawn before training", "git_commit": "2e12494293f3325058bc2c8b6fe4de0a564c548e", "warm_start": "head_a_s0.pt", "norm": "head_a_norm.npz", "backbone_start": "ckpt_a_backbone.pt", "stage1_clip_len": 128, "date": "2026-11-30T06:04:52"}
+2026-11-30 06:05:00 ep 0 it 1 loss 0.1607  data 2.33s/it gpu 6.12s/it  peak 6.3 GiB
+2026-11-30 06:05:01 ep 0 it 2 loss 0.0822  data 1.18s/it gpu 3.21s/it  peak 6.6 GiB
+2026-11-30 06:05:01 ep 0 it 3 loss 0.2906  data 0.79s/it gpu 2.22s/it  peak 6.6 GiB
+2026-11-30 06:05:01 ep 0 it 4 loss 0.4636  data 0.60s/it gpu 1.72s/it  peak 6.6 GiB
+2026-11-30 06:05:01 ep 0 it 5 loss 0.4001  data 0.48s/it gpu 1.44s/it  peak 6.6 GiB
+2026-11-30 06:05:02 ep 0 it 6 loss 0.3792  data 0.40s/it gpu 1.24s/it  peak 6.6 GiB
+2026-11-30 06:05:02 ep 0 it 7 loss 0.2561  data 0.35s/it gpu 1.09s/it  peak 6.6 GiB
+2026-11-30 06:05:02 ep 0 it 8 loss 0.3882  data 0.31s/it gpu 0.99s/it  peak 6.6 GiB
+2026-11-30 06:05:02 ep 0 it 9 loss 0.4038  data 0.27s/it gpu 0.90s/it  peak 6.6 GiB
+2026-11-30 06:05:03 ep 0 it 10 loss 0.1536  data 0.25s/it gpu 0.84s/it  peak 6.6 GiB
+2026-11-30 06:05:03 ep 0 it 11 loss 0.4106  data 0.23s/it gpu 0.79s/it  peak 6.6 GiB
+2026-11-30 06:05:03 ep 0 it 12 loss 0.2755  data 0.21s/it gpu 0.74s/it  peak 6.6 GiB
+2026-11-30 06:05:04 ep 0 it 13 loss 0.3806  data 0.20s/it gpu 0.70s/it  peak 6.6 GiB
+2026-11-30 06:05:04 ep 0 it 14 loss 0.3890  data 0.19s/it gpu 0.67s/it  peak 6.6 GiB
+2026-11-30 06:05:04 ep 0 it 15 loss 0.5273  data 0.17s/it gpu 0.64s/it  peak 6.6 GiB
+2026-11-30 06:05:04 ep 0 it 16 loss 0.6807  data 0.16s/it gpu 0.61s/it  peak 6.6 GiB
+2026-11-30 06:05:05 ep 0 it 17 loss 0.2781  data 0.16s/it gpu 0.59s/it  peak 6.6 GiB
+2026-11-30 06:05:05 ep 0 it 18 loss 0.2298  data 0.15s/it gpu 0.57s/it  peak 6.6 GiB
+2026-11-30 06:05:05 ep 0 it 19 loss 0.3931  data 0.14s/it gpu 0.56s/it  peak 6.6 GiB
+2026-11-30 06:05:05 ep 0 it 20 loss 0.7041  data 0.14s/it gpu 0.54s/it  peak 6.6 GiB
+2026-11-30 06:05:06 ep 1 it 21 loss 0.1692  data 0.13s/it gpu 0.53s/it  peak 6.6 GiB
+2026-11-30 06:05:06 ep 1 it 22 loss 0.3419  data 0.13s/it gpu 0.51s/it  peak 6.6 GiB
+2026-11-30 06:05:06 ep 1 it 23 loss 0.1740  data 0.12s/it gpu 0.50s/it  peak 6.6 GiB
+2026-11-30 06:05:06 ep 1 it 24 loss 0.3202  data 0.12s/it gpu 0.49s/it  peak 6.6 GiB
+2026-11-30 06:05:07 ep 1 it 25 loss 0.1557  data 0.11s/it gpu 0.48s/it  peak 6.6 GiB
+2026-11-30 06:05:07 ep 1 it 26 loss 0.4168  data 0.11s/it gpu 0.47s/it  peak 6.6 GiB
+2026-11-30 06:05:07 ep 1 it 27 loss 0.2243  data 0.11s/it gpu 0.46s/it  peak 6.6 GiB
+2026-11-30 06:05:07 ep 1 it 28 loss 0.1951  data 0.10s/it gpu 0.45s/it  peak 6.6 GiB
+2026-11-30 06:05:08 ep 1 it 29 loss 0.4427  data 0.10s/it gpu 0.45s/it  peak 6.6 GiB
+2026-11-30 06:05:08 ep 1 it 30 loss 0.5315  data 0.10s/it gpu 0.44s/it  peak 6.6 GiB
+2026-11-30 06:05:08 ep 1 it 31 loss 0.4749  data 0.10s/it gpu 0.43s/it  peak 6.6 GiB
+2026-11-30 06:05:08 ep 1 it 32 loss 0.5165  data 0.09s/it gpu 0.43s/it  peak 6.6 GiB
+2026-11-30 06:05:09 ep 1 it 33 loss 0.6022  data 0.09s/it gpu 0.42s/it  peak 6.6 GiB
+2026-11-30 06:05:09 ep 1 it 34 loss 0.5339  data 0.09s/it gpu 0.41s/it  peak 6.6 GiB
+2026-11-30 06:05:09 ep 1 it 35 loss 0.2332  data 0.09s/it gpu 0.41s/it  peak 6.6 GiB
+2026-11-30 06:05:09 ep 1 it 36 loss 0.2505  data 0.08s/it gpu 0.40s/it  peak 6.6 GiB
+2026-11-30 06:05:10 ep 1 it 37 loss 0.0959  data 0.08s/it gpu 0.40s/it  peak 6.6 GiB
+2026-11-30 06:05:10 ep 1 it 38 loss 0.2121  data 0.08s/it gpu 0.40s/it  peak 6.6 GiB
+2026-11-30 06:05:10 ep 1 it 39 loss 0.3167  data 0.08s/it gpu 0.39s/it  peak 6.6 GiB
+2026-11-30 06:05:10 ep 1 it 40 loss 0.1973  data 0.08s/it gpu 0.39s/it  peak 6.6 GiB
+2026-11-30 06:05:20 epoch 1: mean loss 0.3202, held-out mAP 52.90 (eval 10s)
+2026-11-30 06:05:20 done: peak 6.6 GiB, 0.08s data + 0.39s gpu per iteration, est 0.8 min per 100-iteration epoch, frozen max |diff| 0

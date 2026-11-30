@@ -1,0 +1,28 @@
+video_validation_0000051  Billiards
+video_validation_0000154  CleanAndJerk
+video_validation_0000164  CliffDiving, Diving
+video_validation_0000182  CricketShot
+video_validation_0000188  CricketBowling, CricketShot
+video_validation_0000209  Diving
+video_validation_0000268  FrisbeeCatch
+video_validation_0000320  HammerThrow
+video_validation_0000364  HighJump
+video_validation_0000416  JavelinThrow
+video_validation_0000482  LongJump
+video_validation_0000663  PoleVault
+video_validation_0000688  BaseballPitch
+video_validation_0000785  Shotput
+video_validation_0000858  SoccerPenalty
+video_validation_0000906  BasketballDunk
+video_validation_0000932  GolfSwing, TennisSwing
+video_validation_0000937  TennisSwing
+video_validation_0000946  ThrowDiscus
+video_validation_0000989  VolleyballSpiking
+held-out covers 20/20 classes; train180 covers 20/20; old split covered 15/20 (missing ['BasketballDunk', 'CliffDiving', 'Diving', 'LongJump', 'VolleyballSpiking'])
+k400_newsplit (feat_last, data/features): train 180, held-out 20, test 212 videos; split splits/heldout20.txt
+seed 0: held-out mAP 53.5 (110s)
+seed 1: held-out mAP 51.8 (53s)
+seed 2: held-out mAP 53.7 (50s)
+  clean                mAP  52.5 +- 0.6  52.1 52.1 53.4
+k400_newsplit: held-out mAP 53.0 +- 0.9, clean test mAP 52.5 +- 0.6
+saved experiments/source_model/results/check_map_k400_newsplit.json

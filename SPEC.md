@@ -29,6 +29,7 @@ recognition TTA setup of ViTTA (Lin et al., CVPR 2023).
 | Model | MMAction2 TSN ResNet-50, Kinetics-400, RGB (`tsn_r50_320p_1x1x3_100e_kinetics400_rgb_20200702-cc665e2a.pth`, at `~/tta/data/weights/tsn_r50_k400.pth`), frozen, eval mode |
 | Input | RGB only (no optical flow: it dominates latency and breaks the 250 ms deadline) |
 | Preprocessing | MMAction2 test pipeline: resize short side to 256, centre crop 224, ImageNet mean/std |
+| Source model (2026-11-30) | Being redefined by `~/tta/train.md`: (a) K400 backbone with BN statistics recalibrated on clean THUMOS, or (b) (a) with layer3–4 fine-tuned on clean THUMOS, chosen by its pre-registered rule. All features in §6 and results in §8 so far use the frozen K400 backbone above. Held-out split: `~/tta/splits/heldout20.txt` (all 20 classes) from now on; results with the old `RandomState(0)` split are labelled "K400, old split". |
 
 ## 4. Corruptions
 
@@ -78,7 +79,8 @@ Notes:
   `[250, 100, 50, 30, 15]` (`core/video_perturb.py:465-471`). We use **Schiappa's**: ViTTA's source-only
   results (shot noise keeps 75-81% of clean accuracy, far milder than Gaussian noise) match Schiappa's values,
   not Yi's. Changed 2026-11-27; the first extraction used Yi's values (level 3: 9.2 mAP, level 5: 2.2 mAP,
-  about as harsh as Gaussian noise). Those features are kept in `data/features_old/shot_noise_yi/`.
+  about as harsh as Gaussian noise). Those features were deleted on 2026-11-30 to free space (their check 4
+  results are kept under "superseded" in `experiments/features/results/check_map_*.json`).
 - Motion blur differs too: Yi's `motion_blur` is a temporal average of +/-c neighbouring frames
   (c = 7 at level 3, 11 at level 5); Schiappa's is ImageNet-C camera-shake blur per frame. ViTTA describes it as
   camera shake, so we use Schiappa's. ImageMagick (Wand) is not in the Docker image and cannot be installed
@@ -143,10 +145,15 @@ Estimated size (float16): `feat_last` 7,096,145 x 2048 x 2 B = **29 GB**, `feat_
    most types, use level 3 as the main setting.
 5. **Determinism:** re-run one corrupted video; the output must be bit-identical.
 
-### Results of checks 3 and 4 (2026-11-27, final, with Schiappa shot noise)
+### Results of checks 3 and 4 (2026-11-27, final, with Schiappa shot noise) — K400, old split
 
-GRU head trained on clean validation features (`extract/check_map.py`, which reuses `baseline/train_eval.py`
-unchanged), mean of 3 seeds, 212 test videos, no adaptation. Full numbers: `results/check_map_{feat_last,feat_centre}.json`.
+**K400, old split:** frozen K400 backbone, held-out split `splits/old_heldout20_randomstate0.txt` (covers 15 of
+20 classes). Superseded as the reference by the new-split K400 numbers of `train.md` Step 0
+(`experiments/source_model/results/`).
+
+GRU head trained on clean validation features (`experiments/features/check_map.py`, which reuses
+`common/train_eval.py`, an unchanged copy of the laptop `train_eval.py`), mean of 3 seeds, 212 test videos,
+no adaptation. Full numbers: `experiments/features/results/check_map_{feat_last,feat_centre}.json`.
 
 **Check 3 (clean mAP):** `feat_last` **51.6 ± 1.7** (old 51.8), `feat_centre` **51.5 ± 0.9** (old 50.2). Pass.
 

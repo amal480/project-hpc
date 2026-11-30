@@ -1,13 +1,13 @@
 """Checks of SPEC.md section 8, plus example frames and run estimates.
 
-  steps        check 1: T per video vs baseline/lengths.json and the old features; T equal across conditions/kinds
+  steps        check 1: T per video vs experiments/laptop_baseline/lengths.json and the old features; T equal across conditions/kinds
   cosine       check 2: cosine similarity of new vs old clean feat_last
   determinism  check 5: two outputs of the same units must be bit-identical
   examples     one example frame per corruption and level (PNG + grid)
   estimate     time and disk for the full run, from timings.jsonl of a (smoke) run
 
 Usage (inside the container, from ~/tta):
-  .venv/bin/python extract/checks.py steps --feat out/smoketest --videos video_test_0000004,video_test_0000006
+  .venv/bin/python experiments/features/checks.py steps --feat experiments/features/out/smoketest --videos video_test_0000004,video_test_0000006
 """
 import argparse
 import glob
@@ -22,9 +22,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corruptions as C                                           # noqa: E402
 
-TTA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OLD = os.path.join(TTA, "data", "features_old", "resnet50_k400_24fps_last", "clean")
-LENGTHS = os.path.join(TTA, "baseline", "lengths.json")
+TTA = os.path.dirname(os.path.abspath(__file__))
+while not os.path.exists(os.path.join(TTA, "SPEC.md")):
+    TTA = os.path.dirname(TTA)
+OLD = os.path.join(TTA, "data", "features_old", "resnet50_k400_24fps_last", "clean")   # deleted 2026-11-30
+LENGTHS = os.path.join(TTA, "experiments", "laptop_baseline", "lengths.json")
 KINDS = ("feat_last", "feat_centre", "stats_last")
 SPEC_STEPS = {"validation": 167028, "test": 183629}               # SPEC section 6
 

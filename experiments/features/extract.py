@@ -15,8 +15,8 @@ Resumable: units whose three files exist are skipped; files are written atomical
 Deterministic: fixed seeds, fixed chunking, cuDNN/cuBLAS deterministic mode.
 
 Usage (inside the 25.04 container, from ~/tta):
-  .venv/bin/python extract/extract.py --out data/features
-  .venv/bin/python extract/extract.py --out out/smoketest --videos video_test_0000004,video_test_0000006
+  .venv/bin/python experiments/features/extract.py --out data/features
+  .venv/bin/python experiments/features/extract.py --out experiments/features/out/smoketest --videos video_test_0000004,video_test_0000006
 """
 import os
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")      # deterministic cuBLAS; before CUDA init
@@ -42,7 +42,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corruptions as C                                           # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TTA = os.path.dirname(HERE)
+TTA = HERE
+while not os.path.exists(os.path.join(TTA, "SPEC.md")):
+    TTA = os.path.dirname(TTA)
 DATA = os.path.join(TTA, "data")
 FPS, PER_STEP, CENTRE, LAST = 24, 6, 3, 5                         # SPEC section 2
 KINDS = ("feat_last", "feat_centre", "stats_last")
@@ -170,7 +172,7 @@ def worker_init(_):
 
 # ------------------------------------------------------------------ backbone (SPEC section 3)
 def load_tsn_resnet(path):
-    """MMAction2 TSN ResNet-50 (K400) checkpoint -> torchvision resnet50 (as baseline/extract_resnet_k400.py)."""
+    """MMAction2 TSN ResNet-50 (K400) checkpoint -> torchvision resnet50 (as experiments/laptop_baseline/extract_resnet_k400.py)."""
     sd = torch.load(path, map_location="cpu", weights_only=True)
     sd = sd.get("state_dict", sd)
 
@@ -191,8 +193,11 @@ def load_tsn_resnet(path):
 
 
 class TSN:
-    def __init__(self, path, dev):
-        self.net = load_tsn_resnet(path).eval().to(dev)
+    def __init__(self, path, dev, ckpt=None):
+        net = load_tsn_resnet(path)
+        if ckpt:                                       # train.md: a THUMOS source backbone (torchvision state dict)
+            net.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True), strict=True)
+        self.net = net.eval().to(dev)
         self.dev = dev
         self.mean = torch.tensor([0.485, 0.456, 0.406], device=dev).view(1, 3, 1, 1)
         self.std = torch.tensor([0.229, 0.224, 0.225], device=dev).view(1, 3, 1, 1)
@@ -252,7 +257,10 @@ def build_meta(args):
         "backbone": {"weights": "data/weights/tsn_r50_k400.pth", "weights_sha256": sha256(args.weights),
                      "preprocess": "PIL transforms.Resize(256) + CenterCrop(224) (before corruption), ImageNet mean/std",
                      "precision": "fp16 autocast, features stored float16",
-                     "stats_last": "layer1 mean(256), layer1 std(256), layer2 mean(512), layer2 std(512); torch.std unbiased"},
+                     "stats_last": "layer1 mean(256), layer1 std(256), layer2 mean(512), layer2 std(512); torch.std unbiased",
+                     **({"backbone_ckpt": os.path.relpath(os.path.abspath(args.backbone_ckpt), TTA),
+                         "backbone_ckpt_sha256": sha256(args.backbone_ckpt)} if args.backbone_ckpt else {})},
+        **({"kinds": list(args.kinds)} if tuple(args.kinds) != KINDS else {}),
         "corruptions": {"params": C.PARAMS, "sources": C.SOURCES, "levels": list(C.LEVELS),
                         "test_types": C.TEST_TYPES, "validation_types": C.TUNE_TYPES,
                         "x265_params": C.X265_PARAMS,
@@ -320,7 +328,12 @@ def main():
     ap.add_argument("--reextract", default="", help="conditions re-extracted after a parameter change (see check_meta)")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--chunk", type=int, default=128, help="steps per GPU batch (fixed: affects bit-exactness)")
+    ap.add_argument("--backbone-ckpt", default="", help="torchvision resnet50 state dict replacing the K400 weights "
+                    "(train.md source model); path and sha256 go into meta.json")
+    ap.add_argument("--kinds", default=",".join(KINDS), help="outputs to save (default: all three)")
     args = ap.parse_args()
+    args.kinds = tuple(k for k in KINDS if k in args.kinds.split(","))
+    assert args.kinds, "nothing to save"
 
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
@@ -338,7 +351,7 @@ def main():
             for cond in C.conditions(split):
                 if only_c and cond not in only_c:
                     continue
-                if all(os.path.exists(out_path(args.out, k, cond, v)) for k in KINDS):
+                if all(os.path.exists(out_path(args.out, k, cond, v)) for k in args.kinds):
                     skipped += 1
                     continue
                 units.append({"split": split, "video": v, "cond": cond, "path": os.path.join(vdir, v + ".mp4")})
@@ -353,7 +366,7 @@ def main():
         print("nothing to do", flush=True)
         return
 
-    model = TSN(args.weights, torch.device("cuda"))
+    model = TSN(args.weights, torch.device("cuda"), args.backbone_ckpt or None)
     loader = torch.utils.data.DataLoader(Units(units, os.path.join(args.out, "_tmp"), args.chunk),
                                          batch_size=None, num_workers=args.workers, worker_init_fn=worker_init,
                                          prefetch_factor=2 if args.workers else None,
@@ -362,13 +375,14 @@ def main():
     for item in loader:
         key = item["key"]
         if not item["done"]:
-            a = acc.setdefault(key, {k: [] for k in KINDS} | {"next": 0, "gpu": 0.0})
+            a = acc.setdefault(key, {k: [] for k in KINDS} | {"next": 0, "gpu": 0.0})   # unused kinds stay empty
             assert item["first_step"] == a["next"], (key, item["first_step"], a["next"])
             tg = time.time()
             f_last, st = model(item["last"], stats=True)
-            f_centre, _ = model(item["centre"])
             a["feat_last"].append(f_last.half().cpu().numpy())
-            a["feat_centre"].append(f_centre.half().cpu().numpy())
+            if "feat_centre" in args.kinds:
+                f_centre, _ = model(item["centre"])
+                a["feat_centre"].append(f_centre.half().cpu().numpy())
             a["stats_last"].append(st.half().cpu().numpy())
             gpu_s += time.time() - tg
             a["gpu"] += time.time() - tg
@@ -382,7 +396,7 @@ def main():
             print(f"ERROR {split} {video} {cond}: {item['error']}", flush=True)
             continue
         T = a["next"] if a else 0
-        for k in KINDS:
+        for k in args.kinds:
             dim = 1536 if k == "stats_last" else 2048
             arr = np.concatenate(a[k]) if a and a[k] else np.zeros((0, dim), np.float16)
             save_atomic(out_path(args.out, k, cond, video), arr)

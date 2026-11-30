@@ -1,0 +1,415 @@
+CHECK 1 - step counts
+video                    T new lengths.json  old feat  conditions/kinds consistent
+video_test_0000004         135          134       134  yes   <-- T MISMATCH
+video_test_0000006         268          268       268  yes
+video_test_0000007        1931         1930      1930  yes   <-- T MISMATCH
+video_test_0000011         316          316       316  yes
+video_test_0000026         831          831       831  yes
+video_test_0000028         583          583       583  yes
+video_test_0000039         909          909       909  yes
+video_test_0000045         941          941       941  yes
+video_test_0000046         711          711       711  yes
+video_test_0000051         464          464       464  yes
+video_test_0000058         456          456       456  yes
+video_test_0000062          59           59        59  yes
+video_test_0000073         395          395       395  yes
+video_test_0000085         882          882       882  yes
+video_test_0000113         344          344       344  yes
+video_test_0000129         767          767       767  yes
+video_test_0000131         522          522       522  yes
+video_test_0000173         766          766       766  yes
+video_test_0000179         674          674       674  yes
+video_test_0000188        2154         2154      2154  yes
+video_test_0000211         395          395       395  yes
+video_test_0000220         983          983       983  yes
+video_test_0000238         410          410       410  yes
+video_test_0000242         187          187       187  yes
+video_test_0000250         848          848       848  yes
+video_test_0000254         839          838       838  yes   <-- T MISMATCH
+video_test_0000270         704          704       704  yes
+video_test_0000273         514          514       514  yes
+video_test_0000278         860          860       860  yes
+video_test_0000285         771          771       771  yes
+video_test_0000292         303          303       303  yes
+video_test_0000293         933          933       933  yes
+video_test_0000308         968          968       968  yes
+video_test_0000319         555          555       555  yes
+video_test_0000324         596          596       596  yes
+video_test_0000353         288          288       288  yes
+video_test_0000355        2583         2583      2583  yes
+video_test_0000357         507          507       507  yes
+video_test_0000367         889          889       889  yes
+video_test_0000372        1175         1175      1175  yes
+video_test_0000374         487          486       486  yes   <-- T MISMATCH
+video_test_0000379        3393         3393      3393  yes
+video_test_0000392         441          441       441  yes
+video_test_0000405         735          735       735  yes
+video_test_0000412         829          829       829  yes
+video_test_0000413         170          170       170  yes
+video_test_0000423         837          837       837  yes
+video_test_0000426         612          612       612  yes
+video_test_0000429         553          553       553  yes
+video_test_0000437         817          817       817  yes
+video_test_0000442         619          619       619  yes
+video_test_0000443        1165         1165      1165  yes
+video_test_0000444         628          628       628  yes
+video_test_0000448         401          401       401  yes
+video_test_0000450         113          113       113  yes
+video_test_0000461         496          496       496  yes
+video_test_0000464        2840         2840      2840  yes
+video_test_0000504         290          290       290  yes
+video_test_0000505         952          952       952  yes
+video_test_0000538         729          729       729  yes
+video_test_0000541         117          117       117  yes
+video_test_0000549         286          286       286  yes
+video_test_0000556         270          270       270  yes
+video_test_0000558         803          803       803  yes
+video_test_0000560         200          200       200  yes
+video_test_0000569         352          352       352  yes
+video_test_0000577         657          657       657  yes
+video_test_0000591         133          133       133  yes
+video_test_0000593         224          224       224  yes
+video_test_0000601        1727         1727      1727  yes
+video_test_0000602         831          831       831  yes
+video_test_0000611         714          714       714  yes
+video_test_0000615         826          826       826  yes
+video_test_0000617        1307         1307      1307  yes
+video_test_0000622         821          821       821  yes
+video_test_0000624         479          479       479  yes
+video_test_0000626        1020         1020      1020  yes
+video_test_0000635         126          126       126  yes
+video_test_0000664         343          343       343  yes
+video_test_0000665        1379         1379      1379  yes
+video_test_0000671         467          466       466  yes   <-- T MISMATCH
+video_test_0000672         163          163       163  yes
+video_test_0000673         680          680       680  yes
+video_test_0000689         520          520       520  yes
+video_test_0000691         708          708       708  yes
+video_test_0000698          68           68        68  yes
+video_test_0000701         258          258       258  yes
+video_test_0000714         717          717       717  yes
+video_test_0000716        2682         2682      2682  yes
+video_test_0000718         162          162       162  yes
+video_test_0000723         905          904       904  yes   <-- T MISMATCH
+video_test_0000724         580          580       580  yes
+video_test_0000730         425          425       425  yes
+video_test_0000737         590          590       590  yes
+video_test_0000740        1645         1645      1645  yes
+video_test_0000756         143          143       143  yes
+video_test_0000762         532          532       532  yes
+video_test_0000765         468          468       468  yes
+video_test_0000767         309          308       308  yes   <-- T MISMATCH
+video_test_0000771         892          892       892  yes
+video_test_0000785         351          351       351  yes
+video_test_0000786         392          392       392  yes
+video_test_0000793        6693         6693      6693  yes
+video_test_0000796         509          509       509  yes
+video_test_0000798         434          434       434  yes
+video_test_0000807         637          637       637  yes
+video_test_0000814         724          724       724  yes
+video_test_0000839        1531         1530      1530  yes   <-- T MISMATCH
+video_test_0000844         677          677       677  yes
+video_test_0000846         108          108       108  yes
+video_test_0000847         944          944       944  yes
+video_test_0000854         908          908       908  yes
+video_test_0000864         781          781       781  yes
+video_test_0000873         139          139       139  yes
+video_test_0000882         993          993       993  yes
+video_test_0000887        1545         1545      1545  yes
+video_test_0000896         906          906       906  yes
+video_test_0000897         480          480       480  yes
+video_test_0000903        1260         1260      1260  yes
+video_test_0000940         372          372       372  yes
+video_test_0000946         111          111       111  yes
+video_test_0000950        5261         5261      5261  yes
+video_test_0000964         253          253       253  yes
+video_test_0000981         111          111       111  yes
+video_test_0000987         739          739       739  yes
+video_test_0000989         774          774       774  yes
+video_test_0000991         329          329       329  yes
+video_test_0001008         398          398       398  yes
+video_test_0001038         484          484       484  yes
+video_test_0001039         938          938       938  yes
+video_test_0001040         707          707       707  yes
+video_test_0001058        3863         3863      3863  yes
+video_test_0001064        1103         1103      1103  yes
+video_test_0001066         609          609       609  yes
+video_test_0001072        1139         1139      1139  yes
+video_test_0001075         845          845       845  yes
+video_test_0001076         258          258       258  yes
+video_test_0001078         389          389       389  yes
+video_test_0001079        1963         1963      1963  yes
+video_test_0001080         276          276       276  yes
+video_test_0001081         468          468       468  yes
+video_test_0001098         665          664       664  yes   <-- T MISMATCH
+video_test_0001114         193          193       193  yes
+video_test_0001118         281          281       281  yes
+video_test_0001123        1027         1027      1027  yes
+video_test_0001127         723          723       723  yes
+video_test_0001129         270          270       270  yes
+video_test_0001134         735          735       735  yes
+video_test_0001135         190          190       190  yes
+video_test_0001146         869          869       869  yes
+video_test_0001153         513          513       513  yes
+video_test_0001159        2414         2414      2414  yes
+video_test_0001162         483          482       482  yes   <-- T MISMATCH
+video_test_0001163         403          403       403  yes
+video_test_0001164        3385         3385      3385  yes
+video_test_0001168         438          438       438  yes
+video_test_0001174         935          935       935  yes
+video_test_0001182         477          477       477  yes
+video_test_0001194         516          516       516  yes
+video_test_0001195        3598         3598      3598  yes
+video_test_0001201        1651         1651      1651  yes
+video_test_0001202         183          183       183  yes
+video_test_0001207        4414         4414      4414  yes
+video_test_0001209        1404         1404      1404  yes
+video_test_0001219         613          613       613  yes
+video_test_0001223         464          464       464  yes
+video_test_0001229         961          960       960  yes   <-- T MISMATCH
+video_test_0001235        3361         3361      3361  yes
+video_test_0001247         373          372       372  yes   <-- T MISMATCH
+video_test_0001255        5052         5052      5052  yes
+video_test_0001257         990          990       990  yes
+video_test_0001267         504          504       504  yes
+video_test_0001268         378          378       378  yes
+video_test_0001270        1059         1059      1059  yes
+video_test_0001276         249          249       249  yes
+video_test_0001281         281          281       281  yes
+video_test_0001307         818          818       818  yes
+video_test_0001309         339          339       339  yes
+video_test_0001313         695          695       695  yes
+video_test_0001314        1379         1379      1379  yes
+video_test_0001319         222          222       222  yes
+video_test_0001324         655          655       655  yes
+video_test_0001325         700          700       700  yes
+video_test_0001339         625          625       625  yes
+video_test_0001343        1664         1664      1664  yes
+video_test_0001358         877          877       877  yes
+video_test_0001369        2306         2306      2306  yes
+video_test_0001389         566          566       566  yes
+video_test_0001391        1240         1240      1240  yes
+video_test_0001409         690          690       690  yes
+video_test_0001431        1433         1433      1433  yes
+video_test_0001433          78           78        78  yes
+video_test_0001446        1142         1142      1142  yes
+video_test_0001447         919          919       919  yes
+video_test_0001452         291          290       290  yes   <-- T MISMATCH
+video_test_0001459        3259         3259      3259  yes
+video_test_0001460         116          116       116  yes
+video_test_0001463         426          426       426  yes
+video_test_0001468         738          738       738  yes
+video_test_0001483         166          166       166  yes
+video_test_0001484         819          819       819  yes
+video_test_0001495        2114         2114      2114  yes
+video_test_0001496         603          603       603  yes
+video_test_0001508         746          746       746  yes
+video_test_0001512         211          211       211  yes
+video_test_0001522         185          185       185  yes
+video_test_0001527         850          850       850  yes
+video_test_0001531         868          868       868  yes
+video_test_0001532         955          955       955  yes
+video_test_0001549         459          459       459  yes
+video_test_0001556         412          412       412  yes
+video_test_0001558         571          570       570  yes   <-- T MISMATCH
+video_validation_0000051     678         None       678  yes   <-- T MISMATCH
+video_validation_0000052     665         None       665  yes   <-- T MISMATCH
+video_validation_0000053     788         None       788  yes   <-- T MISMATCH
+video_validation_0000054     540         None       540  yes   <-- T MISMATCH
+video_validation_0000055     651         None       651  yes   <-- T MISMATCH
+video_validation_0000056     550         None       550  yes   <-- T MISMATCH
+video_validation_0000057     910         None       910  yes   <-- T MISMATCH
+video_validation_0000058     527         None       527  yes   <-- T MISMATCH
+video_validation_0000059     915         None       915  yes   <-- T MISMATCH
+video_validation_0000060     748         None       748  yes   <-- T MISMATCH
+video_validation_0000151     133         None       133  yes   <-- T MISMATCH
+video_validation_0000152     663         None       662  yes   <-- T MISMATCH
+video_validation_0000153     685         None       685  yes   <-- T MISMATCH
+video_validation_0000154     209         None       209  yes   <-- T MISMATCH
+video_validation_0000155     301         None       301  yes   <-- T MISMATCH
+video_validation_0000156     949         None       949  yes   <-- T MISMATCH
+video_validation_0000157     201         None       201  yes   <-- T MISMATCH
+video_validation_0000158    1226         None      1226  yes   <-- T MISMATCH
+video_validation_0000159    1781         None      1781  yes   <-- T MISMATCH
+video_validation_0000160    1631         None      1631  yes   <-- T MISMATCH
+video_validation_0000161     247         None       246  yes   <-- T MISMATCH
+video_validation_0000162     792         None       792  yes   <-- T MISMATCH
+video_validation_0000163     935         None       935  yes   <-- T MISMATCH
+video_validation_0000164     693         None       693  yes   <-- T MISMATCH
+video_validation_0000165     425         None       425  yes   <-- T MISMATCH
+video_validation_0000166     581         None       581  yes   <-- T MISMATCH
+video_validation_0000167     843         None       843  yes   <-- T MISMATCH
+video_validation_0000168     547         None       547  yes   <-- T MISMATCH
+video_validation_0000169     776         None       776  yes   <-- T MISMATCH
+video_validation_0000170     863         None       863  yes   <-- T MISMATCH
+video_validation_0000171     608         None       608  yes   <-- T MISMATCH
+video_validation_0000172     414         None       414  yes   <-- T MISMATCH
+video_validation_0000173     839         None       839  yes   <-- T MISMATCH
+video_validation_0000174     611         None       611  yes   <-- T MISMATCH
+video_validation_0000175     319         None       319  yes   <-- T MISMATCH
+video_validation_0000176     549         None       549  yes   <-- T MISMATCH
+video_validation_0000177     606         None       606  yes   <-- T MISMATCH
+video_validation_0000178     458         None       458  yes   <-- T MISMATCH
+video_validation_0000179     742         None       742  yes   <-- T MISMATCH
+video_validation_0000180     882         None       882  yes   <-- T MISMATCH
+video_validation_0000181     595         None       595  yes   <-- T MISMATCH
+video_validation_0000182     405         None       405  yes   <-- T MISMATCH
+video_validation_0000183     326         None       326  yes   <-- T MISMATCH
+video_validation_0000184     673         None       673  yes   <-- T MISMATCH
+video_validation_0000185     242         None       242  yes   <-- T MISMATCH
+video_validation_0000186     361         None       361  yes   <-- T MISMATCH
+video_validation_0000187     239         None       239  yes   <-- T MISMATCH
+video_validation_0000188     681         None       681  yes   <-- T MISMATCH
+video_validation_0000189     443         None       443  yes   <-- T MISMATCH
+video_validation_0000190      35         None        35  yes   <-- T MISMATCH
+video_validation_0000201     176         None       176  yes   <-- T MISMATCH
+video_validation_0000202     755         None       755  yes   <-- T MISMATCH
+video_validation_0000203     758         None       758  yes   <-- T MISMATCH
+video_validation_0000204    1177         None      1177  yes   <-- T MISMATCH
+video_validation_0000205    2146         None      2146  yes   <-- T MISMATCH
+video_validation_0000206     716         None       716  yes   <-- T MISMATCH
+video_validation_0000207     734         None       734  yes   <-- T MISMATCH
+video_validation_0000208     597         None       597  yes   <-- T MISMATCH
+video_validation_0000209    2304         None      2304  yes   <-- T MISMATCH
+video_validation_0000210     557         None       557  yes   <-- T MISMATCH
+video_validation_0000261      93         None        93  yes   <-- T MISMATCH
+video_validation_0000262     130         None       130  yes   <-- T MISMATCH
+video_validation_0000263     189         None       189  yes   <-- T MISMATCH
+video_validation_0000264    1134         None      1134  yes   <-- T MISMATCH
+video_validation_0000265     206         None       206  yes   <-- T MISMATCH
+video_validation_0000266     685         None       685  yes   <-- T MISMATCH
+video_validation_0000267    1526         None      1526  yes   <-- T MISMATCH
+video_validation_0000268    1225         None      1225  yes   <-- T MISMATCH
+video_validation_0000269      87         None        87  yes   <-- T MISMATCH
+video_validation_0000270     270         None       270  yes   <-- T MISMATCH
+video_validation_0000281     911         None       911  yes   <-- T MISMATCH
+video_validation_0000282     153         None       153  yes   <-- T MISMATCH
+video_validation_0000283     246         None       246  yes   <-- T MISMATCH
+video_validation_0000284     271         None       271  yes   <-- T MISMATCH
+video_validation_0000285     519         None       519  yes   <-- T MISMATCH
+video_validation_0000286     875         None       874  yes   <-- T MISMATCH
+video_validation_0000287     516         None       516  yes   <-- T MISMATCH
+video_validation_0000288     447         None       447  yes   <-- T MISMATCH
+video_validation_0000289     525         None       525  yes   <-- T MISMATCH
+video_validation_0000290     266         None       266  yes   <-- T MISMATCH
+video_validation_0000311    2796         None      2796  yes   <-- T MISMATCH
+video_validation_0000312     317         None       317  yes   <-- T MISMATCH
+video_validation_0000313     526         None       526  yes   <-- T MISMATCH
+video_validation_0000314    3593         None      3593  yes   <-- T MISMATCH
+video_validation_0000315     638         None       638  yes   <-- T MISMATCH
+video_validation_0000316     806         None       806  yes   <-- T MISMATCH
+video_validation_0000317     856         None       856  yes   <-- T MISMATCH
+video_validation_0000318     747         None       746  yes   <-- T MISMATCH
+video_validation_0000319    1187         None      1187  yes   <-- T MISMATCH
+video_validation_0000320    2095         None      2095  yes   <-- T MISMATCH
+video_validation_0000361    2785         None      2785  yes   <-- T MISMATCH
+video_validation_0000362    1986         None      1986  yes   <-- T MISMATCH
+video_validation_0000363    2986         None      2986  yes   <-- T MISMATCH
+video_validation_0000364     450         None       450  yes   <-- T MISMATCH
+video_validation_0000365    1076         None      1076  yes   <-- T MISMATCH
+video_validation_0000366     128         None       128  yes   <-- T MISMATCH
+video_validation_0000367     540         None       540  yes   <-- T MISMATCH
+video_validation_0000368    1143         None      1143  yes   <-- T MISMATCH
+video_validation_0000369    4596         None      4596  yes   <-- T MISMATCH
+video_validation_0000370    3017         None      3017  yes   <-- T MISMATCH
+video_validation_0000411    3239         None      3239  yes   <-- T MISMATCH
+video_validation_0000412    1534         None      1534  yes   <-- T MISMATCH
+video_validation_0000413    2871         None      2871  yes   <-- T MISMATCH
+video_validation_0000414    1211         None      1211  yes   <-- T MISMATCH
+video_validation_0000415    1128         None      1128  yes   <-- T MISMATCH
+video_validation_0000416    2164         None      2164  yes   <-- T MISMATCH
+video_validation_0000417    1427         None      1426  yes   <-- T MISMATCH
+video_validation_0000418     985         None       985  yes   <-- T MISMATCH
+video_validation_0000419    3620         None      3620  yes   <-- T MISMATCH
+video_validation_0000420    3524         None      3524  yes   <-- T MISMATCH
+video_validation_0000481    1744         None      1744  yes   <-- T MISMATCH
+video_validation_0000482     353         None       353  yes   <-- T MISMATCH
+video_validation_0000483     480         None       480  yes   <-- T MISMATCH
+video_validation_0000484    3794         None      3794  yes   <-- T MISMATCH
+video_validation_0000485    1099         None      1099  yes   <-- T MISMATCH
+video_validation_0000486     766         None       766  yes   <-- T MISMATCH
+video_validation_0000487    1229         None      1228  yes   <-- T MISMATCH
+video_validation_0000488     450         None       450  yes   <-- T MISMATCH
+video_validation_0000489     807         None       807  yes   <-- T MISMATCH
+video_validation_0000490    1376         None      1376  yes   <-- T MISMATCH
+video_validation_0000661     673         None       673  yes   <-- T MISMATCH
+video_validation_0000662     392         None       392  yes   <-- T MISMATCH
+video_validation_0000663     903         None       903  yes   <-- T MISMATCH
+video_validation_0000664     875         None       875  yes   <-- T MISMATCH
+video_validation_0000665    2096         None      2096  yes   <-- T MISMATCH
+video_validation_0000666    5637         None      5637  yes   <-- T MISMATCH
+video_validation_0000667    1329         None      1329  yes   <-- T MISMATCH
+video_validation_0000668    1483         None      1483  yes   <-- T MISMATCH
+video_validation_0000669     928         None       928  yes   <-- T MISMATCH
+video_validation_0000670     545         None       545  yes   <-- T MISMATCH
+video_validation_0000681     260         None       260  yes   <-- T MISMATCH
+video_validation_0000682     676         None       676  yes   <-- T MISMATCH
+video_validation_0000683     151         None       151  yes   <-- T MISMATCH
+video_validation_0000684     273         None       273  yes   <-- T MISMATCH
+video_validation_0000685     516         None       516  yes   <-- T MISMATCH
+video_validation_0000686     123         None       122  yes   <-- T MISMATCH
+video_validation_0000687     130         None       130  yes   <-- T MISMATCH
+video_validation_0000688     528         None       528  yes   <-- T MISMATCH
+video_validation_0000689      81         None        81  yes   <-- T MISMATCH
+video_validation_0000690    1121         None      1120  yes   <-- T MISMATCH
+video_validation_0000781     509         None       509  yes   <-- T MISMATCH
+video_validation_0000782     481         None       481  yes   <-- T MISMATCH
+video_validation_0000783     788         None       788  yes   <-- T MISMATCH
+video_validation_0000784     355         None       355  yes   <-- T MISMATCH
+video_validation_0000785     561         None       561  yes   <-- T MISMATCH
+video_validation_0000786     429         None       428  yes   <-- T MISMATCH
+video_validation_0000787     157         None       157  yes   <-- T MISMATCH
+video_validation_0000788     269         None       269  yes   <-- T MISMATCH
+video_validation_0000789     731         None       731  yes   <-- T MISMATCH
+video_validation_0000790     404         None       404  yes   <-- T MISMATCH
+video_validation_0000851     124         None       124  yes   <-- T MISMATCH
+video_validation_0000852     942         None       942  yes   <-- T MISMATCH
+video_validation_0000853     284         None       284  yes   <-- T MISMATCH
+video_validation_0000854      67         None        67  yes   <-- T MISMATCH
+video_validation_0000855     615         None       615  yes   <-- T MISMATCH
+video_validation_0000856     332         None       332  yes   <-- T MISMATCH
+video_validation_0000857     196         None       196  yes   <-- T MISMATCH
+video_validation_0000858     444         None       444  yes   <-- T MISMATCH
+video_validation_0000859     251         None       251  yes   <-- T MISMATCH
+video_validation_0000860     124         None       124  yes   <-- T MISMATCH
+video_validation_0000901     485         None       485  yes   <-- T MISMATCH
+video_validation_0000902    2372         None      2372  yes   <-- T MISMATCH
+video_validation_0000903    2190         None      2190  yes   <-- T MISMATCH
+video_validation_0000904     914         None       914  yes   <-- T MISMATCH
+video_validation_0000905     676         None       676  yes   <-- T MISMATCH
+video_validation_0000906    1654         None      1654  yes   <-- T MISMATCH
+video_validation_0000907     138         None       138  yes   <-- T MISMATCH
+video_validation_0000908    1054         None      1054  yes   <-- T MISMATCH
+video_validation_0000909     787         None       787  yes   <-- T MISMATCH
+video_validation_0000910     768         None       768  yes   <-- T MISMATCH
+video_validation_0000931     370         None       370  yes   <-- T MISMATCH
+video_validation_0000932     452         None       452  yes   <-- T MISMATCH
+video_validation_0000933     698         None       698  yes   <-- T MISMATCH
+video_validation_0000934     305         None       305  yes   <-- T MISMATCH
+video_validation_0000935     391         None       391  yes   <-- T MISMATCH
+video_validation_0000936     169         None       169  yes   <-- T MISMATCH
+video_validation_0000937     231         None       231  yes   <-- T MISMATCH
+video_validation_0000938     138         None       138  yes   <-- T MISMATCH
+video_validation_0000939     622         None       622  yes   <-- T MISMATCH
+video_validation_0000940     143         None       143  yes   <-- T MISMATCH
+video_validation_0000941     925         None       925  yes   <-- T MISMATCH
+video_validation_0000942     318         None       318  yes   <-- T MISMATCH
+video_validation_0000943     433         None       433  yes   <-- T MISMATCH
+video_validation_0000944     763         None       763  yes   <-- T MISMATCH
+video_validation_0000945     761         None       761  yes   <-- T MISMATCH
+video_validation_0000946     373         None       373  yes   <-- T MISMATCH
+video_validation_0000947     393         None       393  yes   <-- T MISMATCH
+video_validation_0000948     120         None       120  yes   <-- T MISMATCH
+video_validation_0000949      80         None        80  yes   <-- T MISMATCH
+video_validation_0000950      80         None        80  yes   <-- T MISMATCH
+video_validation_0000981     523         None       523  yes   <-- T MISMATCH
+video_validation_0000982      85         None        85  yes   <-- T MISMATCH
+video_validation_0000983     544         None       544  yes   <-- T MISMATCH
+video_validation_0000984     185         None       185  yes   <-- T MISMATCH
+video_validation_0000985     745         None       745  yes   <-- T MISMATCH
+video_validation_0000986      80         None        80  yes   <-- T MISMATCH
+video_validation_0000987     411         None       411  yes   <-- T MISMATCH
+video_validation_0000988     497         None       497  yes   <-- T MISMATCH
+video_validation_0000989     148         None       148  yes   <-- T MISMATCH
+video_validation_0000990     489         None       489  yes   <-- T MISMATCH
+FAIL

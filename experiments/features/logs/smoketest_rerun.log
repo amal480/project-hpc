@@ -1,0 +1,10 @@
+2026-11-26 06:40:17  8 units to do, 0 already done; out=out/smoketest_rerun workers=8 chunk=128 gpu=NVIDIA A100-SXM4-80GB
+[1/8] test video_test_0000006 clean T=268 cpu=3.9s | elapsed 0.0 min, ETA 0.01 h, 91 steps/s, GPU busy 64%
+[2/8] test video_test_0000006 impulse_noise_s5 T=268 cpu=5.8s | elapsed 0.1 min, ETA 0.00 h, 154 steps/s, GPU busy 59%
+[3/8] test video_test_0000006 gaussian_noise_s5 T=268 cpu=6.4s | elapsed 0.1 min, ETA 0.00 h, 203 steps/s, GPU busy 55%
+[4/8] test video_test_0000006 rain_s5 T=268 cpu=6.6s | elapsed 0.1 min, ETA 0.00 h, 262 steps/s, GPU busy 53%
+[5/8] test video_test_0000006 shot_noise_s5 T=268 cpu=9.1s | elapsed 0.1 min, ETA 0.00 h, 211 steps/s, GPU busy 36%
+[6/8] test video_test_0000006 motion_blur_s5 T=268 cpu=9.3s | elapsed 0.1 min, ETA 0.00 h, 241 steps/s, GPU busy 35%
+[7/8] test video_test_0000006 h265_abr_s5 T=268 cpu=12.9s | elapsed 0.2 min, ETA 0.00 h, 196 steps/s, GPU busy 26%
+[8/8] test video_test_0000006 h265_abr_s3 T=268 cpu=20.0s | elapsed 0.3 min, ETA 0.00 h, 131 steps/s, GPU busy 16%
+2026-11-26 06:40:38  finished: 8 units saved, 0 errors, 0.00 h
