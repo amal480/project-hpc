@@ -1,0 +1,88 @@
+{
+ "phase_h_s_per_it": 0.03907857894897461,
+ "phase_j_data_s_per_it": 0.07766902889901152,
+ "phase_j_gpu_s_per_it": 0.6838379403964306,
+ "phase_j_peak_gib": 19.03095531463623,
+ "bn_pass_frames_per_s": 1457.4923149845395,
+ "decode_frames_per_s": 114.2868566800552,
+ "workers": 16,
+ "projected_hours_cv_runs": 7.14942648226524,
+ "projected_hours_final_runs": 2.7287873267176646,
+ "projected_hours_extraction": 0.16233009708737864,
+ "projected_total_hours": 11.044598296677314,
+ "checks": {
+  "frozen": {
+   "stem_layer12_weights_vs_k400": 0.0,
+   "stem_layer12_bn_stats_vs_recalibrated": 0.0
+  },
+  "heldout_in_training_batches": false,
+  "test_videos_opened": []
+ },
+ "smoke_run": {
+  "name": "smoke_fold0",
+  "L": 0.0001,
+  "seed": 0,
+  "recipe": "joint",
+  "train": 150,
+  "heldout": 2,
+  "workers": 16,
+  "decode_s": 12.774872303009033,
+  "bn_start": {
+   "layers": 53,
+   "frames": 1460
+  },
+  "bn_start_s": 2.003441095352173,
+  "feature_pass_s": 0.5650053024291992,
+  "phase_h": {
+   "seconds": 3.9078574180603027,
+   "s_per_it": 0.03907857894897461,
+   "loss_last100": 0.17749838595744222
+  },
+  "score_phase_h": {
+   "mAP": 19.178128120338965,
+   "accuracy": 83.7951301427372,
+   "class_balanced_accuracy": 51.503221003215835,
+   "pred_bg_pct": 98.90848026868177,
+   "true_bg_pct": 83.71116708648195,
+   "steps": 1191,
+   "classes_scored": 1
+  },
+  "phase_j": {
+   "data_s_per_it": 0.07766902889901152,
+   "gpu_s_per_it": 0.6838379403964306,
+   "peak_gib": 19.03095531463623,
+   "loss_last100": 0.9778893937667211,
+   "videos_in_plan": 2,
+   "resumed_at": 0
+  },
+  "score_before_bn_pass": {
+   "mAP": 38.873338687819626,
+   "accuracy": 70.44500419815282,
+   "class_balanced_accuracy": 68.02391711216123,
+   "pred_bg_pct": 65.74307304785894,
+   "true_bg_pct": 83.71116708648195,
+   "steps": 1191,
+   "classes_scored": 1
+  },
+  "bn_final": {
+   "layers": 29,
+   "frames": 1460
+  },
+  "bn_final_s": 0.9275681972503662,
+  "score": {
+   "mAP": 36.707752899228765,
+   "accuracy": 71.11670864819479,
+   "class_balanced_accuracy": 70.7085173044908,
+   "pred_bg_pct": 64.56759026028548,
+   "true_bg_pct": 83.71116708648195,
+   "steps": 1191,
+   "classes_scored": 1
+  },
+  "frozen_check": {
+   "stem_layer12_weights_vs_k400": 0.0,
+   "stem_layer12_bn_stats_vs_recalibrated": 0.0
+  },
+  "seconds": 49.12067437171936,
+  "test_videos_opened": []
+ }
+}

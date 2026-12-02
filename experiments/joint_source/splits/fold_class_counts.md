@@ -1,0 +1,22 @@
+| Class | fold0 | fold1 | fold2 | fold3 | total |
+|---|---|---|---|---|---|
+| BaseballPitch | 2 | 3 | 3 | 3 | 11 |
+| BasketballDunk | 3 | 3 | 2 | 2 | 10 |
+| Billiards | 2 | 2 | 3 | 3 | 10 |
+| CleanAndJerk | 2 | 3 | 2 | 3 | 10 |
+| CliffDiving | 3 | 3 | 2 | 2 | 10 |
+| CricketBowling | 4 | 4 | 4 | 5 | 17 |
+| CricketShot | 4 | 4 | 4 | 4 | 16 |
+| Diving | 5 | 6 | 4 | 5 | 20 |
+| FrisbeeCatch | 2 | 2 | 3 | 3 | 10 |
+| GolfSwing | 3 | 3 | 2 | 3 | 11 |
+| HammerThrow | 3 | 2 | 3 | 2 | 10 |
+| HighJump | 2 | 3 | 2 | 3 | 10 |
+| JavelinThrow | 3 | 3 | 2 | 2 | 10 |
+| LongJump | 2 | 3 | 3 | 3 | 11 |
+| PoleVault | 2 | 3 | 2 | 3 | 10 |
+| Shotput | 2 | 2 | 3 | 3 | 10 |
+| SoccerPenalty | 3 | 2 | 3 | 2 | 10 |
+| TennisSwing | 3 | 2 | 3 | 2 | 10 |
+| ThrowDiscus | 3 | 3 | 2 | 3 | 11 |
+| VolleyballSpiking | 3 | 2 | 3 | 2 | 10 |

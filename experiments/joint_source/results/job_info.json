@@ -1,0 +1,11 @@
+{
+ "workers": [
+  {
+   "time": "2026-12-02 04:58:57",
+   "workers": 16,
+   "load": 188.82421875
+  }
+ ],
+ "gpu_device": "5",
+ "gpu_reason": "most free memory among idle GPUs at launch (4.1 GB used, 0% utilisation; GPU 6 used less memory but was 100% busy)"
+}
