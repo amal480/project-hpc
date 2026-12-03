@@ -1,0 +1,20 @@
+# Read-only data check before joint source training
+
+Read-only check. Do not change, create, move or delete files, do not start, stop or restart anything, and do not commit or push. Stay inside /raid/Colleges/cet/CS/mtech/tve25csai03. Use light, targeted commands only (no `find /`, no full re-hashing of large folders, no GPU jobs). Never open, print or copy hpc/pass.txt or any password, token or key. Do not print any adapted THUMOS test scores; no-adapt reference scores are fine.
+
+Purpose: the next job retrains the source model in one joint run (K400 TSN ResNet-50 layer3–4 + a new GRU head) with 4-fold cross-validation on the 200 THUMOS validation videos. I need to know the data and code are ready, and how long it will take.
+
+Report:
+
+1. **Running jobs:** any of our containers (`tve25csai03_*`) or our account's project processes outside containers, including leftovers from the stopped Phase C checks: name/PID, start time, CPU time, command (secrets hidden). Do not stop anything. Also whether `experiments/ours_tta/` exists and what is in it (one line).
+2. **Raw videos (`data/videos`):** number of validation and test videos, total size, and which test video is excluded from the 213 (and why). Confirm a few files open with ffprobe (no full decode).
+3. **Frame cache (`data/frames_last/validation`):** number of files (expect 200), total size, format (JPEG quality, resolution, one file per video), and for every video whether the number of frames equals the number of steps T in the matching clean K400 `feat_last` file. Report any mismatch. If a per-video count check is too heavy, do it for 20 videos and say so.
+4. **Saved K400 features (`data/features`):** for clean validation (200) and clean test (212): file count, shape [T, 2048], dtype, crop (centre), frame index (last of 6). Which script made them and the K400 weights file used (path and SHA-256 of the weights file only).
+5. **Labels:** where the THUMOS annotations are, how `step_labels` handles overlapping actions and Ambiguous, and a table of how many of the 200 validation videos contain each of the 20 classes (needed for class-stratified folds). Note any class present in fewer than 4 videos.
+6. **Existing splits:** `splits/heldout20.txt` and `splits/train180.txt` (counts, classes covered).
+7. **Code to reuse:** paths and one-line descriptions of `train_eval.py` (GRUHead, clip sampling, loss, `evaluate`, mAP function), `check_map.py`, the stage-2 (b) training script, the feature extraction script, `corruptions.py` and `SPEC.md`. Say whether the (b) script supports: frozen stem/layer1–2, BN train/eval mode per layer, random crop + flip per clip, mixed precision, gradient checkpointing, resuming from a checkpoint. Current git commit and whether the working tree is clean.
+8. **Recorded timings (from existing logs only, don't measure):** (b) stage-2 seconds per iteration (data loading vs GPU), batch shape and frames with gradients per iteration, GPU memory; K400 GRU head training time per seed; clean feature extraction time per video or per 200/212 videos; worker counts used.
+9. **Estimate for the next job** from item 8, with your assumptions stated: per run, one run = head-only phase on saved features (2,500 iterations, batch 32 windows of 128 steps) + joint phase (1,500 iterations, batch 16 windows of 128 steps, first 32 steps of each window without gradients, the other 96 with gradients through layer3–4) + scoring 50 held-out videos from the frame cache. Total for 8 cross-validation runs + 3 final runs on all 200 videos + clean test feature extraction for 3 seeds. Also say whether two runs could share one A100 80 GB without slowing each other much (likely limit: CPU JPEG decoding).
+10. **Resources now:** one light `nvidia-smi` snapshot (memory used/total and utilisation per GPU, no other users' process details), `nproc`, `uptime`, free space on /raid, Docker images available (pytorch 25.04 or the one used for (b)).
+
+If something is missing or unclear, say so and don't guess. Finish with a short list of problems that would block the training job.

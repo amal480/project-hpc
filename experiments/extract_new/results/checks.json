@@ -1,0 +1,41 @@
+{
+ "1_corruption_pipeline": {
+  "min_cosine": 0.9999998807907104,
+  "steps": 1209,
+  "pass": true
+ },
+ "2_source_pipeline": {
+  "min_cosine": 0.9999998807907104,
+  "steps": 403,
+  "pass": true
+ },
+ "3_stats_order": {
+  "order": "layer1 mean (0:256), layer1 std (256:512), layer2 mean (512:1024), layer2 std (1024:1536)",
+  "order_confirmed_in_spec_and_code": true,
+  "dims": [
+   1536
+  ],
+  "max_abs_diff_source_vs_k400": 0.250732421875,
+  "pass": true
+ },
+ "4_time": {
+  "cpu_s_per_step_corrupted": 0.043975737055463426,
+  "cpu_s_per_step_clean": 0.016940395245992262,
+  "sec_per_video_corrupted": 38.093567358851274,
+  "sec_per_video_clean": 14.674457566791306,
+  "workers": 16,
+  "projected_hours": 4.741141906349041,
+  "limit_hours": 16.0,
+  "pass": true
+ },
+ "done": true,
+ "6_source_validation_vs_joint": {
+  "min_cosine": 0.9999998807907104,
+  "pass": true,
+  "videos": 200,
+  "minutes": 4.428743429978689,
+  "workers": 16,
+  "load": 179.92333984375
+ },
+ "source_model_hashes_unchanged": true
+}

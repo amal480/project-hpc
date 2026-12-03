@@ -122,6 +122,7 @@ run the backbone live on the video anyway, so it does not use stored features.
 ```
 
 Steps: 167,028 (validation) + 183,629 (test). Step-conditions: 167,028 x 15 + 183,629 x 25 = 7,096,145.
+**Measured (2026-12-03):** 167,037 validation and 183,643 test steps (the counts above were an estimate made before extraction).
 Estimated size (float16): `feat_last` 7,096,145 x 2048 x 2 B = **29 GB**, `feat_centre` **29 GB**,
 `stats_last` 7,096,145 x 1536 x 2 B = **22 GB**, total **about 80 GB**. Check `df -h ~` and get approval before starting.
 
