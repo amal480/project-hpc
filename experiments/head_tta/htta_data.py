@@ -22,13 +22,27 @@ sys.path.insert(0, os.path.join(TTA, "common"))
 from train_eval import GRUHead, load_classes, load_segments, step_labels   # noqa: E402
 
 DATA = os.path.join(TTA, "data")
-FEAT = os.path.join(DATA, "features", "feat_last")
-HEADS = os.path.join(TTA, "experiments", "features", "out", "heads")
-CACHE = os.path.join(HERE, "out")                  # norm, Fisher and lock files
-# K400, old split: the heads above were trained with the old held-out split, so the normalisation, the Fisher
-# set and the training/held-out videos must use it too. Switch to splits/heldout20.txt (and the new source
-# heads) when the source model is chosen (train.md).
-SPLIT_FILE = os.path.join(TTA, "splits", "old_heldout20_randomstate0.txt")
+SM = os.path.join(TTA, "experiments", "source_model", "out")
+# Source model (env HTTA_SOURCE). "b" (default, chosen 2026-11-30, experiments/source_model/RESULTS.md): the
+# seed-0 fine-tuned backbone's features, its joint head (seed 0) with the stage-1 normalisation it was trained
+# with, new split. "k400_old": frozen K400 features, SPEC check-3 heads, old split, normalisation recomputed
+# from the 180 training videos (the setting of PROTOCOL.md's first unit tests).
+SOURCES = {
+    "b": {"feat": os.path.join(DATA, "features_b", "feat_last"),
+          "split": os.path.join(TTA, "splits", "heldout20.txt"),
+          "heads": {0: os.path.join(SM, "ckpt_b_head_s0.pt")},
+          "norm": os.path.join(SM, "head_a_norm.npz")},
+    "k400_old": {"feat": os.path.join(DATA, "features", "feat_last"),
+                 "split": os.path.join(TTA, "splits", "old_heldout20_randomstate0.txt"),
+                 "heads": {s: os.path.join(TTA, "experiments", "features", "out", "heads", f"head_feat_last_s{s}.pt")
+                           for s in range(3)},
+                 "norm": None},
+}
+SOURCE = os.environ.get("HTTA_SOURCE", "b")
+_S = SOURCES[SOURCE]
+FEAT = _S["feat"]
+SPLIT_FILE = _S["split"]
+CACHE = os.path.join(HERE, "out") if SOURCE == "k400_old" else os.path.join(HERE, "out", SOURCE)  # norm, Fisher, locks
 DEV = "cuda"
 N_CLS = 21                                  # background + 20 actions
 
@@ -61,11 +75,12 @@ def setup():
     assert len(held) == 20 and set(held) <= set(val_vids)
     train = [v for v in val_vids if v not in held]
     os.makedirs(CACHE, exist_ok=True)
-    norm = os.path.join(CACHE, "norm_feat_last.npz")
+    norm = _S["norm"] or os.path.join(CACHE, "norm_feat_last.npz")
     if os.path.exists(norm):
         z = np.load(norm)
         mu, sd = z["mu"], z["sd"]
-    else:                                   # exactly as check_map.py
+    else:                                   # exactly as check_map.py (k400_old only)
+        assert _S["norm"] is None
         allf = np.concatenate([np.load(os.path.join(cdir, v + ".npy")).astype(np.float32) for v in train])
         mu, sd = allf.mean(0), np.sqrt(allf.var(0) + 1e-6)
         np.savez(norm, mu=mu, sd=sd)
@@ -86,9 +101,11 @@ def labelled(lengths, segs, n_cls=20):
 
 
 def load_head(seed):
+    if seed not in _S["heads"]:
+        raise NotImplementedError(f"source {SOURCE}: no head for seed {seed} yet (only {sorted(_S['heads'])}); "
+                                  f"seeds 1-2 for source b are still to be decided")
     net = GRUHead(2048, N_CLS).to(DEV)
-    net.load_state_dict(torch.load(os.path.join(HEADS, f"head_feat_last_s{seed}.pt"), map_location=DEV,
-                                   weights_only=True))
+    net.load_state_dict(torch.load(_S["heads"][seed], map_location=DEV, weights_only=True))
     return net.eval()
 
 

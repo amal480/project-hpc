@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import htta_data as D                                              # noqa: E402
 from htta_methods import METHODS, compute_fisher                    # noqa: E402
 
-RES = os.path.join(D.HERE, "results")
+RES = os.path.join(D.HERE, "results") if D.SOURCE == "k400_old" else os.path.join(D.HERE, "results", D.SOURCE)
 LOCKS = os.path.join(D.CACHE, "locks")
 FISHER_Q = 2000
 

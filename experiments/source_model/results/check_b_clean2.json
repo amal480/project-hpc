@@ -1,0 +1,18 @@
+{
+ "video_validation_0000051": {
+  "T": 678,
+  "feat_last_cos_mean_vs_features_b": 1.0,
+  "feat_last_cos_min": 0.9999998807907104,
+  "feat_last_max_abs_diff_vs_features_b": 0.0,
+  "stats_last_max_abs_diff_vs_features_a": 0.0,
+  "stats_last_max_abs_diff_vs_k400": 0.24658203125
+ },
+ "video_validation_0000154": {
+  "T": 209,
+  "feat_last_cos_mean_vs_features_b": 1.0,
+  "feat_last_cos_min": 0.9999998807907104,
+  "feat_last_max_abs_diff_vs_features_b": 0.0,
+  "stats_last_max_abs_diff_vs_features_a": 0.0,
+  "stats_last_max_abs_diff_vs_k400": 0.1036376953125
+ }
+}
