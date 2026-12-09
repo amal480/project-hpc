@@ -1,0 +1,31 @@
+{
+ "rows": {
+  "V2 (alarm + mixing at N=8 on every step: worst case)": {
+   "p50": 27.209782390855253,
+   "p95": 29.825418745167553,
+   "p99": 31.551948669366535,
+   "max": 34.511694917455316,
+   "n": 1000
+  },
+  "BN-prior N=16 (no alarm)": {
+   "p50": 26.371956570073962,
+   "p95": 28.33576591219753,
+   "p99": 30.136982584372163,
+   "max": 42.77484095655382,
+   "n": 1000
+  },
+  "NoAdapt (source network)": {
+   "p50": 6.178876617923379,
+   "p95": 6.961289490573108,
+   "p99": 8.944798631127924,
+   "max": 12.509167194366455,
+   "n": 1000
+  }
+ },
+ "code": "4c4a3051b800963aec2b8233e36b88aa457e7d36e6edfb18c38b733a4fe64a4c",
+ "gpu": "1",
+ "gpu_before": "76539 MiB, 0 %",
+ "gpu_after": "76539 MiB, 27 %",
+ "includes": "batch 1: one preprocessed frame to the GPU, (V2: source stem+layer1 pass and alarm), backbone with mixed statistics, head; video decoding and preprocessing NOT included",
+ "delay_steps": 1
+}

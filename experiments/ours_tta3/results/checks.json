@@ -1,0 +1,77 @@
+{
+ "code": "4c4a3051b800963aec2b8233e36b88aa457e7d36e6edfb18c38b733a4fe64a4c",
+ "pass": true,
+ "failed": [],
+ "tests": {
+  "alarm: bias-corrected average (group-1 AlarmScore)": {
+   "pass": true,
+   "detail": ""
+  },
+  "alarm: up after 4 steps, down after 8 steps below 0.8x, warm-up ignored (group-1 AlarmLevel)": {
+   "pass": true,
+   "detail": ""
+  },
+  "schedule: the level after step t-1 decides step t; source for t < 8; V2 none/mild/strong = source/16/8": {
+   "pass": true,
+   "detail": ""
+  },
+  "engine: mixed moments, N/(N+1) source weight, floor 1e-5, frame target; N=0 is the source exactly": {
+   "pass": true,
+   "detail": "max relative error 5.9e-08"
+  },
+  "engine: mixed moments, N/(N+1) source weight, floor 1e-5, average target; N=0 is the source exactly": {
+   "pass": true,
+   "detail": "max relative error 6.0e-08"
+  },
+  "BN-prior N=16 equals group 1's BN-prior row (group-1 engine)": {
+   "pass": true,
+   "detail": "max feature difference 0.0e+00"
+  },
+  "V2 with the alarm forced off == NoAdapt exactly (bitwise equal to a source-statistics lane; vs the source pass within float tolerance)": {
+   "pass": true,
+   "detail": "bitwise True; vs the source pass 3.1e-07"
+  },
+  "V2-no-levels with the alarm forced on from step 8 == BN-prior N=16 exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "V2 with the alarm forced mild from step 8 == BN-prior N=16 exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "Boost row with the alarm never strong == BN-prior N=16 exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "Boost row and V2 with the alarm forced strong from step 8 == current frame N=8 exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "causality (forced none/mild/strong pattern): outputs at steps < 20 unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 2.9e-01"
+  },
+  "causality (live alarm): outputs at steps < 20 unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 1.9e-01"
+  },
+  "episodic reset: a video after another video in the same lane == the video alone": {
+   "pass": true,
+   "detail": "0.0e+00"
+  },
+  "batched lanes (2 slots, 9 rows, 3 videos) == single-lane runs (forced pattern)": {
+   "pass": true,
+   "detail": "7.5e-07"
+  },
+  "batched lanes (2 slots, 9 rows, 3 videos) == single-lane runs (live alarm)": {
+   "pass": true,
+   "detail": "7.7e-07"
+  },
+  "weights, affine values and buffers unchanged": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "device": "GPU 1",
+ "time": "2026-12-09 04:58:49"
+}
