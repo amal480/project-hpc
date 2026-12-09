@@ -1,0 +1,55 @@
+{
+ "rows": {
+  "NoAdapt: prediction": {
+   "p50": 7.106966455467045,
+   "p95": 12.237087450921535,
+   "p99": 12.817558532115072,
+   "max": 16.745621105656028,
+   "missed": 0,
+   "n": 1000
+  },
+  "Ours (all layers): prediction incl. the source stem+layer1 pass": {
+   "p50": 13.939233380369842,
+   "p95": 16.989309119526297,
+   "p99": 25.711192104499762,
+   "max": 44.90905185230076,
+   "missed": 0,
+   "n": 1000
+  },
+  "Ours (all layers): prediction + alarm + BN update": {
+   "p50": 15.16002300195396,
+   "p95": 21.193937573116273,
+   "p99": 29.614209590945393,
+   "max": 50.13123480603099,
+   "missed": 0,
+   "n": 1000,
+   "delay": 1
+  },
+  "Ours (l34 layers): prediction incl. the source stem+layer1 pass": {
+   "p50": 10.196996503509581,
+   "p95": 12.522584211546928,
+   "p99": 12.8439402137883,
+   "max": 17.781473929062486,
+   "missed": 0,
+   "n": 1000
+  },
+  "Ours (l34 layers): prediction + alarm + BN update": {
+   "p50": 11.548339971341193,
+   "p95": 17.667791503481567,
+   "p99": 17.87289780098945,
+   "max": 20.104490220546722,
+   "missed": 0,
+   "n": 1000,
+   "delay": 1
+  }
+ },
+ "delays": {
+  "all": 1,
+  "l34": 1
+ },
+ "gpu_before": "19901 MiB, 0 %",
+ "gpu_after": "19901 MiB, 0 %",
+ "precision": "fp32_strict",
+ "includes": "one preprocessed frame to the GPU, source stem+layer1 pass, adapted backbone, head, alarm, BN update; video decoding and preprocessing are NOT included",
+ "late_updates_in_accuracy_runs": "none when the delay is 1 (an update from step t is used from t+1)"
+}

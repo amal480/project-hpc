@@ -1,0 +1,16 @@
+[
+ {
+  "container": "tve25csai03_ours_tta2_g6_1L",
+  "gpu": "6",
+  "role": "leader",
+  "started": "2026-12-07 09:32:42",
+  "taken_because": "idle: util 0%, 79 GiB free (GPU 3 not idle)",
+  "other_processes_at_start": [
+   {
+    "pid": "2884083",
+    "uid": 0,
+    "MiB": "1084"
+   }
+  ]
+ }
+]

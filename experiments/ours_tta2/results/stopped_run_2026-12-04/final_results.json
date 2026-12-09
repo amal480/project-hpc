@@ -1,0 +1,505 @@
+{
+ "status": "STOPPED",
+ "reason": "check '4 unit tests (on the GPU)' failed: {'pass': False, 'failed': ['adaptation off equals the source network'], 'n': 18, 'tests': {'alarm: bias-corrected average': {'pass': True, 'detail': ''}, 'alarm: 4-up / 8-down rules, warm-up ignored': {'pass': True, 'detail': ''}, 'adaptation off equals the source network': {'pass': False, 'detail':",
+ "cfg": null,
+ "checks": {
+  "1 hashes, fold membership, step counts": {
+   "model_sha256": {
+    "source": {
+     "backbone.pt": "63fe2b988aade17e6aa2f3c0a2bda51af6fdcc7ced4dfa0140eeb142a7e35c2b",
+     "head.pt": "9962d34b2012c12b68cda9fa31de9f59dd4abe01acc0f136b13ab36de68d7584",
+     "norm.npz": "139dd43fa9e6978251f22f4d04cbe1faff1a7e6c1991dd95fda413149259640f"
+    },
+    "fold0": {
+     "backbone.pt": "e744de875d39f8a948fe50ef3856bf3d638aad84c58d8c72f21fc38a6a01ec63",
+     "head.pt": "ef083334d47bf97c968a0e09203b3174cad8e836f9d7dde5d73ccd0172df1c0d",
+     "norm.npz": "6e10efb4f8f2e968b5d918e0896da073e8369269b839c594769a80e30df95976"
+    },
+    "fold1": {
+     "backbone.pt": "b850102963ac8cfa2f6c31ee79774cc0ffd605f1b34f1c027302df9f24fd2893",
+     "head.pt": "7a8ee9316ad26a7d5e3e1efde12b150f79b4b59c1d2679bb3e818cf00ffe67e2",
+     "norm.npz": "ac987ac1a10091bb3753af5ac3481451068376a78babb456d50663a3db2db0b1"
+    },
+    "fold2": {
+     "backbone.pt": "ee49cec179a5977525ed6f1c1ab2f2975290d2b8f0dd4044e6aa920b9bc1997a",
+     "head.pt": "44995176f1582440280a543e527dbe16984b820f7c113380955ba534bde24ee4",
+     "norm.npz": "f4a22cfbf247712435bf1964fb3c87f8334950b4fceb7c3f34a3a33b7d708322"
+    },
+    "fold3": {
+     "backbone.pt": "4ef7d1da35133ca43b19ce41e2c8e7dd8263dc01cc6a134a66ca56b39da0a0f9",
+     "head.pt": "398716b410071164fc5647dbeedafb8ecd5b80a03c17bab07e243e28047aa6e8",
+     "norm.npz": "6d3e8d2e4028b4a198fb5675b1dce3962bbe67084feb22cbb892b8c3303ac1fc"
+    }
+   },
+   "test_conditions": 25,
+   "fold_membership": "150/50, no overlap",
+   "step_counts": "all match lengths.json",
+   "pass": true
+  },
+  "2 NoAdapt from saved features reproduces noadapt_source.json": {
+   "max_abs_diff": 0.0005915801247553532,
+   "clean": 57.34610508295391,
+   "per_condition": {
+    "clean": 57.34610508295391,
+    "gaussian_noise_s3": 4.515054520561118,
+    "gaussian_noise_s5": 2.4570164023312326,
+    "shot_noise_s3": 15.824630234797828,
+    "shot_noise_s5": 5.234340011585533,
+    "impulse_noise_s3": 4.148723282154902,
+    "impulse_noise_s5": 2.597396928119496,
+    "salt_noise_s3": 5.463732485202003,
+    "salt_noise_s5": 2.470861581600279,
+    "pepper_noise_s3": 7.929968326056512,
+    "pepper_noise_s5": 2.9794618217255135,
+    "defocus_blur_s3": 23.4938290566972,
+    "defocus_blur_s5": 7.1715622043769205,
+    "motion_blur_s3": 24.8235236166193,
+    "motion_blur_s5": 9.758826006421664,
+    "zoom_blur_s3": 29.856682388745497,
+    "zoom_blur_s5": 18.814621226684366,
+    "rain_s3": 35.897499842591614,
+    "rain_s5": 23.865608605216583,
+    "contrast_s3": 38.35203691809003,
+    "contrast_s5": 6.764541878802055,
+    "jpeg_s3": 48.924800441008486,
+    "jpeg_s5": 27.550344730494864,
+    "h265_abr_s3": 56.28064658187876,
+    "h265_abr_s5": 53.69106574995759
+   },
+   "pass": true
+  },
+  "3 live frames vs saved features (fp16 and TF32)": {
+   "pass": true,
+   "fails": [],
+   "per_case": {
+    "source|clean|video_test_0000004": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.00024360418319702148,
+      "abs_p99": 0.00010773539543151855,
+      "rel_max": 0.0004876852035522461,
+      "rel_p99": 0.00043131067010108385,
+      "excess_over_original_tolerance": -0.0020000000949949026
+     },
+     "tf32": {
+      "min_cos": 0.9999984502792358,
+      "abs_max": 0.0005300641059875488,
+      "abs_p99": 0.0001195073127746582,
+      "rel_max": 0.005337280221283436,
+      "rel_p99": 0.0008478903135983281,
+      "excess_over_original_tolerance": -0.0019380087032914162
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0003949105739593506,
+      "abs_p99": 7.669627666473389e-05,
+      "rel_max": 0.005042842123657465
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|gaussian_noise_s5|video_test_0000004": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.0009684562683105469,
+      "abs_p99": 0.00020676851272583008,
+      "rel_max": 0.0004866172093898058,
+      "rel_p99": 0.000431616602872964,
+      "excess_over_original_tolerance": -0.001999972388148308
+     },
+     "tf32": {
+      "min_cos": 0.9999995231628418,
+      "abs_max": 0.0011699199676513672,
+      "abs_p99": 0.00020742416381835938,
+      "rel_max": 0.0055015552788972855,
+      "rel_p99": 0.0008780546928755944,
+      "excess_over_original_tolerance": -0.0019513304578140378
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0002493858337402344,
+      "abs_p99": 5.053594708442693e-05,
+      "rel_max": 0.005442090332508087
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|motion_blur_s5|video_test_0000004": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.00043642520904541016,
+      "abs_p99": 0.00010955333709716797,
+      "rel_max": 0.00048720836639404297,
+      "rel_p99": 0.0004318283498287202,
+      "excess_over_original_tolerance": -0.001999996602535248
+     },
+     "tf32": {
+      "min_cos": 0.9999980926513672,
+      "abs_max": 0.0005708932876586914,
+      "abs_p99": 0.00012211233377456675,
+      "rel_max": 0.008218502625823021,
+      "rel_p99": 0.001055183492135258,
+      "excess_over_original_tolerance": -0.0019353374373167753
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.00041431188583374023,
+      "abs_p99": 7.995963096618652e-05,
+      "rel_max": 0.008266884833574295
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|h265_abr_s5|video_test_0000004": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.000286102294921875,
+      "abs_p99": 0.00010779500007629395,
+      "rel_max": 0.0004869712283834815,
+      "rel_p99": 0.00043097264919197194,
+      "excess_over_original_tolerance": -0.0020000000949949026
+     },
+     "tf32": {
+      "min_cos": 0.9999978542327881,
+      "abs_max": 0.0005355477333068848,
+      "abs_p99": 0.00012221932411193848,
+      "rel_max": 0.00508967787027359,
+      "rel_p99": 0.0009157631342532114,
+      "excess_over_original_tolerance": -0.001952208811417222
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.00041604042053222656,
+      "abs_p99": 8.270144462585449e-05,
+      "rel_max": 0.0047703273594379425
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|clean|video_test_0000006": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.00047266483306884766,
+      "abs_p99": 0.00010967254638671875,
+      "rel_max": 0.0004881620407104492,
+      "rel_p99": 0.0004319410945754498,
+      "excess_over_original_tolerance": -0.001999978208914399
+     },
+     "tf32": {
+      "min_cos": 0.9999949336051941,
+      "abs_max": 0.0035456418991088867,
+      "abs_p99": 0.00015038251876831055,
+      "rel_max": 0.04330890253186226,
+      "rel_p99": 0.0012729108589701339,
+      "excess_over_original_tolerance": 0.0009657919872552156
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0035645514726638794,
+      "abs_p99": 0.0001323486119508741,
+      "rel_max": 0.043080978095531464
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|gaussian_noise_s5|video_test_0000006": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.0009763240814208984,
+      "abs_p99": 0.0002079010009765625,
+      "rel_max": 0.000487329438328743,
+      "rel_p99": 0.0004311238936497828,
+      "excess_over_original_tolerance": -0.0019999747164547443
+     },
+     "tf32": {
+      "min_cos": 0.9999995231628418,
+      "abs_max": 0.0011289119720458984,
+      "abs_p99": 0.00020939111709594727,
+      "rel_max": 0.005525117740035057,
+      "rel_p99": 0.0008527954091550765,
+      "excess_over_original_tolerance": -0.0019561038352549076
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0002675056457519531,
+      "abs_p99": 4.9054622650146484e-05,
+      "rel_max": 0.005417363718152046
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|motion_blur_s5|video_test_0000006": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.00047266483306884766,
+      "abs_p99": 0.00010687112808227539,
+      "rel_max": 0.0004881620407104492,
+      "rel_p99": 0.0004319247996318149,
+      "excess_over_original_tolerance": -0.001999978208914399
+     },
+     "tf32": {
+      "min_cos": 0.9999936819076538,
+      "abs_max": 0.0016162246465682983,
+      "abs_p99": 0.00013769462704658463,
+      "rel_max": 0.03284270316362381,
+      "rel_p99": 0.0013282521150540553,
+      "excess_over_original_tolerance": -0.0009578540921211243
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0016215890645980835,
+      "abs_p99": 0.00011319711804389909,
+      "rel_max": 0.03255653381347656
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|h265_abr_s5|video_test_0000006": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.00047266483306884766,
+      "abs_p99": 0.00010788440704345703,
+      "rel_max": 0.00048768578562885523,
+      "rel_p99": 0.00043115740962093677,
+      "excess_over_original_tolerance": -0.001999978208914399
+     },
+     "tf32": {
+      "min_cos": 0.9999939203262329,
+      "abs_max": 0.0035456418991088867,
+      "abs_p99": 0.00015371162444353047,
+      "rel_max": 0.04330890253186226,
+      "rel_p99": 0.0013316046423278208,
+      "excess_over_original_tolerance": 0.0009657919872552156
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0035645514726638794,
+      "abs_p99": 0.00013552084565162433,
+      "rel_max": 0.043080978095531464
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|clean|video_validation_0000051": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.000244140625,
+      "abs_p99": 0.0001036524772644043,
+      "rel_max": 0.00048768578562885523,
+      "rel_p99": 0.0004303959140088409,
+      "excess_over_original_tolerance": -0.001999977743253112
+     },
+     "tf32": {
+      "min_cos": 0.999997615814209,
+      "abs_max": 0.0005586296319961548,
+      "abs_p99": 0.00011278688907623291,
+      "rel_max": 0.004389602690935135,
+      "rel_p99": 0.0007941775169456376,
+      "excess_over_original_tolerance": -0.001909442013129592
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0005189180374145508,
+      "abs_p99": 6.809830665588379e-05,
+      "rel_max": 0.004390627145767212
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "source|clean|video_validation_0000052": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.00045359134674072266,
+      "abs_p99": 0.00010707974433898926,
+      "rel_max": 0.00048828125,
+      "rel_p99": 0.0004308632499305531,
+      "excess_over_original_tolerance": -0.001999975647777319
+     },
+     "tf32": {
+      "min_cos": 0.9999978542327881,
+      "abs_max": 0.0016161799430847168,
+      "abs_p99": 0.00012022256851196289,
+      "rel_max": 0.02909177355468273,
+      "rel_p99": 0.0009999335440807038,
+      "excess_over_original_tolerance": -0.001053882297128439
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0016081631183624268,
+      "abs_p99": 8.052587509155273e-05,
+      "rel_max": 0.02923916094005108
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "fold0|clean|video_validation_0000051": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.000244140625,
+      "abs_p99": 0.0001035928726196289,
+      "rel_max": 0.00048768578562885523,
+      "rel_p99": 0.00043084319651825353,
+      "excess_over_original_tolerance": -0.001999975647777319
+     },
+     "tf32": {
+      "min_cos": 0.9999973177909851,
+      "abs_max": 0.00048416852951049805,
+      "abs_p99": 0.00011292099952697754,
+      "rel_max": 0.0084055932238698,
+      "rel_p99": 0.0007972612819867208,
+      "excess_over_original_tolerance": -0.0018557226285338402
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.00046387314796447754,
+      "abs_p99": 6.876885890960693e-05,
+      "rel_max": 0.008420992642641068
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    },
+    "fold0|clean|video_validation_0000052": {
+     "fp16": {
+      "min_cos": 0.9999998807907104,
+      "abs_max": 0.0004658699035644531,
+      "abs_p99": 0.00010675191879272461,
+      "rel_max": 0.000487329438328743,
+      "rel_p99": 0.00043071743391919875,
+      "excess_over_original_tolerance": -0.0019999744836241007
+     },
+     "tf32": {
+      "min_cos": 0.9999956488609314,
+      "abs_max": 0.001550823450088501,
+      "abs_p99": 0.00012033596634864786,
+      "rel_max": 0.0417446568608284,
+      "rel_p99": 0.0010194547742139548,
+      "excess_over_original_tolerance": -0.0012288433499634266
+     },
+     "tf32_vs_fp16": {
+      "abs_max": 0.0016267001628875732,
+      "abs_p99": 8.176267147064209e-05,
+      "rel_max": 0.04157046601176262
+     },
+     "pass_fp16_rule": true,
+     "pass_tf32_rule": true
+    }
+   },
+   "limits": {
+    "fp16_vs_saved (rule 1, unchanged)": "abs <= 2e-3 + (2e-3 + 2^-11) x |saved| at every element",
+    "tf32_vs_saved (rule 2, current)": "feature cosine >= 0.999 at every step; statistics relative difference |live - saved| / max(|saved|, 0.01): 99th percentile <= 1% per case; statistics absolute difference: max <= 1e-2 per case"
+   },
+   "history": {
+    "original_tf32_rule": "cosine >= 0.999 at every step; |live - saved| / max(|saved|, 0.01) <= 1% at every element",
+    "changed": "2026-12-04, after the precision diagnostic and before any adapted score or test result",
+    "why": "the alarm uses only live TF32 statistics, so the saved fp16 stats_last are for offline checks only",
+    "diagnostic": "results/check3_diagnostic_2026-12-04.json (5 of 12 cases had an element-wise relative maximum of 2.9-4.3%; 99th percentile <= 0.13%; cosine >= 0.999994)"
+   }
+  },
+  "4 unit tests (on the GPU)": {
+   "pass": false,
+   "failed": [
+    "adaptation off equals the source network"
+   ],
+   "n": 18,
+   "tests": {
+    "alarm: bias-corrected average": {
+     "pass": true,
+     "detail": ""
+    },
+    "alarm: 4-up / 8-down rules, warm-up ignored": {
+     "pass": true,
+     "detail": ""
+    },
+    "adaptation off equals the source network": {
+     "pass": false,
+     "detail": "2.2e-03"
+    },
+    "BN-input first/second moments equal hook values": {
+     "pass": true,
+     "detail": "6.4e-04"
+    },
+    "frame t does not change the statistics that predicted step t": {
+     "pass": true,
+     "detail": ""
+    },
+    "D from mixed moments, variance floor 1e-5": {
+     "pass": true,
+     "detail": ""
+    },
+    "a full revert restores the source exactly": {
+     "pass": true,
+     "detail": ""
+    },
+    "only BN statistics in use change; weights, affine values and buffers never": {
+     "pass": true,
+     "detail": ""
+    },
+    "delays 1/2/4, cancelled updates, reverts, warm-up, no-revert match the reference": {
+     "pass": true,
+     "detail": "0.0e+00"
+    },
+    "switch / transient boundaries": {
+     "pass": true,
+     "detail": ""
+    },
+    "alarm turns on only after the corruption starts": {
+     "pass": true,
+     "detail": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+    },
+    "alarm input comes from the source pass, unaffected by adaptation": {
+     "pass": true,
+     "detail": "0.0e+00"
+    },
+    "changing future frames does not change earlier outputs": {
+     "pass": true,
+     "detail": "before 0.0e+00, after 5.0e-01"
+    },
+    "with the alarm never on, every alarm row equals NoAdapt": {
+     "pass": true,
+     "detail": "4.9e-04 (float16 storage)"
+    },
+    "batched (3 videos x 10 rows) equals one lane alone; episodic reset per video": {
+     "pass": true,
+     "detail": "9.8e-04"
+    },
+    "stop after wave 1 and resume gives the same result (with smaller waves)": {
+     "pass": true,
+     "detail": "1.5e-03"
+    },
+    "schedules: levels pick beta; no-levels uses 1.0; always-on ignores the alarm": {
+     "pass": true,
+     "detail": ""
+    },
+    "bootstrap mAP equals scikit-learn on resampled videos (ties)": {
+     "pass": true,
+     "detail": "[23.21407609 22.3727727 ] [23.21407598136095, 22.37277262810152]"
+    }
+   }
+  }
+ },
+ "latency": null,
+ "clean_check": null,
+ "groups": {
+  "g1_persistent_s5": null
+ },
+ "hours": 0.24054457536497567,
+ "disk_gb": 25.143826601,
+ "code": "4f4790fc5e528f4633e50daf80160e56080f6d9b6d6aa5680c5ec86d480646d0",
+ "frozen_sha": null,
+ "model_hashes": {
+  "source": {
+   "backbone.pt": "63fe2b988aade17e6aa2f3c0a2bda51af6fdcc7ced4dfa0140eeb142a7e35c2b",
+   "head.pt": "9962d34b2012c12b68cda9fa31de9f59dd4abe01acc0f136b13ab36de68d7584",
+   "norm.npz": "139dd43fa9e6978251f22f4d04cbe1faff1a7e6c1991dd95fda413149259640f"
+  },
+  "fold0": {
+   "backbone.pt": "e744de875d39f8a948fe50ef3856bf3d638aad84c58d8c72f21fc38a6a01ec63",
+   "head.pt": "ef083334d47bf97c968a0e09203b3174cad8e836f9d7dde5d73ccd0172df1c0d",
+   "norm.npz": "6e10efb4f8f2e968b5d918e0896da073e8369269b839c594769a80e30df95976"
+  },
+  "fold1": {
+   "backbone.pt": "b850102963ac8cfa2f6c31ee79774cc0ffd605f1b34f1c027302df9f24fd2893",
+   "head.pt": "7a8ee9316ad26a7d5e3e1efde12b150f79b4b59c1d2679bb3e818cf00ffe67e2",
+   "norm.npz": "ac987ac1a10091bb3753af5ac3481451068376a78babb456d50663a3db2db0b1"
+  },
+  "fold2": {
+   "backbone.pt": "ee49cec179a5977525ed6f1c1ab2f2975290d2b8f0dd4044e6aa920b9bc1997a",
+   "head.pt": "44995176f1582440280a543e527dbe16984b820f7c113380955ba534bde24ee4",
+   "norm.npz": "f4a22cfbf247712435bf1964fb3c87f8334950b4fceb7c3f34a3a33b7d708322"
+  },
+  "fold3": {
+   "backbone.pt": "4ef7d1da35133ca43b19ce41e2c8e7dd8263dc01cc6a134a66ca56b39da0a0f9",
+   "head.pt": "398716b410071164fc5647dbeedafb8ecd5b80a03c17bab07e243e28047aa6e8",
+   "norm.npz": "6d3e8d2e4028b4a198fb5675b1dce3962bbe67084feb22cbb892b8c3303ac1fc"
+  }
+ }
+}

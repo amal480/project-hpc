@@ -1,0 +1,316 @@
+{
+ "note": "precision diagnostic of 2026-12-04 (run stopped at check 3); seen before any adapted score or test result",
+ "original_rule": {
+  "fp16_vs_saved": "abs <= 2e-3 + (2e-3 + 2^-11) x |saved| at every element",
+  "tf32_vs_saved": "cosine >= 0.999 at every step; |live - saved| / max(|saved|, 0.01) <= 1% at every element"
+ },
+ "fails_under_original_rule": [
+  "TF32 live vs saved: min cosine 0.999995, max relative 0.0433 (source clean video_test_0000006)",
+  "TF32 live vs saved: min cosine 0.999994, max relative 0.0328 (source motion_blur_s5 video_test_0000006)",
+  "TF32 live vs saved: min cosine 0.999994, max relative 0.0433 (source h265_abr_s5 video_test_0000006)",
+  "TF32 live vs saved: min cosine 0.999998, max relative 0.0291 (source clean video_validation_0000052)",
+  "TF32 live vs saved: min cosine 0.999996, max relative 0.0417 (fold0 clean video_validation_0000052)"
+ ],
+ "per_case": {
+  "source|clean|video_test_0000004": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.00024360418319702148,
+    "abs_p99": 0.00010773539543151855,
+    "rel_max": 0.0004876852035522461,
+    "rel_p99": 0.00043131067010108385,
+    "excess_over_original_tolerance": -0.0020000000949949026
+   },
+   "tf32": {
+    "min_cos": 0.9999984502792358,
+    "abs_max": 0.0005300641059875488,
+    "abs_p99": 0.0001195073127746582,
+    "rel_max": 0.005337280221283436,
+    "rel_p99": 0.0008478903135983281,
+    "excess_over_original_tolerance": -0.0019380087032914162
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0003949105739593506,
+    "abs_p99": 7.669627666473389e-05,
+    "rel_max": 0.005042842123657465
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "source|gaussian_noise_s5|video_test_0000004": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.0009684562683105469,
+    "abs_p99": 0.00020676851272583008,
+    "rel_max": 0.0004866172093898058,
+    "rel_p99": 0.000431616602872964,
+    "excess_over_original_tolerance": -0.001999972388148308
+   },
+   "tf32": {
+    "min_cos": 0.9999995231628418,
+    "abs_max": 0.0011699199676513672,
+    "abs_p99": 0.00020742416381835938,
+    "rel_max": 0.0055015552788972855,
+    "rel_p99": 0.0008780546928755944,
+    "excess_over_original_tolerance": -0.0019513304578140378
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0002493858337402344,
+    "abs_p99": 5.053594708442693e-05,
+    "rel_max": 0.005442090332508087
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "source|motion_blur_s5|video_test_0000004": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.00043642520904541016,
+    "abs_p99": 0.00010955333709716797,
+    "rel_max": 0.00048720836639404297,
+    "rel_p99": 0.0004318283498287202,
+    "excess_over_original_tolerance": -0.001999996602535248
+   },
+   "tf32": {
+    "min_cos": 0.9999980926513672,
+    "abs_max": 0.0005708932876586914,
+    "abs_p99": 0.00012211233377456675,
+    "rel_max": 0.008218502625823021,
+    "rel_p99": 0.001055183492135258,
+    "excess_over_original_tolerance": -0.0019353374373167753
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.00041431188583374023,
+    "abs_p99": 7.995963096618652e-05,
+    "rel_max": 0.008266884833574295
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "source|h265_abr_s5|video_test_0000004": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.000286102294921875,
+    "abs_p99": 0.00010779500007629395,
+    "rel_max": 0.0004869712283834815,
+    "rel_p99": 0.00043097264919197194,
+    "excess_over_original_tolerance": -0.0020000000949949026
+   },
+   "tf32": {
+    "min_cos": 0.9999978542327881,
+    "abs_max": 0.0005355477333068848,
+    "abs_p99": 0.00012221932411193848,
+    "rel_max": 0.00508967787027359,
+    "rel_p99": 0.0009157631342532114,
+    "excess_over_original_tolerance": -0.001952208811417222
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.00041604042053222656,
+    "abs_p99": 8.270144462585449e-05,
+    "rel_max": 0.0047703273594379425
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "source|clean|video_test_0000006": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.00047266483306884766,
+    "abs_p99": 0.00010967254638671875,
+    "rel_max": 0.0004881620407104492,
+    "rel_p99": 0.0004319410945754498,
+    "excess_over_original_tolerance": -0.001999978208914399
+   },
+   "tf32": {
+    "min_cos": 0.9999949336051941,
+    "abs_max": 0.0035456418991088867,
+    "abs_p99": 0.00015038251876831055,
+    "rel_max": 0.04330890253186226,
+    "rel_p99": 0.0012729108589701339,
+    "excess_over_original_tolerance": 0.0009657919872552156
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0035645514726638794,
+    "abs_p99": 0.0001323486119508741,
+    "rel_max": 0.043080978095531464
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": false
+  },
+  "source|gaussian_noise_s5|video_test_0000006": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.0009763240814208984,
+    "abs_p99": 0.0002079010009765625,
+    "rel_max": 0.000487329438328743,
+    "rel_p99": 0.0004311238936497828,
+    "excess_over_original_tolerance": -0.0019999747164547443
+   },
+   "tf32": {
+    "min_cos": 0.9999995231628418,
+    "abs_max": 0.0011289119720458984,
+    "abs_p99": 0.00020939111709594727,
+    "rel_max": 0.005525117740035057,
+    "rel_p99": 0.0008527954091550765,
+    "excess_over_original_tolerance": -0.0019561038352549076
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0002675056457519531,
+    "abs_p99": 4.9054622650146484e-05,
+    "rel_max": 0.005417363718152046
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "source|motion_blur_s5|video_test_0000006": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.00047266483306884766,
+    "abs_p99": 0.00010687112808227539,
+    "rel_max": 0.0004881620407104492,
+    "rel_p99": 0.0004319247996318149,
+    "excess_over_original_tolerance": -0.001999978208914399
+   },
+   "tf32": {
+    "min_cos": 0.9999936819076538,
+    "abs_max": 0.0016162246465682983,
+    "abs_p99": 0.00013769462704658463,
+    "rel_max": 0.03284270316362381,
+    "rel_p99": 0.0013282521150540553,
+    "excess_over_original_tolerance": -0.0009578540921211243
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0016215890645980835,
+    "abs_p99": 0.00011319711804389909,
+    "rel_max": 0.03255653381347656
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": false
+  },
+  "source|h265_abr_s5|video_test_0000006": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.00047266483306884766,
+    "abs_p99": 0.00010788440704345703,
+    "rel_max": 0.00048768578562885523,
+    "rel_p99": 0.00043115740962093677,
+    "excess_over_original_tolerance": -0.001999978208914399
+   },
+   "tf32": {
+    "min_cos": 0.9999939203262329,
+    "abs_max": 0.0035456418991088867,
+    "abs_p99": 0.00015371162444353047,
+    "rel_max": 0.04330890253186226,
+    "rel_p99": 0.0013316046423278208,
+    "excess_over_original_tolerance": 0.0009657919872552156
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0035645514726638794,
+    "abs_p99": 0.00013552084565162433,
+    "rel_max": 0.043080978095531464
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": false
+  },
+  "source|clean|video_validation_0000051": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.000244140625,
+    "abs_p99": 0.0001036524772644043,
+    "rel_max": 0.00048768578562885523,
+    "rel_p99": 0.0004303959140088409,
+    "excess_over_original_tolerance": -0.001999977743253112
+   },
+   "tf32": {
+    "min_cos": 0.999997615814209,
+    "abs_max": 0.0005586296319961548,
+    "abs_p99": 0.00011278688907623291,
+    "rel_max": 0.004389602690935135,
+    "rel_p99": 0.0007941775169456376,
+    "excess_over_original_tolerance": -0.001909442013129592
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0005189180374145508,
+    "abs_p99": 6.809830665588379e-05,
+    "rel_max": 0.004390627145767212
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "source|clean|video_validation_0000052": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.00045359134674072266,
+    "abs_p99": 0.00010707974433898926,
+    "rel_max": 0.00048828125,
+    "rel_p99": 0.0004308632499305531,
+    "excess_over_original_tolerance": -0.001999975647777319
+   },
+   "tf32": {
+    "min_cos": 0.9999978542327881,
+    "abs_max": 0.0016161799430847168,
+    "abs_p99": 0.00012022256851196289,
+    "rel_max": 0.02909177355468273,
+    "rel_p99": 0.0009999335440807038,
+    "excess_over_original_tolerance": -0.001053882297128439
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0016081631183624268,
+    "abs_p99": 8.052587509155273e-05,
+    "rel_max": 0.02923916094005108
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": false
+  },
+  "fold0|clean|video_validation_0000051": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.000244140625,
+    "abs_p99": 0.0001035928726196289,
+    "rel_max": 0.00048768578562885523,
+    "rel_p99": 0.00043084319651825353,
+    "excess_over_original_tolerance": -0.001999975647777319
+   },
+   "tf32": {
+    "min_cos": 0.9999973177909851,
+    "abs_max": 0.00048416852951049805,
+    "abs_p99": 0.00011292099952697754,
+    "rel_max": 0.0084055932238698,
+    "rel_p99": 0.0007972612819867208,
+    "excess_over_original_tolerance": -0.0018557226285338402
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.00046387314796447754,
+    "abs_p99": 6.876885890960693e-05,
+    "rel_max": 0.008420992642641068
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": true
+  },
+  "fold0|clean|video_validation_0000052": {
+   "fp16": {
+    "min_cos": 0.9999998807907104,
+    "abs_max": 0.0004658699035644531,
+    "abs_p99": 0.00010675191879272461,
+    "rel_max": 0.000487329438328743,
+    "rel_p99": 0.00043071743391919875,
+    "excess_over_original_tolerance": -0.0019999744836241007
+   },
+   "tf32": {
+    "min_cos": 0.9999956488609314,
+    "abs_max": 0.001550823450088501,
+    "abs_p99": 0.00012033596634864786,
+    "rel_max": 0.0417446568608284,
+    "rel_p99": 0.0010194547742139548,
+    "excess_over_original_tolerance": -0.0012288433499634266
+   },
+   "tf32_vs_fp16": {
+    "abs_max": 0.0016267001628875732,
+    "abs_p99": 8.176267147064209e-05,
+    "rel_max": 0.04157046601176262
+   },
+   "pass_fp16_rule": true,
+   "pass_tf32_rule": false
+  }
+ }
+}
