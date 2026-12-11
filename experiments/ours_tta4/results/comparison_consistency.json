@@ -1,0 +1,54 @@
+{
+ "clean": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "gaussian_noise_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "defocus_blur_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "rain_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "jpeg_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "shot_noise_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "motion_blur_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "contrast_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "h265_abr_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "impulse_noise_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "zoom_blur_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "salt_noise_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ },
+ "pepper_noise_s5": {
+  "alarm_levels_identical": true,
+  "noadapt_bitwise_equal": true
+ }
+}

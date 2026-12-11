@@ -1,0 +1,67 @@
+{
+ "clean": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "gaussian_noise_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "defocus_blur_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "rain_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "jpeg_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "shot_noise_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "motion_blur_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "contrast_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "h265_abr_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "impulse_noise_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "zoom_blur_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "salt_noise_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ },
+ "pepper_noise_s5": {
+  "alarm_levels_identical_pct": 100.0,
+  "noadapt_max_prob_diff": 0.0,
+  "bnprior16_max_prob_diff": 0.00048828125
+ }
+}

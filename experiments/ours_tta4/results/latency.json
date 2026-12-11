@@ -1,0 +1,47 @@
+{
+ "rows": {
+  "A: BN-prior-L4src (N=16, layer4 source)": {
+   "p50": 83.62649905029684,
+   "p95": 94.5292903110385,
+   "p99": 100.79066728940234,
+   "max": 110.7674480881542,
+   "n": 1000
+  },
+  "B: Boost-L4src (alarm + N=8 on every step: worst case)": {
+   "p50": 90.91419889591634,
+   "p95": 108.58443866018206,
+   "p99": 121.9462538952939,
+   "max": 132.1472288109362,
+   "n": 1000
+  },
+  "C: ViTTA-causal (forward + backward + SGD + forward, every step)": {
+   "p50": 173.91535604838282,
+   "p95": 206.01675423095003,
+   "p99": 214.80691350298,
+   "max": 432.4891110882163,
+   "n": 300
+  },
+  "BN-prior N=16 (reference)": {
+   "p50": 38.544857990927994,
+   "p95": 45.174360123928636,
+   "p99": 49.53062053304165,
+   "max": 54.593401029706,
+   "n": 1000
+  },
+  "NoAdapt (source network)": {
+   "p50": 18.539294484071434,
+   "p95": 22.23347438266501,
+   "p99": 23.670144458301362,
+   "max": 27.89724199101329,
+   "n": 1000
+  }
+ },
+ "code": "fffeafbbacf690b7293d554b12369584d56f311a9be77f640c57d7bb5136193f",
+ "gpu": "7",
+ "gpu_before": "51317 MiB, 99 %",
+ "gpu_after": "46187 MiB, 100 %",
+ "video": "video_validation_0000666",
+ "includes": "batch 1 (one lane): one preprocessed frame to the GPU, (B: source stem+layer1 pass and alarm), backbone (C: adaptation step then prediction), head; decoding and preprocessing NOT included",
+ "c_pass": true,
+ "c_limit_ms": 250.0
+}

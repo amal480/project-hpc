@@ -1,0 +1,15 @@
+{
+ "decision": "Decision (user's, made after the clean-validation checks, before any test result): run the test stage with ALL 6 rows. Keep V2-average but label it everywhere as \"failed the forced-on clean check (running average N=8: -3.63 mAP)\". No setting changes; V2 stays the main method.",
+ "by": "user",
+ "time": "2026-12-09 09:36:47",
+ "failed": {
+  "row": "forced_average8",
+  "loss": 3.6258057029953576,
+  "limit": 2.0,
+  "pass": false
+ },
+ "frozen_config_sha256": "33ee06da000011e528d73184dabc714b2b4fe7777d969b0562f087cbd78c7b93",
+ "code": "4c4a3051b800963aec2b8233e36b88aa457e7d36e6edfb18c38b733a4fe64a4c",
+ "continue_script_sha256": "58bb688832443d9273a771c71d8fd411f4c302676d0c389489f6b55b5e93e214",
+ "label": "V2-average [failed the forced-on clean check (running average N=8: -3.63 mAP)]"
+}

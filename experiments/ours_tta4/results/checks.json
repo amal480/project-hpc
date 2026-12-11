@@ -1,0 +1,97 @@
+{
+ "code": "fffeafbbacf690b7293d554b12369584d56f311a9be77f640c57d7bb5136193f",
+ "pass": true,
+ "failed": [],
+ "tests": {
+  "A/B engine with layer4 not frozen == version-2 engine (BN-prior / boost mixing) bitwise": {
+   "pass": true,
+   "detail": ""
+  },
+  "A/B engine: every layer4 BN of an l4src lane uses the source statistics exactly (N = 16 and 8 lanes); lanes without the flag unchanged": {
+   "pass": true,
+   "detail": "layer4 mixed-vs-source mean difference 7.2e-02"
+  },
+  "A/B engine: stem and layers 1-3 identical to BN-prior N=16 (only layer4 differs)": {
+   "pass": true,
+   "detail": ""
+  },
+  "A with layer4 not frozen == BN-prior N=16 row exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "B with layer4 not frozen == BN-prior + alarm boost row exactly (mixed none/mild/strong alarm)": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "B with the alarm never strong == A exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "B with the alarm forced strong from step 8 == forced-on B strong setting exactly": {
+   "pass": true,
+   "detail": "max difference 0.0e+00"
+  },
+  "A differs from BN-prior N=16 (layer4 frozen has an effect)": {
+   "pass": true,
+   "detail": "1.9e-01"
+  },
+  "C gradients (vmapped, first adapted step) == plain autograd gradients": {
+   "pass": true,
+   "detail": "max difference 4.2e-07 (largest gradient 4.1e+00)"
+  },
+  "C optimizer update == torch.optim.SGD (same gradients, per-lane masking, 6 steps)": {
+   "pass": true,
+   "detail": "max difference 0.0e+00 (weights moved 1.8e-03)"
+  },
+  "C engine == independent reference (deep copy + hooks + torch.optim.SGD(lr 5e-5, momentum 0.9, wd 5e-4)), 38 adapted steps (float tolerance: features 1e-4 relative, weights 1e-3 of their movement)": {
+   "pass": true,
+   "detail": "feature rel. diff 4.1e-05; weights vs reference 1.9e-06; weights moved 3.8e-03; features moved 2.8e+00"
+  },
+  "C reset: weights = source bitwise, momentum buffer zero, running estimates cleared": {
+   "pass": true,
+   "detail": ""
+  },
+  "C with learning rate 0: weights bitwise unchanged after every step (engine)": {
+   "pass": true,
+   "detail": ""
+  },
+  "C with learning rate 0 == NoAdapt (probabilities; same weights, a vmapped kernel)": {
+   "pass": true,
+   "detail": "features 5.0e-06; probabilities 3.6e-07"
+  },
+  "causality (A/B rows, mixed alarm): outputs at steps < 20 and of other videos unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 1.1e-01"
+  },
+  "causality (A/B rows, live alarm): outputs at steps < 20 and of other videos unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 1.1e-01"
+  },
+  "causality (C): outputs at steps < 20 and of other videos unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 1.1e-01"
+  },
+  "episodic reset (A/B rows): a video after another video in the same lane == the video alone": {
+   "pass": true,
+   "detail": "0.0e+00"
+  },
+  "episodic reset (C): a video after another video in the same lane == the video alone": {
+   "pass": true,
+   "detail": "0.0e+00"
+  },
+  "batched lanes (2 slots, 3 videos) == single-lane runs (A/B rows, mixed alarm)": {
+   "pass": true,
+   "detail": "1.3e-06"
+  },
+  "batched lanes (2 slots, 3 videos) == single-lane runs (C)": {
+   "pass": true,
+   "detail": "5.4e-07"
+  },
+  "source network weights, affine values and buffers unchanged (C adapts private copies)": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "device": "GPU 7",
+ "time": "2026-12-10 06:48:16"
+}

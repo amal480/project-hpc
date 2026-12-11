@@ -1,0 +1,197 @@
+{
+ "kind": "real",
+ "job": "redesign #2 (ours_tta4)",
+ "written": "2026-12-10 06:44:29",
+ "code": "fffeafbbacf690b7293d554b12369584d56f311a9be77f640c57d7bb5136193f",
+ "models": {
+  "source": {
+   "backbone.pt": "63fe2b988aade17e6aa2f3c0a2bda51af6fdcc7ced4dfa0140eeb142a7e35c2b",
+   "head.pt": "9962d34b2012c12b68cda9fa31de9f59dd4abe01acc0f136b13ab36de68d7584",
+   "norm.npz": "139dd43fa9e6978251f22f4d04cbe1faff1a7e6c1991dd95fda413149259640f"
+  },
+  "fold0": {
+   "backbone.pt": "e744de875d39f8a948fe50ef3856bf3d638aad84c58d8c72f21fc38a6a01ec63",
+   "head.pt": "ef083334d47bf97c968a0e09203b3174cad8e836f9d7dde5d73ccd0172df1c0d",
+   "norm.npz": "6e10efb4f8f2e968b5d918e0896da073e8369269b839c594769a80e30df95976"
+  },
+  "fold1": {
+   "backbone.pt": "b850102963ac8cfa2f6c31ee79774cc0ffd605f1b34f1c027302df9f24fd2893",
+   "head.pt": "7a8ee9316ad26a7d5e3e1efde12b150f79b4b59c1d2679bb3e818cf00ffe67e2",
+   "norm.npz": "ac987ac1a10091bb3753af5ac3481451068376a78babb456d50663a3db2db0b1"
+  },
+  "fold2": {
+   "backbone.pt": "ee49cec179a5977525ed6f1c1ab2f2975290d2b8f0dd4044e6aa920b9bc1997a",
+   "head.pt": "44995176f1582440280a543e527dbe16984b820f7c113380955ba534bde24ee4",
+   "norm.npz": "f4a22cfbf247712435bf1964fb3c87f8334950b4fceb7c3f34a3a33b7d708322"
+  },
+  "fold3": {
+   "backbone.pt": "4ef7d1da35133ca43b19ce41e2c8e7dd8263dc01cc6a134a66ca56b39da0a0f9",
+   "head.pt": "398716b410071164fc5647dbeedafb8ecd5b80a03c17bab07e243e28047aa6e8",
+   "norm.npz": "6d3e8d2e4028b4a198fb5675b1dce3962bbe67084feb22cbb892b8c3303ac1fc"
+  }
+ },
+ "precision": "strict float32 (cudnn.allow_tf32 = False, matmul.allow_tf32 = False, no autocast); row C with cudnn.deterministic = True",
+ "policy": "episodic (every video its own stream: BN statistics, ViTTA weights/momentum/running estimates, alarm, GRU)",
+ "alarm": {
+  "same_as": "version 2 (ours_tta3) / group 1, unchanged",
+  "reference_sha256": "b6849c820dd49970d1c5bc9a51b051539f112e013d93a6dae51e158b87a6f8aa",
+  "thresholds_mild": {
+   "source": 2.9015050255362707,
+   "fold0": 2.9951408630980683,
+   "fold1": 2.7892920507243155,
+   "fold2": 2.764300070187064,
+   "fold3": 2.8901859782237866
+  },
+  "strong": "2 x mild",
+  "rho": 0.05,
+  "up_steps": 4,
+  "down_steps": 8,
+  "down_factor": 0.8,
+  "warmup_steps": 8,
+  "delay_steps": 1
+ },
+ "comparison_rows": {
+  "rows": [
+   "noadapt",
+   "bnprior16",
+   "bnprior_boost"
+  ],
+  "source": "experiments/ours_tta3/out/units/g1v2_persistent_s5__<condition> (reused, read only)",
+  "check": "version-2 units finished with code 4c4a3051b800; this job's live NoAdapt and alarm levels bitwise equal to theirs in every test unit"
+ },
+ "rows_ab": {
+  "a_bnprior_l4src": {
+   "N": [
+    16,
+    16,
+    16
+   ],
+   "target": "frame",
+   "l4src": true
+  },
+  "b_boost_l4src": {
+   "N": [
+    16,
+    16,
+    8
+   ],
+   "target": "frame",
+   "l4src": true
+  }
+ },
+ "rows_forced_clean_check": {
+  "forced_b_strong": {
+   "N": [
+    8,
+    8,
+    8
+   ],
+   "target": "frame",
+   "l4src": true
+  }
+ },
+ "row_c": {
+  "c_vitta": {
+   "N": [
+    0,
+    0,
+    0
+   ],
+   "kind": "vitta",
+   "lr": 5e-05,
+   "momentum": 0.9,
+   "weight_decay": 0.0005,
+   "dampening": 0.0,
+   "nesterov": false,
+   "ema": 0.1,
+   "blocks": [
+    "layer3",
+    "layer4"
+   ],
+   "stat_on": "bn_output",
+   "loss": "sum over layers of mean_c|var-var_src| + mean_c|mu-mu_src|",
+   "params": "all backbone parameters",
+   "bn_mode": "source running statistics (eval)",
+   "steps_per_frame": 1
+  }
+ },
+ "vitta": {
+  "lr": 5e-05,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "dampening": 0.0,
+  "nesterov": false,
+  "ema": 0.1,
+  "blocks": [
+   "layer3",
+   "layer4"
+  ],
+  "stat_on": "bn_output",
+  "loss": "sum over layers of mean_c|var-var_src| + mean_c|mu-mu_src|",
+  "params": "all backbone parameters",
+  "bn_mode": "source running statistics (eval)",
+  "steps_per_frame": 1,
+  "source_statistics": "per frame mean and biased variance over H x W of each hooked BN output, averaged over all frames of the model's clean training videos (source: 200 validation videos; fold k: its 150)",
+  "running_estimate": "first adapted step = frame statistics; then 0.1 frame + 0.9 previous (detached)",
+  "warmup": "steps 0-7: source model, no statistics, no update",
+  "c_lanes": 16
+ },
+ "clean_check": {
+  "normal": "A, B, C each lose <= 0.5 mAP vs NoAdapt (mean of 4 folds)",
+  "forced": "B strong setting forced on from step 8 loses <= 2.0 mAP",
+  "latency": "C p99 per step <= 250.0 ms",
+  "on_failure": "drop that row only (forced B failure drops B), report it, continue; no setting changed"
+ },
+ "test": {
+  "conditions": [
+   "clean",
+   "gaussian_noise_s5",
+   "defocus_blur_s5",
+   "rain_s5",
+   "jpeg_s5",
+   "shot_noise_s5",
+   "motion_blur_s5",
+   "contrast_s5",
+   "h265_abr_s5",
+   "impulse_noise_s5",
+   "zoom_blur_s5",
+   "salt_noise_s5",
+   "pepper_noise_s5"
+  ],
+  "stream": "persistent",
+  "videos": 212,
+  "order": "A and B first (report), then C"
+ },
+ "bootstrap": {
+  "resamples": 1000,
+  "seed": 0,
+  "unit": "test video (paired)",
+  "pairs": [
+   [
+    "a_bnprior_l4src",
+    "bnprior16"
+   ],
+   [
+    "b_boost_l4src",
+    "bnprior16"
+   ],
+   [
+    "b_boost_l4src",
+    "bnprior_boost"
+   ],
+   [
+    "c_vitta",
+    "bnprior16"
+   ],
+   [
+    "c_vitta",
+    "noadapt"
+   ],
+   [
+    "c_vitta",
+    "b_boost_l4src"
+   ]
+  ]
+ },
+ "noadapt_guard": "live vs saved-feature NoAdapt mAP within 0.1 in every unit"
+}
