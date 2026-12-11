@@ -1,0 +1,65 @@
+{
+ "code": "f4455fd3d55e80b1776fbb3a0258eef03298dde8a74f24896de6250066748478",
+ "pass": true,
+ "failed": [],
+ "tests": {
+  "source pass with layer2/3 alarm inputs: NoAdapt features and layer1 alarm input bitwise equal to Backbone.source": {
+   "pass": true,
+   "detail": "layer sizes [512, 1024, 2048]"
+  },
+  "forced high score from step 0: Boost-ML switches to N=8 at step 12 (N=16 at steps 8-11, source before)": {
+   "pass": true,
+   "detail": "first N=8 at step 12"
+  },
+  "forced high score from step 0: Smooth switches to N=8 at step 9 (N=16 at step 8, source before)": {
+   "pass": true,
+   "detail": "first N=8 at step 9"
+  },
+  "forced score halfway between mild and strong: Smooth uses N=12": {
+   "pass": true,
+   "detail": "N = 12.0"
+  },
+  "infinite thresholds: Smooth N = 16 after warm-up, no NaN": {
+   "pass": true,
+   "detail": ""
+  },
+  "alarm thresholds infinite: Boost-ML, Smooth, Smooth-ML (and Boost) == BN-prior N=16 exactly, no NaN anywhere": {
+   "pass": true,
+   "detail": "max difference boost_ml 0.0e+00, smooth 0.0e+00, smooth_ml 0.0e+00, bnprior_boost 0.0e+00"
+  },
+  "runner, forced high scores: steps at N=8 / N=16 per video as expected (Boost-ML from step 12, Smooth from step 9)": {
+   "pass": true,
+   "detail": "{'boost_ml': (12, 59), 'smooth': (3, 68), 'smooth_ml': (3, 68)}"
+  },
+  "runner, forced halfway scores: Smooth and Smooth-ML at N=12 from step 9": {
+   "pass": true,
+   "detail": "{'smooth': 68, 'smooth_ml': 68}"
+  },
+  "NoAdapt, BN-prior N=16 and Boost == ours_tta3's runner (same lanes) bitwise": {
+   "pass": true,
+   "detail": "0.0e+00 / 0.0e+00 / 0.0e+00"
+  },
+  "causality (live alarm): outputs at steps < 20 and of other videos unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 1.1e-01"
+  },
+  "causality (live alarm, low thresholds): outputs at steps < 20 and of other videos unchanged when frames from step 20 on change": {
+   "pass": true,
+   "detail": "before 0.0e+00, other videos 0.0e+00, after 1.1e-01"
+  },
+  "episodic reset: a video after another video in the same lane == the video alone (mixed forced scores)": {
+   "pass": true,
+   "detail": "0.0e+00"
+  },
+  "batched lanes (2 slots, 5 rows, 3 videos) == single-lane runs (mixed forced scores)": {
+   "pass": true,
+   "detail": "9.5e-07"
+  },
+  "weights, affine values and buffers unchanged": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "device": "GPU 4",
+ "time": "2026-12-11 06:13:27"
+}

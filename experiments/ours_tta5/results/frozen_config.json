@@ -1,0 +1,124 @@
+{
+ "kind": "real",
+ "job": "ours_tta5 clean check (Boost-ML, Smooth, Smooth-ML)",
+ "written": "2026-12-11 05:58:06",
+ "code": "f4455fd3d55e80b1776fbb3a0258eef03298dde8a74f24896de6250066748478",
+ "models": {
+  "fold0": {
+   "backbone.pt": "e744de875d39f8a948fe50ef3856bf3d638aad84c58d8c72f21fc38a6a01ec63",
+   "head.pt": "ef083334d47bf97c968a0e09203b3174cad8e836f9d7dde5d73ccd0172df1c0d",
+   "norm.npz": "6e10efb4f8f2e968b5d918e0896da073e8369269b839c594769a80e30df95976"
+  },
+  "fold1": {
+   "backbone.pt": "b850102963ac8cfa2f6c31ee79774cc0ffd605f1b34f1c027302df9f24fd2893",
+   "head.pt": "7a8ee9316ad26a7d5e3e1efde12b150f79b4b59c1d2679bb3e818cf00ffe67e2",
+   "norm.npz": "ac987ac1a10091bb3753af5ac3481451068376a78babb456d50663a3db2db0b1"
+  },
+  "fold2": {
+   "backbone.pt": "ee49cec179a5977525ed6f1c1ab2f2975290d2b8f0dd4044e6aa920b9bc1997a",
+   "head.pt": "44995176f1582440280a543e527dbe16984b820f7c113380955ba534bde24ee4",
+   "norm.npz": "f4a22cfbf247712435bf1964fb3c87f8334950b4fceb7c3f34a3a33b7d708322"
+  },
+  "fold3": {
+   "backbone.pt": "4ef7d1da35133ca43b19ce41e2c8e7dd8263dc01cc6a134a66ca56b39da0a0f9",
+   "head.pt": "398716b410071164fc5647dbeedafb8ecd5b80a03c17bab07e243e28047aa6e8",
+   "norm.npz": "6d3e8d2e4028b4a198fb5675b1dce3962bbe67084feb22cbb892b8c3303ac1fc"
+  }
+ },
+ "precision": "strict float32 (TF32 off, no autocast)",
+ "policy": "episodic (every video its own stream)",
+ "rows": {
+  "bnprior16": {
+   "N": [
+    16,
+    16,
+    16
+   ],
+   "target": "frame",
+   "kind": "levels",
+   "alarm": "l1"
+  },
+  "bnprior_boost": {
+   "N": [
+    16,
+    16,
+    8
+   ],
+   "target": "frame",
+   "kind": "levels",
+   "alarm": "l1"
+  },
+  "boost_ml": {
+   "N": [
+    16,
+    16,
+    8
+   ],
+   "target": "frame",
+   "kind": "levels",
+   "alarm": "ml"
+  },
+  "smooth": {
+   "N_hi": 16,
+   "N_lo": 8,
+   "target": "frame",
+   "kind": "smooth",
+   "alarm": "l1"
+  },
+  "smooth_ml": {
+   "N_hi": 16,
+   "N_lo": 8,
+   "target": "frame",
+   "kind": "smooth",
+   "alarm": "ml"
+  }
+ },
+ "mixing": "ours_tta3 BN-prior (current-frame moments of the BN input, all BN layers, N/(N+1) source weight, variance floor 1e-5), from step 8; N decided by the alarm state after step t-1",
+ "alarm_l1": {
+  "reference": "group 1 / ours_tta3 (alarm_reference_live.npz), unchanged",
+  "sha256": "b6849c820dd49970d1c5bc9a51b051539f112e013d93a6dae51e158b87a6f8aa",
+  "mild": {
+   "fold0": 2.9951408630980683,
+   "fold1": 2.7892920507243155,
+   "fold2": 2.764300070187064,
+   "fold3": 2.8901859782237866
+  },
+  "strong": "2 x mild",
+  "rho": 0.05
+ },
+ "alarm_ml": {
+  "layers": [
+   "layer1",
+   "layer2",
+   "layer3"
+  ],
+  "input": "per-channel mean and unbiased spatial std of each layer OUTPUT of the unadapted network (NoAdapt pass)",
+  "reference": "live strict-float32 source pass over the fold model's 150 clean training videos; mu_s, var_s over all steps, var_s floored at 1% of its median",
+  "score": "AlarmScore (rho 0.05, bias-corrected, episodic)",
+  "p99_l": "99th percentile of d_l over training steps t >= 8",
+  "combined": "r = max_l d_l / p99_l",
+  "mild": "99th percentile of r over the same steps",
+  "strong": "2 x mild",
+  "levels": "ours_tta3 AlarmLevel (up after 4, down after 8 below 0.8x, counting from step 8)"
+ },
+ "smooth": "N = 16 - 8 clip((s - mild)/(strong - mild), 0, 1), s = score after step t-1, used for t >= 9 (t-1 >= 8); N = 16 at step 8; source before",
+ "clean_check": {
+  "models": [
+   "fold0",
+   "fold1",
+   "fold2",
+   "fold3"
+  ],
+  "videos": "each fold's 50 unseen clean validation videos",
+  "pass": "loss <= 0.5 mAP vs NoAdapt (mean of 4 folds)",
+  "after": "report and stop; no test-video runs"
+ },
+ "noadapt_guard": "live vs saved-feature NoAdapt mAP within 0.1 in every unit",
+ "laptop_cross_check_fold0": {
+  "p99_layer1": 2.995,
+  "p99_layer2": 2.353,
+  "p99_layer3": 1.508,
+  "mild": 1.14,
+  "steps": 128451
+ }
+}
