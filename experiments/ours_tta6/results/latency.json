@@ -1,0 +1,54 @@
+{
+ "rows": {
+  "noadapt": {
+   "p50": 6.484669866040349,
+   "p95": 10.625116596929729,
+   "p99": 12.216547671705484,
+   "max": 129.37904801219702,
+   "n": 1000
+  },
+  "bnprior16": {
+   "p50": 26.0274859610945,
+   "p95": 29.614311130717397,
+   "p99": 30.314003312960264,
+   "max": 41.50358680635691,
+   "n": 1000
+  },
+  "bnprior_boost": {
+   "p50": 28.239944949746132,
+   "p95": 31.68714994098991,
+   "p99": 40.19315490964797,
+   "max": 58.52388171479106,
+   "n": 1000
+  },
+  "boost_ml": {
+   "p50": 34.242034424096346,
+   "p95": 36.771453195251524,
+   "p99": 47.380612543784075,
+   "max": 146.40631573274732,
+   "n": 1000
+  },
+  "smooth": {
+   "p50": 30.015293275937438,
+   "p95": 32.22422476392239,
+   "p99": 33.9889039285481,
+   "max": 36.00683901458979,
+   "n": 1000
+  },
+  "smooth_ml": {
+   "p50": 29.57307454198599,
+   "p95": 30.526025942526758,
+   "p99": 44.5852482644841,
+   "max": 61.6803509183228,
+   "n": 1000
+  }
+ },
+ "code": "589a38178c06ec3ab43913442c4f044c96471021831fa04e84ccdd71cecf1d1e",
+ "gpu": "6",
+ "gpu_before": "4244 MiB, 22 %",
+ "gpu_after": "4288 MiB, 0 %",
+ "video": "video_validation_0000484",
+ "condition": "spatter_s5",
+ "model": "fold0",
+ "includes": "batch 1: one preprocessed frame to the GPU, the alarm input (source stem+layer1, or stem+layers 1-3 for the ML rows) and the alarm update on the CPU, the backbone with mixed statistics (NoAdapt: the source network), the GRU head; video decoding, preprocessing and corruption NOT included. The GPU is shared with other users."
+}

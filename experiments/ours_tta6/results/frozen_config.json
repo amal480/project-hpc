@@ -1,0 +1,183 @@
+{
+ "kind": "real",
+ "job": "ours_tta6 held-out corruption development (validation videos only)",
+ "written": "2026-12-14 04:16:12",
+ "code": "589a38178c06ec3ab43913442c4f044c96471021831fa04e84ccdd71cecf1d1e",
+ "models": {
+  "fold0": {
+   "backbone.pt": "e744de875d39f8a948fe50ef3856bf3d638aad84c58d8c72f21fc38a6a01ec63",
+   "head.pt": "ef083334d47bf97c968a0e09203b3174cad8e836f9d7dde5d73ccd0172df1c0d",
+   "norm.npz": "6e10efb4f8f2e968b5d918e0896da073e8369269b839c594769a80e30df95976"
+  },
+  "fold1": {
+   "backbone.pt": "b850102963ac8cfa2f6c31ee79774cc0ffd605f1b34f1c027302df9f24fd2893",
+   "head.pt": "7a8ee9316ad26a7d5e3e1efde12b150f79b4b59c1d2679bb3e818cf00ffe67e2",
+   "norm.npz": "ac987ac1a10091bb3753af5ac3481451068376a78babb456d50663a3db2db0b1"
+  },
+  "fold2": {
+   "backbone.pt": "ee49cec179a5977525ed6f1c1ab2f2975290d2b8f0dd4044e6aa920b9bc1997a",
+   "head.pt": "44995176f1582440280a543e527dbe16984b820f7c113380955ba534bde24ee4",
+   "norm.npz": "f4a22cfbf247712435bf1964fb3c87f8334950b4fceb7c3f34a3a33b7d708322"
+  },
+  "fold3": {
+   "backbone.pt": "4ef7d1da35133ca43b19ce41e2c8e7dd8263dc01cc6a134a66ca56b39da0a0f9",
+   "head.pt": "398716b410071164fc5647dbeedafb8ecd5b80a03c17bab07e243e28047aa6e8",
+   "norm.npz": "6d3e8d2e4028b4a198fb5675b1dce3962bbe67084feb22cbb892b8c3303ac1fc"
+  }
+ },
+ "precision": "strict float32 (TF32 off, no autocast)",
+ "policy": "episodic (every video its own stream), persistent corruption (every step corrupted)",
+ "rows": {
+  "bnprior16": {
+   "N": [
+    16,
+    16,
+    16
+   ],
+   "target": "frame",
+   "kind": "levels",
+   "alarm": "l1"
+  },
+  "bnprior_boost": {
+   "N": [
+    16,
+    16,
+    8
+   ],
+   "target": "frame",
+   "kind": "levels",
+   "alarm": "l1"
+  },
+  "boost_ml": {
+   "N": [
+    16,
+    16,
+    8
+   ],
+   "target": "frame",
+   "kind": "levels",
+   "alarm": "ml"
+  },
+  "smooth": {
+   "N_hi": 16,
+   "N_lo": 8,
+   "target": "frame",
+   "kind": "smooth",
+   "alarm": "l1"
+  },
+  "smooth_ml": {
+   "N_hi": 16,
+   "N_lo": 8,
+   "target": "frame",
+   "kind": "smooth",
+   "alarm": "ml"
+  }
+ },
+ "rows_from": {
+  "ours_tta5_frozen_sha256": "30d2a1b0e5f4c2e3335ca6476d304dbeec72813db3468a6f39ded2e911950c76",
+  "ours_tta5_code": "f4455fd3d55e80b1776fbb3a0258eef03298dde8a74f24896de6250066748478",
+  "identical": true
+ },
+ "alarm": {
+  "layer1_reference_sha256": "b6849c820dd49970d1c5bc9a51b051539f112e013d93a6dae51e158b87a6f8aa",
+  "ml_reference_sha256": "13cf495c336545a8ec004ea41f837ae99d2f8f7d7c03bd42744274889780f368",
+  "thresholds": "ours_tta5's (clean training videos); not recomputed or adjusted",
+  "layer1_mild": {
+   "fold0": 2.9951408630980683,
+   "fold1": 2.7892920507243155,
+   "fold2": 2.764300070187064,
+   "fold3": 2.8901859782237866
+  },
+  "ml_mild": {
+   "fold0": 1.1400515201469168,
+   "fold1": 1.161413476034036,
+   "fold2": 1.1663332134692865,
+   "fold3": 1.1314909922021823
+  }
+ },
+ "data": {
+  "models": [
+   "fold0",
+   "fold1",
+   "fold2",
+   "fold3"
+  ],
+  "videos": "each fold model's 50 unseen validation videos (fold_membership.json)",
+  "corruptions": [
+   "speckle_noise_s5",
+   "gaussian_blur_s5",
+   "spatter_s5",
+   "saturate_s5"
+  ],
+  "level": 5,
+  "params": {
+   "speckle_noise": 0.6,
+   "gaussian_blur": 6,
+   "spatter": [
+    0.67,
+    0.4,
+    1,
+    0.65,
+    1.5,
+    1
+   ],
+   "saturate": [
+    20,
+    0.2
+   ]
+  },
+  "sources": {
+   "speckle_noise": "Hendrycks make_imagenet_c.py:270-274 (ImageNet-C)",
+   "gaussian_blur": "Hendrycks make_imagenet_c.py:289-293 (ImageNet-C)",
+   "spatter": "Hendrycks make_imagenet_c.py:434-486 (ImageNet-C; level 5 = 'mud' branch)",
+   "saturate": "Hendrycks make_imagenet_c.py:508-516 (ImageNet-C) = Yi create_mini_ssv2_c.py:123-133"
+  },
+  "implementation": "ImageNet-C reference functions (hendrycks/robustness make_imagenet_c.py, sha256 3868a670617f6b931ad09d5613bf372962a47d17c2de4f15ccaec28feb9fa479), global np.random replaced by a per-frame RandomState",
+  "test_corruptions_excluded": [
+   "gaussian_noise",
+   "shot_noise",
+   "impulse_noise",
+   "salt_noise",
+   "pepper_noise",
+   "defocus_blur",
+   "motion_blur",
+   "zoom_blur",
+   "rain",
+   "contrast",
+   "jpeg",
+   "h265_abr"
+  ],
+  "pipeline": "as the 12 test corruptions: ffmpeg fps=24 decode, Resize(256) + CenterCrop(224), corrupt the last frame of each 6-frame step, seed corruptions.frame_seed(video, name, level, frame), uint8 by truncation; prepared on the fly (8 workers), deleted after each video"
+ },
+ "score": "per row: each fold's mAP on its 50 videos for each development corruption, mean over the 4 folds, then mean over the 4 corruptions",
+ "selection_rule": {
+  "base": "bnprior_boost",
+  "candidates": [
+   "boost_ml",
+   "smooth",
+   "smooth_ml"
+  ],
+  "gain": "score(candidate) - score(Boost)",
+  "bootstrap": "paired over videos: resample the 200 (fold, video) pairs with replacement (multinomial, numpy RandomState(0)), 10000 draws, the same draws for every row and corruption; per draw each fold's mAP is recomputed on its resampled videos (repeats weighted), then the mean score as above",
+  "ci": "95% percentile interval of the gain over the draws",
+  "rule": "a candidate replaces Boost only if its 95% CI lower bound of the gain over Boost is > 0; if more than one qualifies, the one with the largest mean gain (gain on the actual videos) wins; otherwise Boost stays. No other criteria."
+ },
+ "checks": [
+  "development corruptions not among the 12 test corruptions",
+  "corrupted frames valid uint8, same shape as clean, differ from clean; one example PNG per corruption",
+  "corrupted frames identical when made twice",
+  "the same video run twice (all rows) gives identical outputs",
+  "NoAdapt on clean equals ours_tta5 NoAdapt bitwise (2 videos per fold model)",
+  "bootstrap mAP with unit weights equals the scikit-learn mAP"
+ ],
+ "smoke": "fold0, 2 shortest unseen videos per corruption; total time estimated; stop if the estimate > 12.0 h",
+ "flag": "a corruption where NoAdapt drops less than 3.0 mAP below clean (mean of 4 folds) is flagged, not dropped",
+ "noadapt_guard": "the saved-feature guard of earlier runs needs saved features, which exist only for clean video; replaced here by the clean NoAdapt equality check",
+ "after": "report and stop; no test-video runs",
+ "amendment_1": {
+  "written": "2026-12-14, after the checks and smoke test of the first launch and before any development unit finished (no development result existed)",
+  "change": "two GPUs (6 and 7, the user's decision): shard a = fold0/fold1 units (+ checks and smoke test), shard b = fold2/fold3 units; each shard its own frame folder; the shard that finishes last does the analysis, latency and report",
+  "settings_changed": "none",
+  "first_freeze_sha256": "e7e3548f122397be83ab2849310b0271ef72855a5f6fec82a7c67efcd61d39a6"
+ }
+}

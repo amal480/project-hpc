@@ -1,0 +1,57 @@
+{
+ "code": "589a38178c06ec3ab43913442c4f044c96471021831fa04e84ccdd71cecf1d1e",
+ "pass": true,
+ "failed": [],
+ "tests": {
+  "dev_not_in_test": {
+   "pass": true,
+   "detail": "dev ['speckle_noise', 'gaussian_blur', 'spatter', 'saturate']; test ['gaussian_noise', 'shot_noise', 'impulse_noise', 'salt_noise', 'pepper_noise', 'defocus_blur', 'motion_blur', 'zoom_blur', 'rain', 'contrast', 'jpeg', 'h265_abr']"
+  },
+  "frames_valid_speckle_noise_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949: dtype uint8, shape (80, 224, 224, 3) (clean (80, 224, 224, 3)), pixels changed 99.4%, mean abs diff 44.9"
+  },
+  "frames_identical_twice_speckle_noise_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949, 80 frames"
+  },
+  "frames_valid_gaussian_blur_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949: dtype uint8, shape (80, 224, 224, 3) (clean (80, 224, 224, 3)), pixels changed 98.4%, mean abs diff 15.6"
+  },
+  "frames_identical_twice_gaussian_blur_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949, 80 frames"
+  },
+  "frames_valid_spatter_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949: dtype uint8, shape (80, 224, 224, 3) (clean (80, 224, 224, 3)), pixels changed 19.7%, mean abs diff 13.0"
+  },
+  "frames_identical_twice_spatter_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949, 80 frames"
+  },
+  "frames_valid_saturate_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949: dtype uint8, shape (80, 224, 224, 3) (clean (80, 224, 224, 3)), pixels changed 99.0%, mean abs diff 40.6"
+  },
+  "frames_identical_twice_saturate_s5": {
+   "pass": true,
+   "detail": "video_validation_0000949, 80 frames"
+  },
+  "same_video_twice_identical": {
+   "pass": true,
+   "detail": "video_validation_0000949 spatter_s5: probabilities of all 6 rows identical; alarm identical"
+  },
+  "noadapt_clean_equals_ours_tta5": {
+   "pass": true,
+   "detail": "fold0: NoAdapt bitwise equal; other rows max diff 1.2e-07; fold1: NoAdapt bitwise equal; other rows max diff 1.9e-06; fold2: NoAdapt bitwise equal; other rows max diff 1.5e-05; fold3: NoAdapt bitwise equal; other rows max diff 1.2e-04"
+  },
+  "bootstrap_map_equals_sklearn": {
+   "pass": 1.0,
+   "detail": "72.022028 vs 72.022027"
+  }
+ },
+ "gpu": "6",
+ "time": "2026-12-14 04:17:04"
+}

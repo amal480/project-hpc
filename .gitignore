@@ -10,6 +10,7 @@ out/
 
 # Third-party reference code (license not confirmed); sha256 recorded in experiments/features/corruptions.py
 experiments/features/reference_src/
+experiments/ours_tta6/reference_src/
 
 # Model checkpoints (~23 MB each); keep them on disk, not in git
 *.pt

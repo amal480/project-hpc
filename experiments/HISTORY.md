@@ -37,13 +37,15 @@ The same rules apply to every version:
 | 2.3 | `ours_tta3/` (12-09) | Version 2: the alarm plus BN-prior-style mixing. Rows: V2, V2-average, V2-no-levels, and BN-prior + alarm boost | All normal rows passed. The forced-on running average with N=8 lost 3.63 (limit 2.0) and stopped the gate. **The user decided to run all 6 rows anyway**, with that row labelled as failed. | V2 19.80, V2-average 20.25, V2-no-levels 18.97, BN-prior 21.79, **Boost 22.66** (Boost beats BN-prior by +0.87 [+0.66, +1.14]). V2 is 1.99 below BN-prior. |
 | 2.4 | `ours_tta4/` (12-10 to 12-11) | Redesign 2: (A) BN-prior with layer4 kept at source statistics, (B) Boost with layer4 at source, and (C) a causal ViTTA (SGD on BN-statistics alignment) | A and B passed. **C failed: 47.99 vs 54.95, so it was dropped** and not run on test. | A 20.60, B 21.47, both below BN-prior (−1.19 and −0.31) and below Boost (B −1.19). Keeping layer4 at source hurts. |
 | 2.5 | `ours_tta5/` (12-11) | Alarm variants on top of Boost: Boost-ML (a multi-layer alarm over layers 1–3) and Smooth / Smooth-ML (N slides from 16 to 8 as the alarm rises). **Clean check only.** | All passed. BN-prior 55.11, Boost 55.09, Boost-ML 55.10, Smooth 55.10, Smooth-ML 55.11. ML alarm references for all folds; fold 0 matches the laptop exactly (p99 2.995 / 2.353 / 1.508, mild 1.140). The ML alarm cuts strong steps from 0.33% to 0.22%. | Not run, as specified. |
+| 2.6 | `ours_tta6/` (12-14) | Development selection on held-out corruptions: speckle, Gaussian blur, spatter and saturate at level 5 (ImageNet-C, none of them in the test set). Validation videos only, 4 fold models × 50 unseen videos. Run on GPUs 6 and 7. Rule frozen first: a row replaces Boost only if its 95% bootstrap CI lower bound is > 0. | Same 6 rows as ours_tta5 (all passed there). 12 of 12 checks passed. | Dev mean mAP: NoAdapt 11.85, BN-prior 18.51, Boost 19.65, Boost-ML 19.70 (+0.05, CI [−0.11, +0.16]), Smooth 19.83 (+0.18, CI [+0.06, +0.31]), **Smooth-ML 20.01 (+0.36, CI [+0.14, +0.52])**. **Rule outcome: Smooth-ML replaces Boost.** The gain comes mostly from Gaussian blur. Latency p50 about 30 ms. No test run. |
 
-## 3. Where it stands (2026-12-11)
+## 3. Where it stands (2026-12-14)
 
 - **Best row on test so far:** BN-prior plus alarm boost, at 22.66 mean on level 5. That is 20.7% of the clean–corrupted gap recovered, against 19.0% for BN-prior N=16 and 13.61 for NoAdapt.
+- **Chosen on held-out development corruptions (ours_tta6):** Smooth-ML. It beats Boost by +0.36 mAP, 95% CI [+0.14, +0.52]. It has not been run on the test set.
 - **What did not work:**
   - switching adaptation on and off with the alarm alone (v1);
   - alarm-gated mixing that uses the source when the alarm is off (V2);
   - keeping layer4 at source (A, B);
   - gradient-based causal ViTTA, which failed the clean check.
-- **Next step, not run yet:** ours_tta5's Boost-ML, Smooth and Smooth-ML on the test set. They passed the clean check and need the user's approval to run.
+- **Next step, not run yet:** Smooth-ML on the test set (212 videos, 12 corruptions at level 5) next to Boost and BN-prior. This needs the user's approval.
