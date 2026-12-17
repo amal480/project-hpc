@@ -1,0 +1,29 @@
+{
+ "sha256": "31e8a88ad1aed1ad4ba4c45a94806acc79513a29e5bd91d7c7c263b04fdfe979",
+ "source": {
+  "p99": {
+   "layer1": 2.9015050158630036,
+   "layer2": 2.2487311531902905,
+   "layer3": 1.3719432914174232
+  },
+  "mild": 1.1393736471889642,
+  "strong": 2.2787472943779283,
+  "steps": 167037,
+  "videos": 200,
+  "scored_steps": 165437
+ },
+ "fold0_reproduces_ours_tta5": true,
+ "ours_tta5_reference_sha256": "13cf495c336545a8ec004ea41f837ae99d2f8f7d7c03bd42744274889780f368",
+ "fold0_p99": {
+  "layer1": 2.9951408687208794,
+  "layer2": 2.3533767001990653,
+  "layer3": 1.5083659013183266
+ },
+ "fold0_mild": 1.1400515201469168,
+ "minutes": 5.196851380666097,
+ "group1_layer1_threshold_source": 2.9015050255362707,
+ "layer1_rel_diff": 3.3338791389651213e-09,
+ "check_layer1": true,
+ "code": "c415d2fc579787a0bba9648dcdaa61419b2e8025b8721b4a18d3b6e7677b97e1",
+ "time": "2026-12-14 08:50:25"
+}

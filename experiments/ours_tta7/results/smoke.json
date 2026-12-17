@@ -1,0 +1,39 @@
+{
+ "code": "811b8e3bd34aa8b50d40f3dde16c4a0648d49f13fe3f617b6a659725504ab7e2",
+ "videos": [
+  "video_validation_0000190",
+  "video_validation_0000854"
+ ],
+ "unit_s": 6.23943018913269,
+ "noadapt_live": 100.0,
+ "noadapt_saved": 100.0,
+ "report_written": true,
+ "t_step_240_lanes_s": 0.1877884806599468,
+ "t_source_per_frame_s": 0.0022306165565169067,
+ "test_Tend_48_slots": 6693,
+ "test_steps": 183643,
+ "gpu_h_per_condition": 0.4629181714848495,
+ "ours_tta3_unit_h": {
+  "clean": 0.5807371258735656,
+  "gaussian_noise_s5": 0.5699378954701954,
+  "defocus_blur_s5": 0.5911176668935352,
+  "rain_s5": 0.5666635418600506,
+  "jpeg_s5": 0.563151260945532,
+  "shot_noise_s5": 0.5881973005003399,
+  "motion_blur_s5": 0.5826010995441013,
+  "contrast_s5": 0.5648873755666944,
+  "h265_abr_s5": 0.7644709746042887,
+  "impulse_noise_s5": 0.5618644332223468,
+  "zoom_blur_s5": 0.9503526414765252,
+  "salt_noise_s5": 0.5649181184503768,
+  "pepper_noise_s5": 0.5585838743050893
+ },
+ "estimate_h_per_shard": {
+  "a": 4.199812332325512,
+  "b": 3.8076709763871297
+ },
+ "estimate_h": 4.4998123323255115,
+ "estimate_h_one_gpu": 8.307483308712643,
+ "formula": "per condition max(GPU estimate, ours_tta3's measured unit time, which bounds frame preparation); per shard the sum; total = slower shard + 0.3 h (analysis)",
+ "limit_h": 24.0
+}

@@ -1,0 +1,33 @@
+{
+ "code": "811b8e3bd34aa8b50d40f3dde16c4a0648d49f13fe3f617b6a659725504ab7e2",
+ "pass": true,
+ "failed": [],
+ "tests": {
+  "this job's runner call == ours_tta5's runner call, bitwise: Smooth-ML, all rows, NoAdapt, alarm (bad synthetic videos)": {
+   "pass": true,
+   "detail": "probabilities equal; alarm equal; Smooth-ML N over steps >= 8: min 8.00, max 16.00"
+  },
+  "this job's runner call == ours_tta5's runner call, bitwise: Smooth-ML, all rows, NoAdapt, alarm (clean synthetic videos)": {
+   "pass": true,
+   "detail": "probabilities equal; alarm equal; Smooth-ML N over steps >= 8: min 16.00, max 16.00"
+  },
+  "run configuration: rows = ours_tta5's 5 rows; runner default slots for 212 test videos = 48 (240 lanes)": {
+   "pass": true,
+   "detail": "rows ['bnprior16', 'bnprior_boost', 'boost_ml', 'smooth', 'smooth_ml']; slots 48"
+  }
+ },
+ "notes": {
+  "smooth_ml_alone_48_lanes_vs_5_row_runner_bad": {
+   "smooth_ml_max_diff": 6.556510925292969e-07,
+   "noadapt_bitwise": true,
+   "alarm_bitwise": true
+  },
+  "smooth_ml_alone_48_lanes_vs_5_row_runner_clean": {
+   "smooth_ml_max_diff": 2.086162567138672e-06,
+   "noadapt_bitwise": true,
+   "alarm_bitwise": true
+  }
+ },
+ "gpu": "6",
+ "time": "2026-12-14 08:59:41"
+}
