@@ -1,0 +1,23 @@
+{
+ "code": "fe8b2145d49886479c6078e6448809ee2abc1e1d7c4a1d65ac9581f6c83747da",
+ "videos": 200,
+ "source": {
+  "mAP": 97.38339706949128,
+  "accuracy": 96.38698879347984,
+  "class_balanced_accuracy": 90.00920138942783,
+  "pred_bg_pct": 72.15470819385824,
+  "true_bg_pct": 71.68352495997672,
+  "steps": 164904
+ },
+ "B": {
+  "mAP": 96.17655088981381,
+  "accuracy": 95.26391112404792,
+  "class_balanced_accuracy": 87.57367295429879,
+  "pred_bg_pct": 72.57737835346626,
+  "true_bg_pct": 71.68352495997672,
+  "steps": 164904
+ },
+ "drop": 1.2068461796774699,
+ "limit": 5.0,
+ "pass": true
+}

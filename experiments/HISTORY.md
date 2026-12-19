@@ -39,12 +39,19 @@ The same rules apply to every version:
 | 2.5 | `ours_tta5/` (12-11) | Alarm variants on top of Boost: Boost-ML (a multi-layer alarm over layers 1–3) and Smooth / Smooth-ML (N slides from 16 to 8 as the alarm rises). **Clean check only.** | All passed. BN-prior 55.11, Boost 55.09, Boost-ML 55.10, Smooth 55.10, Smooth-ML 55.11. ML alarm references for all folds; fold 0 matches the laptop exactly (p99 2.995 / 2.353 / 1.508, mild 1.140). The ML alarm cuts strong steps from 0.33% to 0.22%. | Not run, as specified. |
 | 2.6 | `ours_tta6/` (12-14) | Development selection on held-out corruptions: speckle, Gaussian blur, spatter and saturate at level 5 (ImageNet-C, none of them in the test set). Validation videos only, 4 fold models × 50 unseen videos. Run on GPUs 6 and 7. Rule frozen first: a row replaces Boost only if its 95% bootstrap CI lower bound is > 0. | Same 6 rows as ours_tta5 (all passed there). 12 of 12 checks passed. | Dev mean mAP: NoAdapt 11.85, BN-prior 18.51, Boost 19.65, Boost-ML 19.70 (+0.05, CI [−0.11, +0.16]), Smooth 19.83 (+0.18, CI [+0.06, +0.31]), **Smooth-ML 20.01 (+0.36, CI [+0.14, +0.52])**. **Rule outcome: Smooth-ML replaces Boost.** The gain comes mostly from Gaussian blur. Latency p50 about 30 ms. No test run. |
 | 2.7 | `ours_tta7/` (12-14) | Confirmation run of Smooth-ML on the test set: source model, 212 videos, clean plus 12 corruptions at level 5, GPUs 6 and 7. NoAdapt, BN-prior and Boost reused from ours_tta3 behind a bitwise guard. | Not repeated (passed in ours_tta5). The source model's multi-layer alarm reference was computed on clean validation videos; all its checks passed. The guard passed on all 13 conditions. | **Smooth-ML 22.77**, Boost 22.66, BN-prior 21.79, NoAdapt 13.61. Smooth-ML − Boost **+0.11 [+0.07, +0.16]**; Smooth-ML − BN-prior +0.99 [+0.76, +1.25]. The gain over Boost comes almost only from contrast (+1.04) and defocus blur (+0.37). Clean 57.59, same as Boost. |
+| 2.8 | `upper_bound/` (12-18) **[reference, uses labels; not a TTA method]** | Two reference models trained with labels from the source model (source recipe, 200 validation videos, GPUs 7 and 5). A = oracle (knows the corruption types): clean + the 11 per-frame test types. B = held-out augmentation: clean + the 4 ours_tta6 dev types. Test evaluation as NoAdapt. | Clean validation sanity passed (drops 1.96 and 1.21, limit 5). Source row bitwise equal to ours_tta3 on all 13 conditions. | Mean of 12: **A 49.27 (76.0% of the gap)**, **B 38.62 (52.4%)**, against Smooth-ML 22.77 (20.9%) and NoAdapt 13.61. A − Smooth-ML +26.49 [+23.37, +28.64]. Clean: A 55.58 and B 56.07, against 57.33. B fails on rain (27.1) and contrast (10.4). Nothing in our method is chosen from these numbers. |
 
-## 3. Where it stands (2026-12-17)
+## 3. Where it stands (2026-12-19)
 
-- **Our method:** Smooth-ML, chosen in ours_tta6 on held-out corruptions and validation videos, then confirmed on test in ours_tta7.
-- **Best row on test so far:** also Smooth-ML, at 22.77 mean on level 5 (20.9% of the clean–corrupted gap recovered). Boost has 22.66 (20.7%), BN-prior N=16 has 21.79 (19.0%) and NoAdapt has 13.61.
-- **Size of the gain over Boost:** +0.11 mAP, 95% CI [+0.07, +0.16]. It is consistent but small, and smaller than the +0.36 on the development corruptions. Most of the gain over NoAdapt comes from BN-prior mixing itself.
+- **Our method:** Smooth-ML, chosen in ours_tta6 on held-out corruptions, then confirmed on test in ours_tta7.
+- **Best test-time adaptation row on test:** Smooth-ML, at 22.77 mean on level 5 (20.9% of the clean–corrupted gap). Boost has
+  22.66, BN-prior N=16 has 21.79 and NoAdapt has 13.61.
+- **Size of the gain over Boost:** +0.11 mAP, 95% CI [+0.07, +0.16]. It is consistent but small.
+- **How much is recoverable (upper_bound; references that use labels, not TTA methods):**
+  - Training with labels on the test corruption types recovers 76% of the gap (49.27).
+  - Training on 4 other corruptions recovers 52% (38.62).
+  - So the network can recover far more than the roughly 21% that statistics-only adaptation reaches. Most of the
+    remaining gap is open to methods that change more than BN statistics.
 - **What did not work:**
   - switching adaptation on and off with the alarm alone (v1);
   - alarm-gated mixing that uses the source when the alarm is off (V2);

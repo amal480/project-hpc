@@ -1,0 +1,24 @@
+{
+ "code": "fe8b2145d49886479c6078e6448809ee2abc1e1d7c4a1d65ac9581f6c83747da",
+ "model": "B",
+ "train_smoke_s": 79.20345973968506,
+ "phase_j_data_s_per_it": 0.9337140387234588,
+ "phase_j_gpu_s_per_it": 0.7198684091679752,
+ "bn_frames_per_s": 1997.1286420390668,
+ "mix_frames_per_s": 214.77232435343106,
+ "eval_smoke_s": 6.6916115283966064,
+ "smoke_scores_2_videos": {
+  "source": 100.0,
+  "B": 94.44444444444444
+ },
+ "t_frame_eval_s": 0.0009020787965710042,
+ "train_h": 1.0312966267195764,
+ "sanity_h": 0.18371140885712825,
+ "eval_h_per_shard": {
+  "a": 1.8151516461703512,
+  "b": 1.513593907819854
+ },
+ "estimate_h": 3.530159681747056,
+ "formula": "training (decode + BN mix + 2x2 BN passes + 1,500 x (data + GPU) per iteration) + sanity (2 models, 200 videos) + evaluation of the slower shard (per condition max(3 models x 212 videos x GPU time per frame, half of ours_tta7's unit time as a frame-preparation bound with 16 workers)) + 0.5 h",
+ "limit_h": 24.0
+}

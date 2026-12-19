@@ -1,0 +1,24 @@
+{
+ "code": "fe8b2145d49886479c6078e6448809ee2abc1e1d7c4a1d65ac9581f6c83747da",
+ "pass": true,
+ "failed": [],
+ "tests": {
+  "clean-only pipeline gives the source recipe's windows exactly (plan and frames of 6 windows)": {
+   "pass": true,
+   "detail": "48 plan entries compared"
+  },
+  "with corruptions the windows (video, start, length, crop, flip) are still the source recipe's": {
+   "pass": true,
+   "detail": "share {'clean': 71, 'gaussian_noise_s5': 69, 'shot_noise_s5': 70, 'impulse_noise_s5': 55, 'salt_noise_s5': 72, 'pepper_noise_s5': 61, 'defocus_blur_s5': 67, 'motion_blur_s5': 73, 'zoom_blur_s5': 58, 'rain_s5': 69, 'contrast_s5': 66, 'jpeg_s5': 69}"
+  },
+  "corrupted training frames == corruptions.apply / devcorr.apply (same frame, same seed; differ from clean)": {
+   "pass": true,
+   "detail": "gaussian_noise_s5 equal; shot_noise_s5 equal; impulse_noise_s5 equal; salt_noise_s5 equal; pepper_noise_s5 equal; defocus_blur_s5 equal; motion_blur_s5 equal; zoom_blur_s5 equal; rain_s5 equal; contrast_s5 equal; jpeg_s5 equal"
+  },
+  "BN recalibration mix: each condition gets an equal share (counts differ by at most 1)": {
+   "pass": true,
+   "detail": "12 conditions, shares [277, 277, 277, 277, 277, 277, 277, 277, 277, 277, 276, 276]"
+  }
+ },
+ "time": "2026-12-18 13:15:28"
+}

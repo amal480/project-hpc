@@ -1,0 +1,165 @@
+{
+ "kind": "real",
+ "job": "upper_bound: reference models trained with labels (not TTA methods)",
+ "written": "2026-12-18 13:11:37",
+ "code": "fe8b2145d49886479c6078e6448809ee2abc1e1d7c4a1d65ac9581f6c83747da",
+ "source_model": {
+  "dir": "experiments/joint_source/out/runs/final_s0",
+  "sha256": {
+   "backbone.pt": "63fe2b988aade17e6aa2f3c0a2bda51af6fdcc7ced4dfa0140eeb142a7e35c2b",
+   "head.pt": "9962d34b2012c12b68cda9fa31de9f59dd4abe01acc0f136b13ab36de68d7584",
+   "norm.npz": "139dd43fa9e6978251f22f4d04cbe1faff1a7e6c1991dd95fda413149259640f"
+  }
+ },
+ "models": {
+  "A": {
+   "name": "A: oracle (knows the corruption types)",
+   "conditions": [
+    "clean",
+    "gaussian_noise_s5",
+    "shot_noise_s5",
+    "impulse_noise_s5",
+    "salt_noise_s5",
+    "pepper_noise_s5",
+    "defocus_blur_s5",
+    "motion_blur_s5",
+    "zoom_blur_s5",
+    "rain_s5",
+    "contrast_s5",
+    "jpeg_s5"
+   ]
+  },
+  "B": {
+   "name": "B: held-out augmentation",
+   "conditions": [
+    "clean",
+    "speckle_noise_s5",
+    "gaussian_blur_s5",
+    "spatter_s5",
+    "saturate_s5"
+   ]
+  }
+ },
+ "recipe": {
+  "start": "source model final_s0 (backbone, head, norm.npz); no phase H",
+  "videos": "all 200 validation videos",
+  "bn_start": "js.exact_bn on all BN layers over the training mix (every frame once, conditions in equal shares)",
+  "phase_j": {
+   "function": "js.phase_j unchanged",
+   "J_ITERS": 1500,
+   "J_BATCH": 16,
+   "WIN": 128,
+   "WARM": 32,
+   "L": 0.0001,
+   "head_lr": 0.0001,
+   "seed": 0,
+   "warmup": 0.1,
+   "precision": "bf16 autocast (source recipe)",
+   "windows": "js.make_plan unchanged; condition per window uniform from {clean} + the model's corruptions, RandomState(seed + 3000), fixed for the whole window",
+   "corruption": "on the 224 crop of each window frame, corruptions.apply / devcorr.apply with the test seed scheme (video, condition, 24 fps index = 6t + 5)"
+  },
+  "bn_final": "js.exact_bn on layer3-4 over the same training mix (seed + 1)",
+  "checkpoint": "final (no early stopping)",
+  "training_frames": "the JPEG-q95 frame cache of the source recipe",
+  "workers": 16
+ },
+ "evaluation": {
+  "rows": [
+   "source",
+   "A",
+   "B"
+  ],
+  "kind": "NoAdapt only, strict float32",
+  "code": "ours_tta7 runner's NoAdapt path (alarm5.source_ml on chunks of 256, runner6.run_head, float16 probabilities)",
+  "conditions": [
+   "clean",
+   "gaussian_noise_s5",
+   "defocus_blur_s5",
+   "rain_s5",
+   "jpeg_s5",
+   "shot_noise_s5",
+   "motion_blur_s5",
+   "contrast_s5",
+   "h265_abr_s5",
+   "impulse_noise_s5",
+   "zoom_blur_s5",
+   "salt_noise_s5",
+   "pepper_noise_s5"
+  ],
+  "videos": "212 test videos, persistent",
+  "shards": {
+   "a": [
+    "clean",
+    "gaussian_noise_s5",
+    "rain_s5",
+    "shot_noise_s5",
+    "contrast_s5",
+    "h265_abr_s5",
+    "salt_noise_s5"
+   ],
+   "b": [
+    "defocus_blur_s5",
+    "jpeg_s5",
+    "motion_blur_s5",
+    "impulse_noise_s5",
+    "zoom_blur_s5",
+    "pepper_noise_s5"
+   ]
+  },
+  "guard": "source row bitwise equal to ours_tta3's NoAdapt (sha256 per condition below)",
+  "ours_tta3_noadapt": {
+   "clean": "1809696fd4dfd8c7e1217a1e4c0f283146518bbd42f4279569e7527c07f499f3",
+   "gaussian_noise_s5": "facc993717a7e53729bee0e8540cfcc1c010706109fa4b577d648bf01a1744ed",
+   "defocus_blur_s5": "e28fd9495f4bd3726672fdee25dbd3d5ff3185aed91ff4944e8c9c7d7468ea6d",
+   "rain_s5": "2e0c301e7eaa370766a1e4e74163d3ba949f1f958c4e68c42398e567b8b62311",
+   "jpeg_s5": "bc8b8e0c3519b0e94dd0850c391a67f625aeec2e93862eca522aa3c817949a56",
+   "shot_noise_s5": "9539dfa177d95f40776eaf20bcfb3bf831d99e75301b85b10814c303d388a49b",
+   "motion_blur_s5": "d5f9a2700e9a8422a45ba620362357b39cd2ebb0238eb4df35ac3c7dc7031176",
+   "contrast_s5": "518bc601eb6e53b86d00e496eed2893cff679a3b3d3408a1f8414f9d7ae58f9e",
+   "h265_abr_s5": "1c80ee13196a0983392d0bbe05b8306d61e57f6f60570fd87f29b4dbd73b9ada",
+   "impulse_noise_s5": "03529a46b134684c168caaf516dbbc772b35c8665c403cdd5362506df17495b7",
+   "zoom_blur_s5": "3dda76eb88a13fb6cfade8043e5209d3a522e744308ec893dcec39811b3cf583",
+   "salt_noise_s5": "1e3d3b40613935f66922bc5db904f33d05b7751da76aa698911fc2cc2c3a4930",
+   "pepper_noise_s5": "8da23f76dfa6f7c909b7efb00ab287cec30dd053324fc5914ae1569ad7f153ed"
+  },
+  "compare": {
+   "bnprior16/bnprior_boost": "ours_tta3 test units",
+   "smooth_ml": "ours_tta7 test units",
+   "smooth_ml_sha256": {
+    "clean": "5025a1b8d97d74f21b9a09d043c9c5d71a0260fbaeba639ef5d77d2644416c9e",
+    "gaussian_noise_s5": "f890bd0f89aa0a1304f19eb926b17cbb6ebcbd1d121f38f70fd7e99d96a638cf",
+    "defocus_blur_s5": "d287d3cffc26746517f79968a7eb037d1ecad8aacacbf0060dc6311dce214515",
+    "rain_s5": "7f61ca461922b36e431bc1c9734fe98c0d69f61ecd63d9c3d79e3dbc92bf2bdf",
+    "jpeg_s5": "ab29dd6c97cf4f1b52c1ebdd56fa4783848eca9ad917b19b65573b42e0aca81a",
+    "shot_noise_s5": "86dfc31a88d3de79dd744ae8b3e72d046aaa319c6d25a6a2f23666382e001acc",
+    "motion_blur_s5": "5262d5e9b08f0849c1c61868e9d740df6ab8a4eeb2f56150502787c6a51bcb60",
+    "contrast_s5": "835fc3796b2a57abbc4e51dd6baf9c3c14df084561daf4cb6660e1cfed445da8",
+    "h265_abr_s5": "30386067ce27022431158ba514511024248ab9bcc356a378212877414e213ef8",
+    "impulse_noise_s5": "d1055d64301382d19782643d7d13a129abd009db75e47b60bb4771ce4a73cd56",
+    "zoom_blur_s5": "aee04a03474b4e9aa3ff6563ce47086bb9ae40a4e69da02337e0cb36406e69df",
+    "salt_noise_s5": "0e83d37df739b63a99723de41520f5032c71db504b946510b0cdb5347df4f436",
+    "pepper_noise_s5": "560b17e00b7dcd6a72d6b428415384ee1eef46f77f3617c789539ffe6b5c1070"
+   }
+  },
+  "bootstrap": {
+   "pairs": [
+    [
+     "A",
+     "smooth_ml"
+    ],
+    [
+     "B",
+     "smooth_ml"
+    ]
+   ],
+   "resamples": 1000,
+   "seed": 0,
+   "parts": "mean of 12, each corruption, clean"
+  },
+  "gap_recovered": "(row - NoAdapt) / (clean NoAdapt - NoAdapt), clean NoAdapt = the source model's clean test mAP"
+ },
+ "checks": {
+  "sanity_clean_validation_max_drop": 5.0,
+  "time_limit_h": 24.0
+ }
+}
